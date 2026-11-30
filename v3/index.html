@@ -64,6 +64,7 @@ nav.menu a{position:relative;padding:6px 0}
 nav.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
 nav.menu a:hover::after{transform:scaleX(1)}
 .nav .btn{height:46px}
+nav.menu .m-cta{display:none}
 .burger{display:none;width:44px;height:44px;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:var(--navy);position:relative;transition:.3s}
 .burger span::before,.burger span::after{content:"";position:absolute}
@@ -265,8 +266,15 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 @media (max-width:1080px){
   nav.menu,.nav .btn.hide-m{display:none}
   .burger{display:flex}
-  nav.menu.open{display:flex;position:fixed;top:116px;left:0;right:0;bottom:0;flex-direction:column;gap:0;background:var(--ivory);padding:20px 28px;font-size:22px;font-family:var(--serif);z-index:60}
-  nav.menu.open a{padding:16px 0;border-bottom:1px solid var(--line)}
+  header.nav{backdrop-filter:none;background:var(--ivory)}
+  nav.menu.open{display:flex;position:fixed;top:var(--mt,116px);left:0;right:0;bottom:0;flex-direction:column;gap:0;background:var(--navy);padding:18px 28px 100px;font-size:27px;font-family:var(--serif);font-weight:500;color:#fff;z-index:80;overflow:auto;animation:mfade .25s ease}
+  nav.menu.open a{padding:17px 0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;display:flex;justify-content:space-between;align-items:center}
+  nav.menu.open a::after{content:"›";position:static;height:auto;background:none;transform:none;color:var(--gold);font-size:30px}
+  nav.menu.open .m-cta{display:flex;margin-top:28px;border:0;justify-content:center;font-family:var(--sans);font-size:14px;color:var(--navy)}
+  nav.menu.open .m-cta::after{display:none}
+  body.mopen .mbar{display:none}
+  @keyframes mfade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .burger.x span{background:transparent}.burger.x span::before{top:0;transform:rotate(45deg)}.burger.x span::after{top:0;transform:rotate(-45deg)}
   .hero-grid{grid-template-columns:1fr;max-height:none;min-height:0}
   .hero-img{height:62vh;order:-1}
   .hero-img::after{background:linear-gradient(0deg,rgba(18,22,63,1),transparent 40%)}
@@ -347,6 +355,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
       <a href="#yorumlar" data-k="n5">Yorumlar</a>
       <a href="#galeri" data-k="n6">Galeri</a>
       <a href="#konum" data-k="n7">Konum</a>
+      <a href="#rezervasyon" class="btn m-cta" data-k="book">Rezervasyon</a>
     </nav>
     <a href="#rezervasyon" class="btn dark hide-m" data-k="book">Rezervasyon</a>
     <button class="burger" aria-label="Menü" id="burger"><span></span></button>
@@ -699,7 +708,10 @@ document.getElementById('bform').onsubmit=e=>{e.preventDefault();const n=nights(
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')};
 
 /* menu, map, toast, reveal */
-const menu=document.getElementById('menu');document.getElementById('burger').onclick=()=>menu.classList.toggle('open');menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+const menu=document.getElementById('menu'),burger=document.getElementById('burger');const hdr=document.querySelector('header.nav');
+const closeM=()=>{menu.classList.remove('open');burger.classList.remove('x');document.body.classList.remove('mopen');document.body.style.overflow=''};
+burger.onclick=()=>{if(menu.classList.contains('open')){closeM();return}document.documentElement.style.setProperty('--mt',hdr.getBoundingClientRect().bottom+'px');menu.classList.add('open');burger.classList.add('x');document.body.classList.add('mopen');document.body.style.overflow='hidden'};
+menu.querySelectorAll('a').forEach(a=>a.onclick=closeM);
 document.getElementById('mapbtn').onclick=()=>{document.getElementById('map').innerHTML='<iframe title="Hotel Novano" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hotel+Novano,+Akb%C4%B1y%C4%B1k+Cad.+No:74,+Sultanahmet,+Fatih,+%C4%B0stanbul&output=embed"></iframe>'};
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3600)}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;

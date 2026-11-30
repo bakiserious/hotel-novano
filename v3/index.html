@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Novano · Sultanahmet, İstanbul | Butik Otel</title>
+<meta name="description" content="Sultanahmet Akbıyık Caddesi'nde 18 odalı butik otel. Sultanahmet Camii'ne 150 m, Ayasofya'ya 0,5 km. Booking.com'da 9,1/10. Otelden doğrudan rezervasyon.">
+<meta property="og:title" content="Hotel Novano · Sultanahmet, İstanbul">
+<meta property="og:description" content="Osmanlı mirası, modern konfor. Sultanahmet'te 18 odalı butik otel.">
+<meta property="og:image" content="img/facade-new.webp">
+<meta name="theme-color" content="#12163f">
+<link rel="icon" href="img/logo-plaque.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/facade-new.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Hotel","name":"Hotel Novano","address":{"@type":"PostalAddress","streetAddress":"Akbıyık Caddesi No: 74, Sultanahmet","addressLocality":"Fatih, İstanbul","postalCode":"34400","addressCountry":"TR"},"telephone":"+90 212 517 06 60","email":"info@hotelnovano.com","url":"https://www.hotelnovano.com","numberOfRooms":18,"checkinTime":"14:00","checkoutTime":"11:00","petsAllowed":false,"geo":{"@type":"GeoCoordinates","latitude":41.005,"longitude":28.980},"aggregateRating":{"@type":"AggregateRating","ratingValue":"9.1","bestRating":"10","reviewCount":"1257"}}
+</script>
+<style>
+:root{
+  --navy:#12163f; --navy-2:#1b2057; --ink:#1d1f2b; --ink-2:#4b4d5c; --muted:#7c7d88;
+  --ivory:#f7f3ec; --sand:#efe8dc; --line:#e3dccf; --white:#fff;
+  --gold:#c4a061; --gold-d:#9b7a3f; --teal:#1f9790;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Manrope','Helvetica Neue',Arial,sans-serif;
+  --wrap:1220px; --r:4px; --sh:0 18px 50px rgba(18,22,63,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--ivory);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--navy);line-height:1.15;letter-spacing:-.005em}
+h2{font-size:clamp(32px,4vw,48px);margin:10px 0 18px}
+h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);margin-top:18px}
+.center h2::after{margin-left:auto;margin-right:auto}
+.lead{font-size:18px;color:var(--ink-2);max-width:640px}
+.center{text-align:center}.center .lead{margin:0 auto}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;background:var(--gold);color:var(--navy);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-radius:var(--r);transition:background .25s,transform .25s}
+.btn:hover{background:#d3b276}
+.btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{background:var(--navy-2)}
+.btn.ghost{background:transparent;border:1px solid currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.dia{display:inline-block;width:8px;height:8px;background:var(--teal);transform:rotate(45deg);flex:none}
+
+/* topbar + header */
+.topbar{background:var(--navy);color:#c9cbe0;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.topbar a:hover{color:#fff}
+.topbar .l{display:flex;gap:22px}
+.lang{display:flex;gap:4px}
+.lang button{padding:2px 8px;border-radius:2px;font-size:12px;letter-spacing:.12em;color:#c9cbe0}
+.lang button.on{background:var(--gold);color:var(--navy);font-weight:600}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo img{height:52px;width:auto;mix-blend-mode:multiply}
+.contact img{mix-blend-mode:multiply}
+nav.menu{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--ink-2)}
+nav.menu a{position:relative;padding:6px 0}
+nav.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+nav.menu a:hover::after{transform:scaleX(1)}
+.nav .btn{height:46px}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:var(--navy);position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+
+/* hero */
+.hero{padding:0;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100vh - 116px);max-height:860px}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:70px 64px 150px max(28px,calc((100vw - var(--wrap))/2 + 28px));position:relative}
+.hero-txt::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(196,160,97,.13),transparent 60%);pointer-events:none}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(40px,4.6vw,64px);margin:18px 0 22px;font-weight:400}
+.hero h1 em{font-style:italic;color:#e7d3a8}
+.hero p{color:#cfd1e6;font-size:18px;max-width:520px}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.score-chip{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:12px 18px 12px 12px;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);background:rgba(255,255,255,.04);align-self:flex-start}
+.score-chip b{display:grid;place-items:center;width:46px;height:46px;background:#003580;color:#fff;font-size:18px;border-radius:6px 6px 6px 0}
+.score-chip small{display:block;color:#aeb1cc;font-size:12.5px}
+.score-chip strong{font-weight:600;font-size:15px}
+.hero-img{position:relative}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,63,.35),transparent 30%)}
+
+/* booking bar */
+.booking{position:relative;z-index:5;margin-top:-82px}
+.booking form{display:grid;grid-template-columns:1.25fr 1.25fr .8fr .8fr 1.15fr;background:#fff;box-shadow:var(--sh);border-radius:var(--r);overflow:hidden}
+.booking label{display:flex;flex-direction:column;justify-content:center;padding:16px 22px;border-right:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;cursor:pointer;min-width:0}
+.booking input,.booking select{border:0;background:transparent;font-family:var(--serif);font-size:21px;color:var(--navy);padding-top:4px;width:100%;outline:none;letter-spacing:0;text-transform:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.booking .btn{height:auto;border-radius:0;min-height:84px}
+.booking .note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.booking .note span{display:inline-flex;align-items:center;gap:8px}
+
+/* direct booking */
+.direct{padding:90px 0 40px}
+.direct-box{display:grid;grid-template-columns:.9fr 2fr;gap:46px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:44px 48px;position:relative}
+.direct-box::before{content:"";position:absolute;left:48px;top:-1px;width:80px;height:3px;background:var(--gold)}
+.direct-box h3{font-size:30px}
+.direct-box p{color:var(--ink-2);margin-top:10px;font-size:15px}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.perk{display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.perk i{width:42px;height:42px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--gold-d)}
+.perk b{color:var(--navy);font-weight:600;font-size:15px}
+
+/* stats */
+.stats{padding:40px 0 0}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--navy);color:#fff;border-radius:var(--r);padding:30px 24px;text-align:center;position:relative}
+.stat::before{content:"";position:absolute;top:0;left:50%;width:40px;height:3px;margin-left:-20px;background:var(--gold)}
+.stat strong{display:block;font-family:var(--serif);font-size:40px;font-weight:500;line-height:1.1}
+.stat span{display:block;margin-top:8px;font-size:13px;color:#b9bcd6;letter-spacing:.04em}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-imgs{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:end}
+.about-imgs img{border-radius:var(--r);object-fit:cover;width:100%}
+.about-imgs .a{aspect-ratio:3/4.6}.about-imgs .b{aspect-ratio:4/3.2;margin-bottom:60px}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin-top:34px}
+.hl div{display:flex;gap:14px}
+.hl .dia{margin-top:9px}
+.hl b{display:block;color:var(--navy);font-weight:600}
+.hl span{font-size:14.5px;color:var(--ink-2)}
+
+/* rooms */
+#odalar{background:#fff}
+.rooms-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:54px}
+.room-list{display:grid;gap:34px}
+.room{display:grid;grid-template-columns:1.35fr 1fr;background:var(--ivory);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.room:nth-child(even){grid-template-columns:1fr 1.35fr}
+.room:nth-child(even) .room-media{order:2}
+.room-media{position:relative;min-height:420px;background:#ddd}
+.room-media .slides{position:absolute;inset:0}
+.room-media .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.room-media .slides img.on{opacity:1}
+.room-media .arrows{position:absolute;bottom:18px;right:18px;display:flex;gap:8px}
+.room-media .arrows button{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.room-media .count{position:absolute;bottom:26px;left:20px;color:#fff;font-size:13px;letter-spacing:.1em;background:rgba(18,22,63,.55);padding:4px 10px;border-radius:2px}
+.room-body{padding:44px 46px;display:flex;flex-direction:column;min-width:0}
+.room-media{min-width:0}
+.room-body .no{font-family:var(--serif);color:var(--gold-d);font-size:15px}
+.room-body h3{font-size:32px;margin:4px 0 12px}
+.room-body p{color:var(--ink-2);font-size:15.5px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.facts span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:30px;color:var(--ink)}
+.facts svg{color:var(--teal)}
+.room-body ul{list-style:none;display:grid;gap:8px;font-size:14.5px;color:var(--ink-2);margin-bottom:28px}
+.room-body li{display:flex;align-items:center;gap:12px}
+.room-body .acts{display:flex;gap:12px;margin-top:auto;flex-wrap:wrap}
+.room-body .acts .btn{height:48px;padding:0 20px;font-size:12px;flex:1 1 auto}
+.room-body .acts .btn.line{background:transparent;border:1px solid var(--navy);color:var(--navy)}
+.room-body .acts .btn.line:hover{background:var(--navy);color:#fff}
+.amen{margin-top:70px;background:var(--navy);color:#fff;border-radius:var(--r);padding:48px}
+.amen h3{color:#fff;font-size:26px;margin-bottom:26px}
+.amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 24px;font-size:14.5px;color:#d3d5ea}
+.amen-grid span{display:flex;align-items:center;gap:12px}
+.amen-grid .dia{background:var(--gold)}
+
+/* dining */
+.dining-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.dining-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dining-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.dining-imgs img:first-child{grid-column:1/3;aspect-ratio:16/9}
+.dine-list{display:grid;grid-template-columns:1fr 1fr;gap:24px 34px;margin-top:30px}
+.dine-list b{display:block;font-family:var(--serif);font-size:20px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.dine-list span{font-size:14.5px;color:var(--ink-2)}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;font-weight:600;color:#003580;background:#e8eef8;padding:3px 10px;border-radius:30px}
+
+/* services */
+#hizmetler{background:var(--sand)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.svc{background:#fff;border-radius:var(--r);padding:32px 30px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.svc i{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-bottom:18px}
+.svc b{display:block;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.svc span{font-size:14.5px;color:var(--ink-2)}
+.know{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;background:var(--navy);color:#fff;border-radius:var(--r)}
+.know div{padding:26px 28px;border-right:1px solid rgba(255,255,255,.12)}
+.know div:last-child{border:0}
+.know small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.know strong{font-family:var(--serif);font-size:22px;font-weight:500}
+
+/* reviews */
+#yorumlar{background:#fff}
+.rev-top{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:center;margin-bottom:56px}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;text-align:center;background:var(--ivory)}
+.sc .big{font-family:var(--serif);font-size:46px;color:var(--navy);line-height:1}
+.sc .big small{font-size:18px;color:var(--muted)}
+.sc .src{font-weight:600;font-size:14px;margin-top:10px}
+.sc .cnt{font-size:12.5px;color:var(--muted)}
+.sc.bk{background:#003580;border-color:#003580;color:#fff}
+.sc.bk .big{color:#fff}.sc.bk .big small,.sc.bk .cnt{color:#b8c8e6}
+.sc .lbl{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.06em;background:#febb02;color:#1a1a1a;padding:2px 8px;border-radius:3px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--ivory);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column}
+.rev .q{font-family:var(--serif);font-size:44px;line-height:.6;color:var(--gold);height:22px}
+.rev p{font-size:15.5px;color:var(--ink);flex:1}
+.rev .who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
+.rev .who b{display:block;font-size:14px}
+.rev .who span{color:var(--muted)}
+.rev .tag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.tag.bk{background:#003580;color:#fff}.tag.hc{background:#d32f2f;color:#fff}.tag.ta{background:#00aa6c;color:#fff}
+.rev-more{text-align:center;margin-top:36px;font-size:14px;color:var(--muted)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:12px;margin-top:50px}
+.gal button{position:relative;overflow:hidden;border-radius:var(--r)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gal button:hover img{transform:scale(1.05)}
+.gal .w2{grid-column:span 2}.gal .h2{grid-row:span 2}
+
+/* location */
+#konum{background:var(--ivory)}
+.loc-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:46px}
+.dist{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.dist div{display:flex;justify-content:space-between;padding:13px 24px;border-bottom:1px solid var(--line);font-size:15px}
+.dist div:nth-child(odd){background:#faf7f1}
+.dist div:last-child{border:0}
+.dist b{color:var(--teal);font-weight:600}
+.getting{background:var(--navy);color:#fff;border-radius:var(--r);padding:34px 34px}
+.getting h3{color:var(--gold);font-family:var(--sans);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;margin-bottom:22px}
+.getting div{display:flex;gap:14px;margin-bottom:18px}
+.getting .dia{background:var(--gold);margin-top:9px}
+.getting b{display:block;font-weight:600}
+.getting span{font-size:14px;color:#c4c7df}
+.map{margin-top:28px;border-radius:var(--r);overflow:hidden;position:relative;height:360px;background:#e5e1d7 url(img/night-facade.webp) center/cover}
+.map::before{content:"";position:absolute;inset:0;background:rgba(18,22,63,.55)}
+.map button{position:absolute;inset:0;margin:auto;width:max-content;height:52px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.contact{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 40px;margin-top:28px;position:relative}
+.contact::before{content:"";position:absolute;left:40px;top:-1px;width:80px;height:3px;background:var(--gold)}
+.contact img{height:70px;width:auto}
+.contact small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:6px}
+.contact p{font-size:14.5px;color:var(--ink-2);line-height:1.65}
+.contact a:hover{color:var(--gold-d)}
+
+footer{background:var(--navy);color:#b9bcd6;padding:70px 0 34px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer img{height:64px;width:auto;margin-bottom:18px}
+footer h4{color:#fff;font-family:var(--serif);font-weight:500;font-size:18px;margin-bottom:14px}
+footer a:hover{color:#fff}
+footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#8f93b5}
+
+/* lightbox, mobile bar, toast */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,32,.94);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .x,.lb .p,.lb .n{position:absolute;color:#fff;width:54px;height:54px;display:grid;place-items:center;font-size:28px}
+.lb .x{top:18px;right:18px}.lb .p{left:14px;top:50%;margin-top:-27px}.lb .n{right:14px;top:50%;margin-top:-27px}
+.lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#c9cbe0;font-size:14px}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:var(--r);font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:var(--sh);max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.demo-note{background:var(--sand);color:var(--ink-2);font-size:12.5px;text-align:center;padding:8px 16px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  nav.menu,.nav .btn.hide-m{display:none}
+  .burger{display:flex}
+  nav.menu.open{display:flex;position:fixed;top:116px;left:0;right:0;bottom:0;flex-direction:column;gap:0;background:var(--ivory);padding:20px 28px;font-size:22px;font-family:var(--serif);z-index:60}
+  nav.menu.open a{padding:16px 0;border-bottom:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr;max-height:none;min-height:0}
+  .hero-img{height:62vh;order:-1}
+  .hero-img::after{background:linear-gradient(0deg,rgba(18,22,63,1),transparent 40%)}
+  .hero-txt{padding:10px 28px 130px}
+  .booking form{grid-template-columns:1fr 1fr}
+  .booking label{border-bottom:1px solid var(--line)}
+  .booking .btn{grid-column:1/3;min-height:60px}
+  .direct-box,.about-grid,.dining-grid,.rev-top,.loc-grid{grid-template-columns:1fr;gap:40px}
+  .perks{grid-template-columns:1fr 1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .room,.room:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .room:nth-child(even) .room-media{order:0}
+  .room-media{min-height:0;aspect-ratio:4/3}
+  .amen-grid,.svc-grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .know{grid-template-columns:1fr 1fr}
+  .know div:nth-child(2){border-right:0}
+  .contact{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .rooms-head{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:76px 0}
+  .wrap{padding:0 20px}
+  .topbar .l a:nth-child(2){display:none}
+  .logo img{height:44px}
+  .hero h1{font-size:40px}
+  .hero-txt{padding:6px 20px 120px}
+  .booking form{grid-template-columns:1fr 1fr}
+  .booking label{padding:12px 16px}
+  .booking input,.booking select{font-size:18px}
+  .direct-box{padding:34px 24px}
+  .perks{grid-template-columns:1fr 1fr;gap:18px}
+  .amen-grid,.svc-grid,.rev-grid,.scores,.dine-list,.hl,.contact,.f-grid{grid-template-columns:1fr}
+  .stat strong{font-size:32px}
+  .room-body{padding:30px 24px}
+  .room-body h3{font-size:27px}
+  .amen{padding:34px 24px}
+  .gal{grid-auto-rows:140px}
+  .gal .w2{grid-column:span 2}
+  .know{grid-template-columns:1fr}
+  .know div{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .contact{padding:30px 24px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--navy);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:62px;color:#fff;font-size:11.5px;letter-spacing:.08em}
+  .mbar a.b{background:var(--gold);color:var(--navy);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  footer{padding-bottom:96px}
+  .about-imgs .b{margin-bottom:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-note" data-k="demo">Tasarım önizlemesi · Atölye K Dizayn tarafından Hotel Novano için hazırlanmıştır</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="l">
+      <a href="tel:+902125170660">+90 212 517 06 60</a>
+      <a href="mailto:info@hotelnovano.com">info@hotelnovano.com</a>
+      <a href="https://wa.me/902125170660" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="lang" role="group" aria-label="Dil">
+      <button data-lang="tr" class="on">TR</button><button data-lang="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Hotel Novano"><img src="img/logo-ink.png" alt="Hotel Novano" width="520" height="243"></a>
+    <nav class="menu" id="menu">
+      <a href="#otel" data-k="n1">Otel</a>
+      <a href="#odalar" data-k="n2">Odalar</a>
+      <a href="#kahvalti" data-k="n3">Kahvaltı</a>
+      <a href="#hizmetler" data-k="n4">Hizmetler</a>
+      <a href="#yorumlar" data-k="n5">Yorumlar</a>
+      <a href="#galeri" data-k="n6">Galeri</a>
+      <a href="#konum" data-k="n7">Konum</a>
+    </nav>
+    <a href="#rezervasyon" class="btn dark hide-m" data-k="book">Rezervasyon</a>
+    <button class="burger" aria-label="Menü" id="burger"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-txt">
+      <span class="eyebrow" data-k="h_eb">Butik Otel · Sultanahmet · İstanbul</span>
+      <h1 data-k="h_t">Osmanlı mirası,<br><em>modern konfor.</em></h1>
+      <p data-k="h_p">Akbıyık Caddesi'nde, Sultanahmet Camii'ne 150 metre mesafede 18 odalı butik otel. Ayasofya, Yerebatan ve Topkapı yürüme mesafesinde.</p>
+      <div class="hero-actions">
+        <a href="#rezervasyon" class="btn" data-k="h_b1">Müsaitlik sor</a>
+        <a href="#odalar" class="btn ghost" data-k="h_b2">Odaları gör</a>
+      </div>
+      <a href="#yorumlar" class="score-chip">
+        <b>9,1</b>
+        <span><strong data-k="h_s1">Harika · Booking.com</strong><small data-k="h_s2">1.257 misafir değerlendirmesi</small></span>
+      </a>
+    </div>
+    <div class="hero-img"><img src="img/facade-new.webp" alt="Hotel Novano dış cephe, Akbıyık Caddesi" fetchpriority="high"></div>
+  </div>
+</section>
+
+<div class="booking" id="rezervasyon">
+  <div class="wrap">
+    <form id="bform" autocomplete="off">
+      <label><span data-k="b_in">Giriş</span><input type="date" id="cin" required></label>
+      <label><span data-k="b_out">Çıkış</span><input type="date" id="cout" required></label>
+      <label><span data-k="b_ad">Yetişkin</span><select id="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label><span data-k="b_ch">Çocuk</span><select id="ch"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
+      <button class="btn" type="submit" data-k="b_go">Müsaitlik sor</button>
+    </form>
+    <div class="note">
+      <span><i class="dia"></i><span data-k="b_n1">Talebiniz WhatsApp'tan doğrudan resepsiyona iletilir</span></span>
+      <span id="nights"></span>
+    </div>
+  </div>
+</div>
+
+<section class="direct">
+  <div class="wrap">
+    <div class="direct-box reveal">
+      <div>
+        <span class="eyebrow" data-k="d_eb">Otelden doğrudan</span>
+        <h3 data-k="d_t">Doğrudan rezervasyonun ayrıcalıkları</h3>
+        <p data-k="d_p">Aracı yok. Talebiniz otel ekibine ulaşır, sorunuza resepsiyon yanıt verir.</p>
+      </div>
+      <div class="perks">
+        <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M12 4v16"/></svg></i><b data-k="p1t">Aracı komisyonu yok</b><span data-k="p1">Rezervasyon doğrudan otelle yapılır.</span></div>
+        <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h12a3 3 0 0 0 0-6H5v9a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4"/></svg></i><b data-k="p2t">Akşam çay & kahve</b><span data-k="p2">Her akşam 17:00–23:00 arası ikram.</span></div>
+        <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16l20-6-3 9H5z"/><path d="M8 13l-2-6h3l4 5"/></svg></i><b data-k="p3t">Havalimanı transferi</b><span data-k="p3">Uçuş bilginizle talep üzerine ayarlanır.</span></div>
+        <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 1 1-3.5-7.1L21 4v5h-5"/></svg></i><b data-k="p4t">Hızlı yanıt</b><span data-k="p4">7/24 resepsiyon, WhatsApp'tan iletişim.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stat-row reveal">
+    <div class="stat"><strong>18</strong><span data-k="s1">klimalı misafir odası</span></div>
+    <div class="stat"><strong>150 m</strong><span data-k="s2">Sultanahmet Camii'ne</span></div>
+    <div class="stat"><strong>9,1</strong><span data-k="s3">kahvaltı puanı · Booking.com</span></div>
+    <div class="stat"><strong>17–23</strong><span data-k="s4">ücretsiz çay & kahve</span></div>
+  </div>
+</section>
+
+<section id="otel">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-k="a_eb">Hikâyemiz</span>
+      <h2 data-k="a_t">Hotel Novano'ya hoş geldiniz</h2>
+      <p class="lead" data-k="a_p">Tarihi Sultanahmet'in kalbinde, Akbıyık Caddesi üzerinde yer alan Hotel Novano, Sultanahmet Camii'ne birkaç adım mesafede samimi bir butik oteldir. Odalarda Osmanlı karakteri çağdaş tasarımla buluşur: lüks kumaşlar, parke zeminler ve düşünülmüş konfor. Güler yüzlü ekibimiz her konaklamayı size özel kılar.</p>
+      <div class="hl">
+        <div><i class="dia"></i><p><b data-k="hl1t">Sultanahmet'in merkezinde</b><span data-k="hl1">Ayasofya, Sultanahmet Meydanı ve Yerebatan Sarnıcı 10 dakikalık yürüme mesafesinde.</span></p></div>
+        <div><i class="dia"></i><p><b data-k="hl2t">Osmanlı ile modern bir arada</b><span data-k="hl2">Lüks kumaşlar, parke zemin ve zarif iç mekânlar.</span></p></div>
+        <div><i class="dia"></i><p><b data-k="hl3t">Sessiz, ses yalıtımlı odalar</b><span data-k="hl3">Klima, ücretsiz Wi-Fi ve özel banyo.</span></p></div>
+        <div><i class="dia"></i><p><b data-k="hl4t">Konsiyerj ve günlük turlar</b><span data-k="hl4">Yerel öneriler, Sultanahmet turları ve transfer talep üzerine.</span></p></div>
+      </div>
+    </div>
+    <div class="about-imgs reveal">
+      <img class="a" src="img/entrance.webp" alt="Hotel Novano girişi" loading="lazy">
+      <img class="b" src="img/stairs.webp" alt="Otel lobisi ve merdiven" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="odalar">
+  <div class="wrap">
+    <div class="rooms-head reveal">
+      <div>
+        <span class="eyebrow" data-k="r_eb">Konaklama</span>
+        <h2 data-k="r_t">Odalar ve konfor</h2>
+        <p class="lead" data-k="r_p">18 klimalı odanın her biri Osmanlı esintili zarafeti modern konforla birleştirir: turkuaz ipekler, oymalı başlıklar, çini detaylar, kilimler ve sıcak parke zeminler. Tüm odalar ses yalıtımlıdır.</p>
+      </div>
+      <a href="#rezervasyon" class="btn dark" data-k="book">Rezervasyon</a>
+    </div>
+
+    <div class="room-list" id="rooms"></div>
+
+    <div class="amen reveal">
+      <h3 data-k="am_t">Oda olanakları</h3>
+      <div class="amen-grid" id="amen"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kahvalti">
+  <div class="wrap dining-grid">
+    <div class="dining-imgs reveal">
+      <img src="img/breakfast.webp" alt="Taş tonozlu kahvaltı salonu" loading="lazy">
+      <img src="img/breakfast-2.webp" alt="Kahvaltı büfesi" loading="lazy">
+      <img src="img/economy-2.webp" alt="Odada çay ve kahve" loading="lazy">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow" data-k="k_eb">Yeme & içme</span>
+      <h2 data-k="k_t">Sabahın tadını çıkarın, akşam dinlenin</h2>
+      <p class="lead" data-k="k_p">Taş tonozlu salonda keyifli bir kahvaltıdan akşam lobide bir içeceğe kadar konaklamanızın her anı rahat geçsin diye düşünüldü.</p>
+      <div class="dine-list">
+        <div><b data-k="k1t">Kahvaltı büfesi</b><span data-k="k1">Her gün 08:00–10:00. 10 yaş ve altı çocuklar ücretsiz.</span><br><span class="badge">Booking.com · 9,1</span></div>
+        <div><b data-k="k2t">Kafe & bistro</b><span data-k="k2">Rahat bir ortamda hafif yemekler ve atıştırmalıklar.</span></div>
+        <div><b data-k="k3t">Bar & lounge</b><span data-k="k3">Günü lobide bir içecekle kapatın ya da oda servisini tercih edin.</span></div>
+        <div><b data-k="k4t">Çay & kahve ikramı</b><span data-k="k4">Tüm misafirlerimize her akşam 17:00–23:00 arası ücretsiz.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hizmetler">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow" data-k="v_eb">Hizmetler</span>
+      <h2 data-k="v_t">Her ayrıntı sizin için</h2>
+      <p class="lead" data-k="v_p">Ekibimiz İstanbul'u en iyi şekilde yaşamanız için her zaman yardıma hazır.</p>
+    </div>
+    <div class="svc-grid" id="svc"></div>
+    <div class="know reveal">
+      <div><small data-k="g1">Giriş</small><strong data-k="g1v">14:00'ten itibaren</strong></div>
+      <div><small data-k="g2">Çıkış</small><strong data-k="g2v">11:00'e kadar</strong></div>
+      <div><small data-k="g3">Sigara</small><strong data-k="g3v">Sigara içilmeyen odalar</strong></div>
+      <div><small data-k="g4">Evcil hayvan</small><strong data-k="g4v">Kabul edilmiyor</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar">
+  <div class="wrap">
+    <div class="rev-top">
+      <div class="reveal">
+        <span class="eyebrow" data-k="y_eb">Misafir yorumları</span>
+        <h2 data-k="y_t">Misafirlerimiz ne diyor?</h2>
+        <p class="lead" data-k="y_p">Konum, güler yüzlü ekip ve kahvaltı, misafirlerimizin en çok övdüğü üç şey.</p>
+      </div>
+      <div class="scores reveal">
+        <div class="sc bk"><div class="big">9,1<small>/10</small></div><div class="src">Booking.com</div><span class="lbl" data-k="y_l">Harika</span><div class="cnt" data-k="y_c1">1.257 değerlendirme</div></div>
+        <div class="sc"><div class="big">9,2<small>/10</small></div><div class="src">Hotels.com</div><div class="cnt" data-k="y_c2">181 değerlendirme</div></div>
+        <div class="sc"><div class="big">4,6<small>/5</small></div><div class="src">Tripadvisor</div><div class="cnt" data-k="y_c3">295 değerlendirme</div></div>
+      </div>
+    </div>
+    <div class="rev-grid" id="revs"></div>
+    <p class="rev-more" data-k="y_m">Puanlar ve yorumlar misafirlerin ilgili platformlarda yayımladığı değerlendirmelerden alınmıştır (Kasım 2026). Yayındaki sitede en yeni Booking.com yorumları otomatik güncellenir.</p>
+  </div>
+</section>
+
+<section id="galeri">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow" data-k="gl_eb">Galeri</span>
+      <h2 data-k="gl_t">Otelden kareler</h2>
+    </div>
+    <div class="gal reveal" id="gal"></div>
+  </div>
+</section>
+
+<section id="konum">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-k="l_eb">Bizi bulun</span>
+      <h2 data-k="l_t">Konum ve iletişim</h2>
+      <p class="lead" data-k="l_p">Hotel Novano, eski şehrin cami ve müzeler bölgesinde, hareketli Akbıyık Caddesi üzerindedir. Önemli yerlerin neredeyse tamamına yürüyerek ulaşılır; Sultanahmet tramvay durağı yaklaşık 500 metre uzaklıktadır.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="dist reveal" id="dist"></div>
+      <div class="getting reveal">
+        <h3 data-k="l_g">Ulaşım</h3>
+        <div><i class="dia"></i><p><b data-k="t1t">Tramvay</b><span data-k="t1">Sultanahmet durağı · yaklaşık 500 m</span></p></div>
+        <div><i class="dia"></i><p><b data-k="t2t">Tren</b><span data-k="t2">Cankurtaran istasyonu · yaklaşık 5 dk yürüme</span></p></div>
+        <div><i class="dia"></i><p><b data-k="t3t">İstanbul Havalimanı (IST)</b><span data-k="t3">yaklaşık 44–47 km</span></p></div>
+        <div><i class="dia"></i><p><b data-k="t4t">Sabiha Gökçen (SAW)</b><span data-k="t4">yaklaşık 45 km</span></p></div>
+        <div><i class="dia"></i><p><b data-k="t5t">Havalimanı transferi</b><span data-k="t5">Talep üzerine otel tarafından ayarlanır</span></p></div>
+      </div>
+    </div>
+    <div class="map reveal" id="map"><button class="btn" id="mapbtn" data-k="l_map">Haritayı aç</button></div>
+    <div class="contact reveal">
+      <img src="img/logo-ink.png" alt="Hotel Novano" loading="lazy">
+      <div><small data-k="c1">Adres</small><p>Akbıyık Caddesi No: 74<br>Sultanahmet, 34400 İstanbul<br>Türkiye</p></div>
+      <div><small data-k="c2">Telefon</small><p><a href="tel:+902125170660">+90 212 517 06 60</a><br><a href="tel:+902125170661">+90 212 517 06 61</a><br>Faks: +90 212 517 06 63</p></div>
+      <div><small data-k="c3">Çevrimiçi</small><p><a href="mailto:info@hotelnovano.com">info@hotelnovano.com</a><br><a href="https://www.hotelnovano.com" target="_blank" rel="noopener">www.hotelnovano.com</a><br>GPS: 41.005 N, 28.980 E</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><img src="img/logo-ivory.png" alt="Hotel Novano" loading="lazy"><p data-k="f_p">Sultanahmet'te Osmanlı mirası ile modern konforu buluşturan 18 odalı butik otel.</p></div>
+      <div><h4 data-k="f1">Keşfedin</h4><p><a href="#odalar" data-k="n2">Odalar</a><br><a href="#kahvalti" data-k="n3">Kahvaltı</a><br><a href="#hizmetler" data-k="n4">Hizmetler</a><br><a href="#yorumlar" data-k="n5">Yorumlar</a></p></div>
+      <div><h4 data-k="f2">İletişim</h4><p><a href="tel:+902125170660">+90 212 517 06 60</a><br><a href="mailto:info@hotelnovano.com">info@hotelnovano.com</a><br><a href="https://wa.me/902125170660" target="_blank" rel="noopener">WhatsApp</a></p></div>
+      <div><h4 data-k="f3">Adres</h4><p>Akbıyık Caddesi No: 74<br>Sultanahmet, 34400 İstanbul</p></div>
+    </div>
+    <div class="bot">
+      <span>© 2026 Hotel Novano · Almak Turizm Otelcilik İnş. Tic. San. Ltd. Şti. · <span data-k="f_lic">Belge No</span> 2022-34-0049</span>
+      <span data-k="f_d">Tasarım: Atölye K Dizayn</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar">
+  <a href="tel:+902125170660"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-k="m1">Ara</span></a>
+  <a href="https://wa.me/902125170660" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.1z"/></svg><span>WhatsApp</span></a>
+  <a href="#rezervasyon" class="b" data-k="book">Rezervasyon</a>
+</nav>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf">
+  <button class="x" aria-label="Kapat">&times;</button><button class="p" aria-label="Önceki">&#8249;</button>
+  <img alt=""><button class="n" aria-label="Sonraki">&#8250;</button><div class="cap"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='902125170660';
+let L='tr';
+const ROOMS=[
+ {id:'single',imgs:['economy-1','economy-4','economy-3'],
+  tr:{n:'Tek Kişilik Oda',d:'Yalnız seyahat edenler için Osmanlı esintili detaylarla tamamlanmış, huzurlu ve özel bir oda.',cap:'1 kişi',bed:'Tek kişilik yatak',f:['Duşlu özel banyo','Klima','Ses yalıtımı']},
+  en:{n:'Single Room',d:'A refined, private retreat for the solo traveller, finished with Ottoman-inspired details.',cap:'1 guest',bed:'Single bed',f:['Private bathroom with shower','Air conditioning','Soundproofed']}},
+ {id:'double',imgs:['french-3','french-6','french-5','french-1'],
+  tr:{n:'Çift Kişilik Oda',d:'Rahat çift kişilik yatak, turkuaz tekstiller ve gün ışığını içeri alan Fransız balkon kapıları.',cap:'2 kişi',bed:'Çift kişilik yatak',f:['Balkon kapıları','Klima','Duşlu özel banyo']},
+  en:{n:'Double Room',d:'A comfortable double bed, rich turquoise textiles and French doors that let in the light.',cap:'2 guests',bed:'Double bed',f:['Balcony doors','Air conditioning','Private bathroom with shower']}},
+ {id:'budget',imgs:['french-4','french-2','french-7'],
+  tr:{n:'Ekonomik Çift Kişilik Oda',d:'Uygun fiyatla akıllı konfor: çift kişilik yatak, sıcak aydınlatma ve İznik esintili çini detaylar.',cap:'2 kişi',bed:'Çift kişilik yatak',f:['Duşlu özel banyo','Klima','Ses yalıtımı']},
+  en:{n:'Budget Double Room',d:'Smart comfort at great value, with one double bed, warm lighting and İznik-inspired tile details.',cap:'2 guests',bed:'Double bed',f:['Private bathroom with shower','Air conditioning','Soundproofed']}},
+ {id:'twin',imgs:['twin-1','twin-5','twin-2','twin-4'],
+  tr:{n:'Standart İki Yataklı Oda',d:'Oymalı başlığın altında iki ayrı yatak; arkadaşlar ve iş seyahatleri için ideal.',cap:'2 kişi',bed:'İki tek kişilik yatak',f:['Duşlu özel banyo','Klima','Çalışma masası']},
+  en:{n:'Standard Twin Room',d:'Two single beds beneath an ornate carved headboard, perfect for friends or colleagues.',cap:'2 guests',bed:'Two single beds',f:['Private bathroom with shower','Air conditioning','Desk & workspace']}},
+ {id:'triple',imgs:['triple-1','triple-2','triple-3','triple-5'],
+  tr:{n:'Standart Üç Kişilik Oda',d:'Üç misafir için ferah alan; Anadolu kilimleri, parke zemin ve Osmanlı karakteri. Çatı katı odalarında tavan penceresi.',cap:'3 kişi',bed:'Üç yatak',f:['Çatı katında tavan penceresi','Klima','Duşlu özel banyo']},
+  en:{n:'Standard Triple Room',d:'Generous space for three guests, with Anatolian kilim rugs, parquet floors and Ottoman character.',cap:'3 guests',bed:'Three beds',f:['Skylight in attic rooms','Air conditioning','Private bathroom with shower']}}
+];
+const AMEN={tr:['Klima','Ücretsiz Wi-Fi','Düz ekran akıllı TV','Duşlu özel banyo','Saç kurutma makinesi & terlik','Oda içi kasa','Çalışma masası','Telefon','Ses yalıtımlı odalar','Minibar (seçili odalar)','Balkon (seçili odalar)','Sigara içilmeyen odalar'],
+ en:['Air conditioning','Free Wi-Fi','Flat-screen smart TV','Private shower','Hair dryer & slippers','In-room safe','Desk & workspace','Telephone','Soundproofed rooms','Minibar (select rooms)','Balcony (select rooms)','Non-smoking rooms']};
+const SVC=[
+ ['M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z',{tr:['Konsiyerj','Konaklamanız için yerel bilgiler ve kişisel öneriler.'],en:['Concierge','Local insight and personal recommendations for your stay.']}],
+ ['M3 11l9-7 9 7v9H3z',{tr:['Günlük Sultanahmet turları','Otelin düzenlediği eski şehir rehberli turları.'],en:['Daily Sultanahmet tours','Guided tours of the old city organised by the hotel.']}],
+ ['M2 16l20-6-3 9H5z',{tr:['Havalimanı transferi','Talep üzerine. Uçuş bilgilerinizi en az 1 gün önce paylaşın.'],en:['Airport transfer','On request. Please share flight details at least 1 day before arrival.']}],
+ ['M4 17h16l-2-7H6zM7 17v3M17 17v3',{tr:['Bölge servisi','Yakın noktalara konforlu ulaşım (ücretli).'],en:['Area shuttle','Convenient rides to nearby destinations (surcharge applies).']}],
+ ['M6 3h12l-1 6H7zM7 9l2 12h6l2-12',{tr:['Çamaşır & kuru temizleme','Seyahat boyunca kıyafetleriniz hep taze.'],en:['Laundry & dry cleaning','Keep your travel wardrobe fresh throughout your stay.']}],
+ ['M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01',{tr:['Bahçe & ücretsiz Wi-Fi','Huzurlu bir bahçe ve her yerde ücretsiz Wi-Fi.'],en:['Garden & free Wi-Fi','A tranquil garden and complimentary Wi-Fi throughout.']}]
+];
+const REVS=[
+ {src:'bk',who:'Agustina',from:{tr:'Uruguay',en:'Uruguay'},t:'“The room was gorgeous! The staff very warm and friendly, the breakfast very good…”'},
+ {src:'bk',who:{tr:'Booking.com misafiri',en:'Booking.com guest'},from:{tr:'Doğrulanmış konaklama',en:'Verified stay'},t:'“Pretty friendly and helpful staff, they allowed me to check in earlier than planned. The hotel is 5 minutes from Hagia Sofia and blue mosque…”'},
+ {src:'hc',who:'Romerson',from:{tr:'4 gece konaklama',en:'4-night trip'},t:'“Se eu voltar para Istambul, com certeza ficarei novamente no Hotel Novano. Recomendo sem pensar duas vezes.”'},
+ {src:'hc',who:{tr:'Hotels.com misafiri',en:'Hotels.com guest'},from:{tr:'Doğrulanmış yorum',en:'Verified review'},t:'“İstanbul\'a her gelişimde bu otelde kalmayı tercih ediyorum. Sultanahmet civarlarında en güzel butik otel diyebilirim. Gerek oda konforu gerek personel ve kahvaltı her şey çok güzel.”'},
+ {src:'ta',who:'Jane W',from:{tr:'5/5 · 4 gece',en:'5/5 · 4 nights'},t:{tr:'“Hotel Novano\'da 4 gece kaldık. Personel çok hoş, kibar ve güler yüzlüydü. Odamız her gün temizleniyor, havlular ve çarşaflar değiştiriliyordu.”',en:'“We stayed 4 nights at Hotel Novano. The staff were lovely, polite and friendly. Our room was cleaned every day, with fresh towels and sheets.”'}},
+ {src:'ta',who:{tr:'Tripadvisor misafiri',en:'Tripadvisor guest'},from:{tr:'Doğrulanmış yorum',en:'Verified review'},t:{tr:'“Konumu mükemmel; Sultanahmet Camii\'ne güvenli bir bölgede yürüyerek 5 dakika. Her zaman sizi bekleyen çay, bisküvi ve meyve var.”',en:'“The location is perfect, a safe 5-minute walk from the Blue Mosque. There is always tea, biscuits and fruit waiting for you.”'}}
+];
+const SRC={bk:'Booking.com',hc:'Hotels.com',ta:'Tripadvisor'};
+const DIST=[['Sultanahmet Camii','Blue Mosque','≈150 m'],['Ayasofya','Hagia Sophia','0,5 km'],['Sultanahmet Meydanı','Sultanahmet Square','0,5 km'],['Yerebatan Sarnıcı','Basilica Cistern','0,6 km'],['Türk ve İslam Eserleri Müzesi','Turkish & Islamic Arts Museum','0,6 km'],['Gülhane Parkı','Gülhane Park','0,8 km'],['İstanbul Arkeoloji Müzeleri','Istanbul Archaeology Museums','0,9 km'],['Kapalıçarşı','Grand Bazaar','1,3 km'],['Topkapı Sarayı','Topkapı Palace','1,6 km'],['Mısır Çarşısı','Egyptian Bazaar','1,7 km']];
+const GAL=[['facade-new','h2','Dış cephe','Exterior'],['breakfast-3','w2','Kahvaltı salonu','Breakfast room'],['terrace','','Teras','Terrace'],['french-1','','Odadan bir detay','Thoughtful touches'],['night-facade','w2','Akşam cephe','Evening facade'],['twin-1','','İki yataklı oda','Twin room'],['stairs','','Lobi','Lobby'],['triple-2','w2','Üç kişilik oda','Triple room'],['terrace-2','','Bahçe & teras','Garden & terrace'],['facade-2','','Akbıyık Caddesi','Akbıyık Street'],['french-6','','Çift kişilik oda','Double room'],['economy-3','','Çay & kahve köşesi','Tea & coffee corner']];
+
+const EN={demo:'Design preview · prepared for Hotel Novano by Atölye K Dizayn',n1:'Hotel',n2:'Rooms',n3:'Breakfast',n4:'Services',n5:'Reviews',n6:'Gallery',n7:'Location',book:'Book now',
+h_eb:'Boutique hotel · Sultanahmet · Istanbul',h_t:'Where Ottoman heritage<br><em>meets modern comfort.</em>',h_p:'An 18-room boutique hotel on Akbıyık Caddesi, 150 metres from the Blue Mosque. Hagia Sophia, the Basilica Cistern and Topkapı are all within walking distance.',h_b1:'Check availability',h_b2:'View rooms',h_s1:'Wonderful · Booking.com',h_s2:'1,257 guest reviews',
+b_in:'Check-in',b_out:'Check-out',b_ad:'Adults',b_ch:'Children',b_go:'Check availability',b_n1:'Your request goes straight to reception via WhatsApp',
+d_eb:'Book direct',d_t:'The benefits of booking direct',d_p:'No middleman. Your request reaches our team and reception replies personally.',p1t:'No booking commission',p1:'You book directly with the hotel.',p2t:'Evening tea & coffee',p2:'Complimentary every evening, 17:00–23:00.',p3t:'Airport transfer',p3:'Arranged on request with your flight details.',p4t:'Fast replies',p4:'24-hour reception, reachable on WhatsApp.',
+s1:'air-conditioned rooms',s2:'to the Blue Mosque',s3:'breakfast rating · Booking.com',s4:'complimentary tea & coffee',
+a_eb:'Our story',a_t:'Welcome to Hotel Novano',a_p:'Tucked along Akbıyık Caddesi in the historic heart of Sultanahmet, Hotel Novano is an intimate boutique hotel just steps from the Blue Mosque. Spacious rooms blend Ottoman character with contemporary design: luxurious fabrics, parquet floors and thoughtful comforts. A warm, attentive team makes every stay feel personal.',
+hl1t:'Prime Sultanahmet location',hl1:'Within a 10-minute walk of Hagia Sophia, Sultanahmet Square and the Basilica Cistern.',hl2t:'Ottoman-meets-modern design',hl2:'Luxurious fabrics, parquet floors and elegant, spacious interiors.',hl3t:'Quiet, soundproofed rooms',hl3:'Air-conditioned comfort with free Wi-Fi and a private bathroom.',hl4t:'Concierge & daily tours',hl4:'Local insight, Sultanahmet tours and airport transfers on request.',
+r_eb:'Accommodation',r_t:'Rooms & comfort',r_p:'Each of our 18 air-conditioned rooms pairs Ottoman-inspired elegance with modern convenience: turquoise silks, carved headboards, tile-framed details, kilim rugs and warm parquet floors. Every room is soundproofed.',am_t:'In-room amenities',
+k_eb:'Dining',k_t:'Savour the morning, unwind at night',k_p:'From a leisurely breakfast under the stone vaults to an evening drink in our lounge, every moment of your stay is designed to feel effortless.',k1t:'Breakfast buffet',k1:'Served daily 08:00–10:00. Children aged 10 and under eat free.',k2t:'Café & bistro',k2:'Light meals and snacks in a relaxed setting.',k3t:'Bar & lounge',k3:'Finish the day with a drink in our lounge, or enjoy room service.',k4t:'Tea & coffee',k4:'Complimentary for all guests every evening, 17:00–23:00.',
+v_eb:'Services',v_t:'Every detail, taken care of',v_p:'Our team is always happy to help you make the most of Istanbul.',g1:'Check-in',g1v:'From 14:00',g2:'Check-out',g2v:'Until 11:00',g3:'Smoking',g3v:'Non-smoking rooms',g4:'Pets',g4v:'Not accepted',
+y_eb:'Guest reviews',y_t:'What our guests say',y_p:'Location, a friendly team and breakfast: the three things our guests praise most.',y_l:'Wonderful',y_c1:'1,257 reviews',y_c2:'181 reviews',y_c3:'295 reviews',y_m:'Scores and reviews are taken from guest reviews published on each platform (November 2026). On the live site the newest Booking.com reviews update automatically.',
+gl_eb:'Gallery',gl_t:'Moments at the hotel',l_eb:'Find us',l_t:'Location & contact',l_p:'Hotel Novano sits on lively Akbıyık Caddesi in the old city\'s mosque-and-museum district. Almost every major landmark is reachable on foot, and the Sultanahmet tram stop is about 500 m away.',l_g:'Getting here',t1t:'Tram',t1:'Sultanahmet stop · approx. 500 m',t2t:'Train',t2:'Cankurtaran station · about 5 min walk',t3t:'Istanbul Airport (IST)',t3:'approx. 44–47 km',t4t:'Sabiha Gökçen (SAW)',t4:'approx. 45 km',t5t:'Airport transfer',t5:'Arranged by the hotel on request',l_map:'Open the map',c1:'Address',c2:'Phone',c3:'Online',
+f_p:'An 18-room boutique hotel in Sultanahmet where Ottoman heritage meets modern comfort.',f1:'Explore',f2:'Contact',f3:'Address',f_lic:'Licence No',f_d:'Design: Atölye K Dizayn',m1:'Call'};
+const TR={};document.querySelectorAll('[data-k]').forEach(e=>{if(!(e.dataset.k in TR))TR[e.dataset.k]=e.innerHTML});
+const pick=v=>typeof v==='object'?v[L]:v;
+const ico='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">';
+const IMG=n=>'img/'+n+'.webp', SM=n=>'img/'+n+'-sm.webp';
+
+function renderRooms(){
+  const el=document.getElementById('rooms');
+  el.innerHTML=ROOMS.map((r,i)=>{const t=r[L];return `<article class="room reveal in" data-i="${i}">
+   <div class="room-media"><div class="slides">${r.imgs.map((m,j)=>`<img src="${j?SM(m):IMG(m)}" data-full="${IMG(m)}" alt="${t.n}" class="${j?'':'on'}" loading="lazy">`).join('')}</div>
+    <span class="count">1 / ${r.imgs.length}</span>
+    <div class="arrows"><button data-d="-1" aria-label="prev">&#8249;</button><button data-d="1" aria-label="next">&#8250;</button></div></div>
+   <div class="room-body"><span class="no">0${i+1}</span><h3>${t.n}</h3><p>${t.d}</p>
+    <div class="facts"><span>${ico}<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>${t.cap}</span><span>${ico}<path d="M3 18V8M21 18v-5H3M7 13V9h5v4"/></svg>${t.bed}</span></div>
+    <ul>${t.f.map(x=>`<li><i class="dia"></i>${x}</li>`).join('')}</ul>
+    <div class="acts"><button class="btn ask" data-room="${t.n}">${L=='tr'?'Bu odayı sor':'Ask about this room'}</button><button class="btn line photos">${L=='tr'?'Fotoğraflar':'Photos'} (${r.imgs.length})</button></div></div></article>`}).join('');
+  el.querySelectorAll('.room').forEach(card=>{
+    const imgs=[...card.querySelectorAll('.slides img')];let k=0;const cnt=card.querySelector('.count');
+    const go=d=>{imgs[k].classList.remove('on');k=(k+d+imgs.length)%imgs.length;const im=imgs[k];if(!im.src.includes(im.dataset.full))im.src=im.dataset.full;im.classList.add('on');cnt.textContent=(k+1)+' / '+imgs.length};
+    card.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>go(+b.dataset.d));
+    let sx=0;card.querySelector('.room-media').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+    card.querySelector('.room-media').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+    card.querySelector('.photos').onclick=()=>openLB(ROOMS[card.dataset.i].imgs.map(m=>[m,ROOMS[card.dataset.i][L].n]),k);
+    card.querySelector('.ask').onclick=e=>{window.__room=e.target.dataset.room;document.getElementById('rezervasyon').scrollIntoView({behavior:'smooth'});toast(L=='tr'?e.target.dataset.room+' seçildi. Tarihleri seçip “Müsaitlik sor”a dokunun.':e.target.dataset.room+' selected. Pick your dates and tap “Check availability”.')};
+  });
+}
+function renderRest(){
+  document.getElementById('amen').innerHTML=AMEN[L].map(a=>`<span><i class="dia"></i>${a}</span>`).join('');
+  document.getElementById('svc').innerHTML=SVC.map(([p,s])=>`<div class="svc reveal in"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${p}"/></svg></i><b>${s[L][0]}</b><span>${s[L][1]}</span></div>`).join('');
+  document.getElementById('revs').innerHTML=REVS.map(r=>`<div class="rev reveal in"><div class="q">“</div><p>${pick(r.t).replace(/^“|”$/g,'')}</p><div class="who"><div><b>${pick(r.who)}</b><span>${pick(r.from)}</span></div><span class="tag ${r.src}">${SRC[r.src]}</span></div></div>`).join('');
+  document.getElementById('dist').innerHTML=DIST.map(d=>`<div><span>${L=='tr'?d[0]:d[1]}</span><b>${d[2]}</b></div>`).join('');
+  document.getElementById('gal').innerHTML=GAL.map((g,i)=>`<button class="${g[1]}" data-i="${i}"><img src="${SM(g[0])}" alt="${L=='tr'?g[2]:g[3]}" loading="lazy"></button>`).join('');
+  document.querySelectorAll('#gal button').forEach(b=>b.onclick=()=>openLB(GAL.map(g=>[g[0],L=='tr'?g[2]:g[3]]),+b.dataset.i));
+}
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;const v=l=='en'?EN[k]:TR[k];if(v!=null)e.innerHTML=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang==l));
+  renderRooms();renderRest();nights();
+  try{localStorage.setItem('nv-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* lightbox */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('.cap');let LS=[],LK=0;
+function openLB(list,k){LS=list;LK=k;showLB();lb.classList.add('on');document.body.style.overflow='hidden'}
+function showLB(){lbi.src=IMG(LS[LK][0]);lbi.alt=LS[LK][1];lbc.textContent=LS[LK][1]+' · '+(LK+1)+' / '+LS.length}
+function closeLB(){lb.classList.remove('on');document.body.style.overflow=''}
+lb.querySelector('.x').onclick=closeLB;lb.querySelector('.p').onclick=()=>{LK=(LK-1+LS.length)%LS.length;showLB()};lb.querySelector('.n').onclick=()=>{LK=(LK+1)%LS.length;showLB()};
+lb.onclick=e=>{if(e.target===lb)closeLB()};
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')closeLB();if(e.key=='ArrowLeft')lb.querySelector('.p').click();if(e.key=='ArrowRight')lb.querySelector('.n').click()});
+
+/* booking */
+const cin=document.getElementById('cin'),cout=document.getElementById('cout');
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const t0=new Date();t0.setHours(12);const t1=new Date(t0);t1.setDate(t1.getDate()+1);const t2=new Date(t0);t2.setDate(t2.getDate()+3);
+cin.min=iso(t0);cin.value=iso(t1);cout.min=iso(t1);cout.value=iso(t2);
+function nights(){const n=Math.round((new Date(cout.value)-new Date(cin.value))/864e5);document.getElementById('nights').textContent=n>0?(L=='tr'?n+' gece':n+(n>1?' nights':' night')):'';return n}
+cin.onchange=()=>{const a=new Date(cin.value);a.setDate(a.getDate()+1);cout.min=iso(a);if(new Date(cout.value)<=new Date(cin.value))cout.value=iso(a);nights()};cout.onchange=nights;
+function fmt(v){return new Date(v).toLocaleDateString(L=='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric'})}
+document.getElementById('bform').onsubmit=e=>{e.preventDefault();const n=nights();if(n<1){toast(L=='tr'?'Çıkış tarihi girişten sonra olmalı.':'Check-out must be after check-in.');return}
+  const ad=document.getElementById('ad').value,ch=document.getElementById('ch').value,room=window.__room;
+  const msg=L=='tr'?`Merhaba Hotel Novano,\n${fmt(cin.value)} – ${fmt(cout.value)} (${n} gece) tarihleri için ${ad} yetişkin${ch>0?', '+ch+' çocuk':''}${room?', '+room:''} müsaitlik ve fiyat bilgisi rica ediyorum.`:`Hello Hotel Novano,\nCould you please share availability and rates for ${fmt(cin.value)} – ${fmt(cout.value)} (${n} night${n>1?'s':''}), ${ad} adult${ad>1?'s':''}${ch>0?', '+ch+' child'+(ch>1?'ren':''):''}${room?', '+room:''}?`;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')};
+
+/* menu, map, toast, reveal */
+const menu=document.getElementById('menu');document.getElementById('burger').onclick=()=>menu.classList.toggle('open');menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+document.getElementById('mapbtn').onclick=()=>{document.getElementById('map').innerHTML='<iframe title="Hotel Novano" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hotel+Novano,+Akb%C4%B1y%C4%B1k+Cad.+No:74,+Sultanahmet,+Fatih,+%C4%B0stanbul&output=embed"></iframe>'};
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3600)}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(e=>io?io.observe(e):e.classList.add('in'));
+
+let saved='tr';try{saved=localStorage.getItem('nv-lang')||((navigator.language||'').startsWith('tr')?'tr':'en')}catch(e){}
+setLang(saved==='en'?'en':'tr');
+</script>
+</body>
+</html>

@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<script>document.documentElement.classList.add('js-motion')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Berce · Sultanahmet, İstanbul</title>
+<meta name="description" content="Hotel Berce: Sultanahmet'te, Küçük Ayasofya'nın taş döşeli Mustafapaşa Sokağı'nda butik otel. Sultanahmet Camii'ne 3 dakika. Aile ve stüdyo daireleri, teras, açık büfe kahvaltı.">
+<meta property="og:title" content="Hotel Berce · Sultanahmet, İstanbul">
+<meta property="og:description" content="Taş sokakta küçük bir otel. Sultanahmet Camii'ne 3 dakika.">
+<meta property="og:image" content="https://bakiserious.github.io/hotel-novano/berce/thumb.jpg">
+<meta name="theme-color" content="#3a2117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%233a2117'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23e2b45c' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/kapi-buyuk.webp" imagesrcset="img/kapi-900.webp 900w, img/kapi-buyuk.webp 1600w" imagesizes="100vw">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: sıcak, misafirperver, sakin lüks; az söz, büyük fotoğraf
+IDEA: gece yarısı Sultanahmet ara sokağında ışığı yanan otel kapısı
+PICTURE: otelin gerçek fotoğrafları + gün batımı Sultanahmet sahnesi
+COLOUR/TYPE: gece mavisi, kesme taş kreması, İznik kırmızısı; Cormorant + Manrope
+LAYOUT: tam ekran foto hero + rezervasyon, editoryal kolaj, foto kaydırmalı oda kartları, galeri, konum
+*/
+:root{
+  --gece:#3a2117;--gece-2:#28160f;          /* maun cephe */
+  --tas:#f7f6f2;--tas-2:#e8e5de;--cizgi:#d4cfc4; /* badana, taş */
+  --murekkep:#211915;--gri:#5f5750;
+  --altin:#e2b45c;                            /* fener ışığı */
+  --mercan:#3d5f3a;--mercan-2:#2e4a2c;        /* sarmaşık yeşili */
+  --firuze:#7a5236;
+  --serif:"Libre Caslon Text",Georgia,serif;--sans:"Albert Sans",system-ui,sans-serif;
+  --max:1240px;--ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--murekkep);background:var(--tas);font-size:clamp(15.5px,1.02vw,17px);line-height:1.65;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mercan);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2 em,h3 em{font-style:italic;color:var(--mercan)}
+.koyu h2 em,.koyu h3 em,.hero h1 em{color:var(--altin)}
+.ust-baslik{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gri);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ust-baslik:before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 15px/1 var(--sans);padding:18px 26px;min-height:52px;border:1px solid currentColor;border-radius:2px;text-decoration:none;cursor:pointer;background:transparent;transition:background .25s,color .25s,border-color .25s}
+.btn-dolu{background:var(--mercan);border-color:var(--mercan);color:#fff}
+.btn-dolu:hover{background:var(--mercan-2);border-color:var(--mercan-2)}
+section{padding:clamp(76px,10vw,140px) 0}
+
+/* PERDE (açılış) */
+.perde{position:fixed;inset:0;z-index:100;background:var(--gece);display:grid;place-items:center;animation:perde .8s .7s cubic-bezier(.8,0,.2,1) forwards;pointer-events:none}
+.perde-ic{text-align:center;color:#fff;opacity:0;animation:belir .5s .05s forwards,perdeyazi .35s .6s forwards}
+.perde-ic span{display:block;font-family:var(--serif);font-size:clamp(44px,7vw,84px);line-height:1}
+.perde-ic i{color:var(--altin)}
+.perde-ic small{display:block;margin-top:12px;font-size:14px;color:rgba(255,255,255,.7)}
+@keyframes perde{to{transform:translateY(-100%)}}
+@keyframes perdeyazi{to{opacity:0;transform:translateY(-20px)}}
+
+/* ÜST BAR */
+.atla{position:absolute;left:12px;top:-60px;z-index:120;background:#fff;color:var(--murekkep);padding:10px 14px;font-weight:600}
+.atla:focus{top:12px}
+.ust{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;transition:background .35s,color .35s,box-shadow .35s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.ust.sakli{transform:translateY(-100%)}
+.ust.kati{background:rgba(244,239,230,.97);color:var(--murekkep);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.ust .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
+.logo{font-family:var(--serif);font-size:30px;text-decoration:none;line-height:1;display:flex;flex-direction:column}
+.logo i{font-style:italic}
+.logo small{font-family:var(--sans);font-size:12px;margin-top:5px;opacity:.8}
+.menu{display:flex;gap:28px;list-style:none;font-size:13.5px;font-weight:400;letter-spacing:.04em}
+.menu a{text-decoration:none;position:relative;padding:6px 0}
+.menu a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:hover:after{transform:scaleX(1)}
+.sag{display:flex;align-items:center;gap:14px}
+.dil{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid currentColor;color:inherit;font:600 13px var(--sans);width:52px;height:40px;border-radius:2px;cursor:pointer;text-align:center;text-align-last:center;padding:0}
+.dil option{color:#211915}
+html[lang=ru]{--serif:"PT Serif",Georgia,serif;--sans:"PT Sans",system-ui,sans-serif}
+html[lang=ar]{--serif:"Noto Naskh Arabic",serif;--sans:"Noto Sans Arabic",system-ui,sans-serif}
+html[dir=rtl] .g-serit,html[dir=rtl] .kayan .serit,html[dir=rtl] .hmap{direction:ltr}
+html[dir=rtl] .hero h1{letter-spacing:0}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.4}
+html[lang=ar] .satir{padding-bottom:.12em}
+.ust .btn{padding:12px 18px;min-height:42px;font-size:12px}
+.burger{display:none;background:none;border:0;color:inherit;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto}
+.mmenu{position:fixed;inset:0;background:var(--gece);color:#fff;z-index:60;display:flex;flex-direction:column;padding:24px 28px 40px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.mmenu.acik{transform:none;visibility:visible}
+.mmenu .kapat{align-self:flex-end;background:none;border:0;color:#fff;font-size:36px;width:48px;height:48px;cursor:pointer}
+.mmenu ul{list-style:none;margin:auto 0}
+.mmenu li a{display:block;font-family:var(--serif);font-size:clamp(40px,11vw,58px);text-decoration:none;line-height:1.22}
+.mmenu li a:hover{color:var(--altin);font-style:italic}
+.m-dugme{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:22px}
+.m-dugme .btn{color:#fff}
+.mmenu .alt{font-size:14px;color:rgba(255,255,255,.8);display:flex;flex-wrap:wrap;gap:6px 14px}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#0c1220;padding:0}
+.hero-foto{position:absolute;inset:0}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.92) contrast(1.05);opacity:0;transform:scale(1.1);transition:opacity 1.6s ease,transform 9s linear}
+.hero-foto img.on{opacity:1;transform:scale(1)}
+.hero-foto img.ilk{opacity:1;transition:transform 9s linear}
+.slayt-bilgi{position:absolute;right:clamp(20px,4vw,48px);top:110px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:13px;color:rgba(255,255,255,.85)}
+.cizgiler{display:flex;gap:6px}
+.cizgiler i{width:34px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.cizgiler i.on:after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:dolum 6s linear forwards}
+@keyframes dolum{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(26,14,9,.82) 0%,rgba(26,14,9,.5) 38%,rgba(26,14,9,0) 70%),linear-gradient(180deg,rgba(26,14,9,.55) 0%,rgba(26,14,9,0) 25%,rgba(26,14,9,0) 55%,rgba(26,14,9,.9) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-metin{padding-bottom:34px}
+.adres-satir{color:var(--altin);font-size:15px;margin-bottom:18px}
+.hero h1{font-size:clamp(48px,6.6vw,98px);font-weight:400;max-width:14ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.satir{display:block;overflow:hidden;padding-bottom:.06em}
+.satir>span{display:inline-block;transform:translateY(105%);animation:yuksel 1s .9s var(--ease) forwards}
+.satir:nth-child(2)>span{animation-delay:1s}.satir:nth-child(3)>span{animation-delay:1.1s}
+@keyframes yuksel{to{transform:none}}
+.hero-alt{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-top:24px}
+.hero-alt p{max-width:46ch;color:rgba(255,255,255,.86);opacity:0;animation:belir .9s 1.3s forwards}
+@keyframes belir{to{opacity:1}}
+.puan{display:flex;gap:18px;align-items:center;font-size:13px;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.7);opacity:0;animation:belir .9s 1.45s forwards}
+.puan b{font-family:var(--serif);font-size:38px;font-weight:400;color:#fff;line-height:1}
+.puan span{display:block;max-width:15ch;line-height:1.35}
+.rez{display:grid;grid-template-columns:1fr 1fr 1.45fr auto;background:var(--tas);color:var(--murekkep);border-top:3px solid var(--mercan)}
+.rez label{display:flex;flex-direction:column;gap:4px;padding:15px 22px;border-right:1px solid var(--tas-2);font-size:12.5px;font-weight:600;color:var(--gri);cursor:pointer;white-space:nowrap}
+.rez input,.rez select{font:500 16.5px var(--sans);color:var(--murekkep);background:none;border:0;padding:2px 0;width:100%;letter-spacing:0;text-transform:none;min-height:30px}
+.rez .btn{border-radius:0;padding:0 34px;min-height:78px}
+.rez-not{font-size:12.5px;color:rgba(255,255,255,.75);padding:14px 0 20px}
+.rez-not b{color:var(--altin);font-weight:600}
+.rez-not a{color:var(--altin);font-weight:700}
+
+/* OTEL: kolaj */
+.giris{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,100px);align-items:center}
+.giris h2{font-size:clamp(40px,5vw,72px)}
+.giris .metin p{max-width:56ch;margin-bottom:16px;color:#3b3833}
+.giris .metin p.buyuk{font-family:var(--serif);font-size:clamp(22px,1.9vw,28px);line-height:1.4;color:var(--murekkep);margin-top:22px}
+.kolaj{position:relative;aspect-ratio:4/5}
+.kolaj figure{position:absolute;overflow:hidden;box-shadow:0 30px 60px -20px rgba(30,20,10,.35)}
+.kolaj figure img{width:100%;height:100%;object-fit:cover}
+.kolaj .k1{inset:0 18% 22% 0}
+.kolaj .k2{inset:46% 0 0 34%;border:8px solid var(--tas);transition-delay:.25s}
+.kolaj figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.olgular{display:flex;flex-wrap:wrap;column-gap:44px;margin-top:36px;border-top:1px solid var(--cizgi)}
+.olgular div{padding:20px 14px 0 0}
+.olgular b{display:block;font-family:var(--serif);font-size:clamp(34px,3.4vw,50px);font-weight:400;line-height:1;color:var(--gece)}
+.olgular span{font-size:13px;color:var(--gri)}
+
+.cini{height:44px;background-color:var(--gece);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23e2b45c' stroke-width='1'%3E%3Cpath d='M22 4 L40 22 L22 40 L4 22Z'/%3E%3Ccircle cx='22' cy='22' r='6'/%3E%3Cpath d='M22 4v6M22 34v6M4 22h6M34 22h6' stroke='%23a8432f'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* ODALAR */
+.odalar{background:var(--tas-2)}
+.bas{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;margin-bottom:52px;flex-wrap:wrap}
+.bas h2{font-size:clamp(40px,5.2vw,76px)}
+.bas>p{max-width:44ch;color:var(--gri)}
+.oda-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+.oda{background:var(--tas);display:flex;flex-direction:column}
+.oda:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr}
+.oda:first-child .kayan{aspect-ratio:auto;height:clamp(380px,38vw,540px)}
+.oda:first-child .sor{margin-top:12px}
+.oda:first-child .oda-ic{padding:clamp(28px,3.4vw,52px);justify-content:center}
+.oda:first-child h3{font-size:clamp(34px,3.4vw,50px)}
+.kayan{position:relative;aspect-ratio:4/3;background:#2a2420;overflow:hidden}
+.kayan .serit{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.kayan .serit::-webkit-scrollbar{display:none}
+.kayan .serit img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.kayan .ok{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(244,239,230,.92);color:var(--murekkep);font-size:18px;cursor:pointer;opacity:0;transition:opacity .25s;display:grid;place-items:center}
+.kayan:hover .ok,.kayan .ok:focus-visible{opacity:1}
+.kayan .ok.geri{left:12px}.kayan .ok.ileri{right:12px}
+.kayan .say{position:absolute;right:14px;top:16px;z-index:2;background:rgba(20,20,20,.55);color:#fff;font-size:12px;letter-spacing:.08em;padding:5px 9px;border-radius:20px}
+.kayan .nokta{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.kayan .nokta i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .3s,transform .3s}
+.kayan .nokta i.on{background:#fff;transform:scale(1.25)}
+.rozet{position:absolute;left:16px;top:16px;z-index:2;background:linear-gradient(160deg,#ecc878,#c99a45);color:#2b1a10;font:600 12.5px/1 var(--sans);padding:8px 14px 8px 26px;border-radius:3px 16px 16px 3px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.rozet:before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:rgba(43,26,16,.55)}
+.oda-ic{padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;flex:1}
+.oda h3{font-size:clamp(30px,2.8vw,40px);margin-bottom:6px}
+.oda .kim{font-size:14px;font-weight:600;color:var(--firuze);margin-bottom:14px}
+.oda p{color:#3b3833;margin-bottom:18px}
+.ozellik{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin-bottom:24px}
+.ozellik li{font-size:12.5px;border:1px solid var(--cizgi);padding:5px 11px;border-radius:40px;color:#3b3833}
+.oda .sor{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;color:var(--mercan);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--mercan);padding:14px 20px;min-height:48px;transition:background .25s,color .25s}
+.oda .sor:hover{background:var(--mercan);color:#fff}
+.ortak{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--gri)}
+.ortak b{color:var(--murekkep);font-weight:600}
+
+/* GÜN (sabitlenmiş) */
+.gun{background:var(--gece);color:var(--tas);padding:0}
+.gun-ic{display:grid;grid-template-columns:1fr 1fr}
+.gun-sol{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(217,178,111,.18)}
+.kemer{position:relative;width:min(76%,460px);aspect-ratio:3/4;border-radius:230px 230px 4px 4px;overflow:hidden;outline:1px solid var(--altin);outline-offset:12px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.kemer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.1s ease,transform 1.6s var(--ease)}
+.kemer img.on{opacity:1;transform:none}
+.gun-sag{padding:0 clamp(24px,5vw,80px)}
+.an{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0;opacity:.32;transition:opacity .6s}
+.an.aktif{opacity:1}
+.tadim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px;max-width:460px}
+.tadim img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid rgba(226,180,92,.35)}
+.an .saat{font-family:var(--sans);font-weight:600;font-size:15px;color:var(--altin);margin-bottom:12px}
+.an h3{font-size:clamp(36px,4.2vw,60px);margin-bottom:18px}
+.an p{max-width:44ch;color:rgba(244,239,230,.84)}
+
+/* GALERİ */
+.galeri{padding-bottom:0}
+.galeri .bas{margin-bottom:34px}
+.g-serit{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,28vw,400px);grid-template-rows:clamp(200px,22vw,300px) clamp(200px,22vw,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(20px,4vw,48px) 30px;scrollbar-width:thin}
+.g-serit button{border:0;padding:0;background:#222;cursor:zoom-in;overflow:hidden;scroll-snap-align:start;position:relative}
+.g-serit button.uzun{grid-row:span 2}
+.g-serit img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.g-serit button:hover img{transform:scale(1.05)}
+.g-kontrol{display:flex;gap:10px}
+@media (min-width:981px) and (prefers-reduced-motion:no-preference){
+  .g-sahne.pin{position:relative}
+  .g-sahne.pin .g-yapis{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+  .g-sahne.pin .g-serit{overflow:visible;will-change:transform;grid-template-rows:38vh 38vh;grid-auto-columns:30vw;padding-bottom:0}
+  .g-sahne.pin~* .g-kontrol,.galeri.pinli .g-kontrol{display:none}
+}
+.g-kontrol button{width:48px;height:48px;border-radius:50%;border:1px solid var(--murekkep);background:none;font-size:18px;cursor:pointer}
+.g-kontrol button:hover{background:var(--murekkep);color:var(--tas)}
+.kutu{position:fixed;inset:0;z-index:80;background:rgba(8,10,16,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
+.kutu.acik{display:flex}
+.kutu img{max-width:min(1200px,100%);max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.kutu button{position:absolute;background:none;border:0;color:#fff;font-size:34px;width:56px;height:56px;cursor:pointer}
+.kutu .k-kapat{top:10px;right:10px}.kutu .k-geri{left:6px;top:50%;transform:translateY(-50%)}.kutu .k-ileri{right:6px;top:50%;transform:translateY(-50%)}
+.kutu .k-say{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px}
+
+/* PUANLAR */
+.puanlar{background:var(--tas)}
+.p-grid{display:grid;grid-template-columns:1.1fr 1.9fr;gap:clamp(32px,5vw,80px);align-items:center}
+.p-grid h2{font-size:clamp(38px,4.6vw,64px)}
+.p-liste{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.p-liste li{padding:18px 0;border-bottom:1px solid var(--cizgi)}
+.p-liste .ust-s{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.p-liste .ust-s span{font-size:15px}
+.p-liste b{font-family:var(--serif);font-size:30px;font-weight:400;color:var(--gece)}
+.cubuk{height:4px;background:var(--tas-2)}
+.cubuk i{display:block;height:100%;background:var(--mercan);width:0;transition:width 1.4s var(--ease)}
+.gorun.ic .cubuk i{width:var(--w)}
+.kaynak{font-size:12.5px;color:var(--gri);margin-top:18px}
+
+/* KONUM */
+.konum{background:var(--tas-2)}
+.konum-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.konum h2{font-size:clamp(40px,5.2vw,76px);margin-bottom:20px}
+.mesafe{list-style:none;margin-top:30px;border-top:1px solid var(--cizgi)}
+.mesafe li{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--cizgi)}
+.mesafe .yer{font-family:var(--serif);font-size:clamp(21px,1.8vw,26px)}
+.mesafe .dk{font-weight:700;color:var(--mercan);font-size:14px;white-space:nowrap}
+.mesafe .m{font-size:13px;color:var(--gri);min-width:52px;text-align:right;white-space:nowrap}
+.harita{position:relative;background:#e8e5de;border:1px solid var(--cizgi);overflow:hidden;padding-bottom:86px}
+.hmap{display:block;width:100%;height:auto}
+.hmap .hm-deniz{font:italic 15px var(--serif);fill:#6f817b}
+.hm-rota{stroke:var(--mercan);stroke-width:2.2;stroke-dasharray:5 6;opacity:0;transition:opacity .35s}
+.hm-rota.on{opacity:1;animation:yuru 1s linear infinite}
+@keyframes yuru{to{stroke-dashoffset:-22}}
+.hm-yer circle{fill:#f7f6f2;stroke:var(--gece);stroke-width:2;transition:r .3s,fill .3s}
+.hm-yer text{font:600 13px var(--sans);fill:#4a403a;paint-order:stroke;stroke:#e8e5de;stroke-width:4px;stroke-linejoin:round;transition:fill .3s}
+.hm-yer.on circle{fill:var(--mercan);stroke:var(--mercan);r:8}
+.hm-yer.on text{fill:var(--murekkep)}
+.hm-ad{font:italic 17px var(--serif);fill:var(--murekkep);paint-order:stroke;stroke:#e8e5de;stroke-width:5px}
+.mesafe li{cursor:pointer;transition:background .25s,padding .25s}
+.mesafe li:hover,.mesafe li.on{background:rgba(61,95,58,.07);padding-left:12px}
+.mesafe li.on .yer{color:var(--mercan)}
+.harita .adres{position:absolute;left:16px;bottom:16px;right:16px;background:var(--tas);padding:16px 18px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.harita .adres b{display:block;font-family:var(--serif);font-size:22px;font-weight:400}
+
+/* HİZMETLER */
+.h-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:1px solid var(--cizgi)}
+.h-grid div{display:grid;grid-template-columns:30px 1fr;column-gap:18px;padding:20px 0;border-bottom:1px solid var(--cizgi)}
+.h-grid svg{width:26px;height:26px;stroke:var(--gece);fill:none;stroke-width:1.4;grid-row:span 2;margin-top:3px}
+.h-grid h3{font-size:21px;margin-bottom:2px}
+.h-grid p{font-size:15px;color:var(--gri)}
+.saatler{display:flex;gap:40px;flex-wrap:wrap;margin-top:36px;font-size:15px}
+.saatler b{font-family:var(--serif);font-size:30px;font-weight:400;margin-right:8px}
+
+/* DOĞRUDAN */
+.dogrudan{background:var(--gece);color:var(--tas);padding:34px 0;border-top:1px solid rgba(217,178,111,.25)}
+.d-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.d-grid div{padding-left:18px;border-left:1px solid var(--altin)}
+.d-grid b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;margin-bottom:4px;color:#fff}
+.d-grid span{font-size:14px;color:rgba(244,239,230,.75)}
+/* KAYAN YAZI */
+.kayar{overflow:hidden;background:var(--tas);border-block:1px solid var(--cizgi);padding:22px 0}
+.kayar-ic{display:flex;width:max-content;animation:kay 40s linear infinite}
+.kayar span{font-family:var(--serif);font-size:clamp(34px,5vw,64px);white-space:nowrap;color:var(--gece);font-style:italic}
+.kayar i{color:var(--mercan);font-style:normal;padding:0 .3em}
+@keyframes kay{to{transform:translateX(-50%)}}
+/* SSS */
+.sss{background:var(--tas-2)}
+.s-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(32px,5vw,80px);align-items:start}
+.s-grid h2{font-size:clamp(38px,4.6vw,64px)}
+.sss-liste{border-top:1px solid var(--cizgi)}
+.sss details{border-bottom:1px solid var(--cizgi)}
+.sss summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-family:var(--serif);font-size:clamp(21px,1.8vw,26px);position:relative}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary:after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:24px;color:var(--mercan);transition:transform .3s}
+.sss details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.sss details p{padding:0 0 22px;max-width:60ch;color:#3b3833}
+
+/* ODA TURU */
+.tur{position:fixed;inset:0;z-index:90;background:#0d0806;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.tur[hidden]{display:none}
+.tur-sahne{position:absolute;inset:0;cursor:grab;overflow:hidden}
+.tur-sahne:active{cursor:grabbing}
+.tur-ic{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 50%}
+.tur-ic img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+.tur-perde{position:absolute;inset:0;background:#0d0806;opacity:0;pointer-events:none;transition:opacity .5s .2s}
+.tur.yuru .tur-perde{opacity:1}
+.tur.yuru .tur-ic{transition:transform .8s cubic-bezier(.55,0,.75,.35),filter .8s;filter:blur(5px)}
+.tur.yuru .tur-hs{opacity:0;transition:opacity .2s}
+.tur.gel .tur-ic{animation:gel 1.1s cubic-bezier(.2,.7,.1,1)}
+@keyframes gel{from{filter:blur(4px) brightness(.6)}to{filter:none}}
+.tur-hs{position:absolute;inset:0}
+.hs{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:600 14px var(--sans);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hs i{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid #fff;animation:nabiz 2s infinite;flex:none}
+.hs i:after{content:"";position:absolute;inset:13px;border-radius:50%;background:#fff}
+.hs span{background:rgba(20,12,8,.62);padding:8px 12px;border-radius:20px;white-space:nowrap;transition:background .25s}
+.hs:hover span,.hs:focus-visible span{background:var(--mercan)}
+@keyframes nabiz{0%{box-shadow:0 0 0 0 rgba(226,180,92,.75)}70%{box-shadow:0 0 0 18px rgba(226,180,92,0)}100%{box-shadow:0 0 0 0 rgba(226,180,92,0)}}
+.tur:before,.tur:after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.tur:before{top:0;height:150px;background:linear-gradient(rgba(0,0,0,.62),transparent)}
+.tur:after{bottom:0;height:220px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.tur-ust{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px clamp(16px,3vw,36px);color:#fff}
+.tur-ust small{display:block;font-size:13px;color:var(--altin);margin-bottom:4px}
+.tur-ust b{display:block;font:400 clamp(26px,3vw,42px)/1.1 var(--serif)}
+.tur-ust span{font-size:14px;color:rgba(255,255,255,.75)}
+.tur-ust-sag{display:flex;gap:10px;align-items:center}
+.tur-oto{min-height:46px;padding:0 16px;border:1px solid rgba(255,255,255,.5);border-radius:24px;background:rgba(0,0,0,.25);color:#fff;font:600 14px var(--sans);cursor:pointer}
+.tur-oto.on{background:var(--mercan);border-color:var(--mercan)}
+.tur-kapat{width:50px;height:50px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:28px;cursor:pointer;flex:none}
+.tur-ipucu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;color:#fff;background:rgba(0,0,0,.55);padding:12px 18px;border-radius:30px;font-size:15px;pointer-events:none;transition:opacity .6s;text-align:center;max-width:86vw}
+.tur-ipucu.gizli{opacity:0}
+.tur-plan{position:absolute;z-index:3;left:50%;bottom:96px;transform:translateX(-50%);display:flex;gap:2px;background:rgba(20,12,8,.6);padding:6px;border-radius:30px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.tur-plan::-webkit-scrollbar{display:none}
+.tur-plan button{display:flex;align-items:center;gap:10px;background:none;border:0;color:rgba(255,255,255,.78);font:500 14px var(--sans);padding:8px 10px;border-radius:5px;cursor:pointer;text-align:start;white-space:nowrap;min-height:38px;flex:none;border-radius:20px}
+.tur-plan button:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.tur-plan button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tur-plan button.on{color:#fff;background:rgba(61,95,58,.9)}
+.tur-plan button.on:before{background:var(--altin);border-color:var(--altin)}
+.tur-alt{position:absolute;bottom:24px;left:0;right:0;z-index:3;display:flex;justify-content:center;align-items:center;gap:18px}
+.tur-alt button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.3);color:#fff;font-size:22px;cursor:pointer}
+.tur-alt button:hover{background:#fff;color:#000}
+.tur-nokta{display:flex;gap:7px}
+.tur-nokta i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.tur-nokta i.on{background:#fff}
+@media (max-width:980px){
+  .tur-plan{bottom:88px;border-radius:0;max-width:100vw;width:100vw}
+  .tur-ust b{font-size:24px}
+  .tur-oto{width:46px;padding:0;font-size:0}
+  .tur-oto span{display:none}
+  .tur-oto:before{content:"▶";font-size:15px}
+  .tur-oto.on:before{content:"❚❚";font-size:12px}
+  .tur-alt{bottom:16px}
+  .tur-oto{padding:0 12px;font-size:13px}
+  .hs span{font-size:13px;padding:7px 10px}
+  .hs i{width:40px;height:40px}.hs i:after{inset:11px}
+}
+.tur-ac{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:50px;padding:0 22px;border:1px solid rgba(255,255,255,.7);color:#fff;background:rgba(20,12,8,.35);font:600 15px var(--sans);cursor:pointer}
+.tur-ac:hover{background:#fff;color:var(--murekkep)}
+.tur-ac svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.oda-dugme{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.oda-dugme .sor{margin-top:0}
+.gez{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border:0;background:var(--gece);color:#fff;font:600 15px var(--sans);cursor:pointer;transition:background .25s}
+.gez:hover{background:#000}
+.gez svg{width:20px;height:20px;fill:none;stroke:var(--altin);stroke-width:1.5}
+
+/* DEFTER (iletişim formu) */
+.defter{max-width:640px;margin:0 auto;text-align:left;background:#fbfaf7;color:var(--murekkep);padding:30px clamp(20px,4vw,40px) 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;box-shadow:0 30px 70px rgba(0,0,0,.35);border-top:4px solid var(--altin)}
+.defter .tam{grid-column:1/-1}
+.d-bas{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.d-bas span{font-family:var(--serif);font-size:28px}
+.d-bas small{font-size:13px;color:var(--gri)}
+.defter label{display:flex;flex-direction:column;padding:10px 0 6px;font-size:13px;font-weight:600;color:var(--gri)}
+.defter input,.defter select{font:500 17px var(--sans);color:var(--murekkep);border:0;border-bottom:1px solid #bfb7a8;background:transparent;padding:8px 0;min-height:44px;border-radius:0}
+.defter input:focus,.defter select:focus{outline:none;border-bottom:2px solid var(--mercan)}
+.defter .btn{margin-top:14px;width:100%}
+.d-hata{grid-column:1/-1;color:#9b2c1f;font-size:14px;min-height:0;margin-top:6px}
+.d-alt{margin-top:12px;font-size:14px;color:var(--gri);text-align:center}
+.d-alt a{color:var(--murekkep);font-weight:600}
+.iletisim .defter p{max-width:none;margin:0;color:var(--gri)}
+.iletisim .defter p.d-hata{color:#9b2c1f;margin-top:6px}
+.iletisim .defter p.d-alt{margin-top:12px}
+
+/* İLETİŞİM */
+.iletisim{position:relative;color:#fff;text-align:center;overflow:hidden;background:var(--gece)}
+.iletisim .arka{position:absolute;inset:0}
+.iletisim .arka img{width:100%;height:100%;object-fit:cover;opacity:.35}
+.iletisim:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,33,23,.72),rgba(40,22,15,.94));z-index:1}
+.iletisim .wrap{position:relative;z-index:2}
+.iletisim .ust-baslik{justify-content:center;color:var(--altin)}
+.iletisim .ust-baslik:after{content:"";width:28px;height:1px;background:currentColor}
+.iletisim h2{font-size:clamp(40px,5.4vw,80px);font-weight:400;margin:0 auto 26px;max-width:18ch}
+.iletisim p{max-width:50ch;margin:0 auto 34px;color:rgba(255,255,255,.84)}
+.dugmeler{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.iletisim .btn:not(.btn-dolu):hover{background:#fff;color:var(--gece)}
+.kanallar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:70px;border-top:1px solid rgba(217,178,111,.3);text-align:left}
+.kanallar a,.kanallar div{padding:24px 20px 0 0;text-decoration:none}
+.kanallar small{display:block;font-size:13px;color:var(--altin);margin-bottom:8px}
+.kanallar span{font-family:var(--serif);font-size:clamp(20px,1.8vw,26px)}
+footer{background:var(--gece-2);color:rgba(244,239,230,.7);font-size:14px;padding:70px 0 26px}
+.f-ust{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:50px;border-bottom:1px solid rgba(217,178,111,.2)}
+.f-ust>div{display:flex;flex-direction:column;gap:8px}
+.f-ust small{font-size:13px;font-weight:600;color:var(--altin);margin-bottom:6px}
+.f-ust a{text-decoration:none}.f-ust a:hover{color:#fff}
+.f-logo{color:#fff;margin-bottom:10px}
+.f-ust p{max-width:30ch}
+.f-btn{margin-top:8px;color:var(--altin)!important;font-weight:600}
+.f-alt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:13px;color:rgba(244,239,230,.5)}
+.mbar{display:none}
+
+.gorun{opacity:0;transform:translateY(30px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.gorun.ic{opacity:1;transform:none}
+.acil{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.acil img{transform:scale(1.15);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.acil.ic{clip-path:inset(0 0 0 0)}
+.acil.ic img{transform:none}
+.no-js .acil{clip-path:none}
+.no-js .gorun{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .menu,.ust .btn{display:none}
+  .burger{display:block}
+  .rez{grid-template-columns:1fr 1fr}
+  .rez label:nth-child(2){border-right:0}
+  .rez label:nth-child(3){grid-column:1/-1;border-top:1px solid var(--tas-2);border-right:0}
+  .rez .btn{grid-column:1/-1;min-height:58px}
+  .giris,.konum-grid,.p-grid,.s-grid{grid-template-columns:1fr}
+  .d-grid{grid-template-columns:1fr}
+  .kolaj{max-width:560px}
+  .oda-grid{grid-template-columns:1fr}
+  .oda:first-child{display:flex}
+  .oda:first-child .kayan{aspect-ratio:4/3;height:auto}
+  .gez,.oda-dugme .sor{flex:1 1 auto;justify-content:center}
+  .kayan .ok{opacity:1;width:38px;height:38px}
+  .gun-ic{grid-template-columns:1fr}
+  .gun-sol{position:relative;height:auto;padding:72px 0 8px;border:0}
+  .kemer{width:min(74%,320px)}
+  .an{min-height:0;opacity:1;padding:42px 0;border-top:1px solid rgba(217,178,111,.18)}
+  .kanallar{grid-template-columns:1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--gece);border-top:1px solid rgba(217,178,111,.3);padding-bottom:env(safe-area-inset-bottom);transform:translateY(100%);transition:transform .4s var(--ease)}
+  .mbar.gor{transform:none}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;color:var(--tas);text-decoration:none;font-size:15px;font-weight:600;border-right:1px solid rgba(255,255,255,.1)}
+  .mbar a:last-child{background:var(--mercan);border:0}
+  .mbar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+  footer{padding-bottom:90px}
+  .f-ust{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .hero h1{font-size:clamp(44px,12.5vw,60px)}
+  .slayt-bilgi{top:92px;right:20px}
+  .slayt-bilgi span{display:none}
+  .hero:before{background:linear-gradient(180deg,rgba(26,14,9,.7) 0%,rgba(26,14,9,.55) 45%,rgba(26,14,9,.92) 100%)}
+  .puan b{font-size:32px}
+  .rez label{padding:12px 16px}
+  .olgular b{font-size:30px}
+  .olgular{column-gap:28px}
+  .p-liste{grid-template-columns:1fr}
+  .mesafe li{grid-template-columns:1fr auto}
+  .mesafe .m{display:none}
+  .h-grid{grid-template-columns:1fr}
+  .kolaj{aspect-ratio:1/1.1}
+  .f-ust{grid-template-columns:1fr}
+  .defter{grid-template-columns:1fr 1fr;gap:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .perde{display:none}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .gorun{opacity:1;transform:none}
+  .acil{clip-path:none}.acil img{transform:none}
+  html{scroll-behavior:auto}
+}
+/* ===== V2 HAREKET KATMANI =====
+Vay anı 1: açılış. "Hotel Berce" harf harf yükselir, küçük pencereden otel filmi açılır ve ekranı kaplar.
+Vay anı 2: pencere bölümü. Kaydırdıkça teras fotoğrafı büyür, iki kelime iki yana ayrılır.
+Bölüm rolleri: bina = katlara dokununca bölge yanar; kemerli odalar = üzerine gelince film oynar ve kart eğilir; olanaklar = imleci izleyen fotoğraf.
+Yasak: sayan sayı, zıplayan easing, her yerde aynı fade-up.
+*/
+:root{--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.77,0,.175,1)}
+.hero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.8) saturate(.92) contrast(1.05);opacity:0;transition:opacity 1.2s ease}
+.hero-film.oynuyor{opacity:1}
+.hero.film-var .slayt-bilgi{display:none}
+.js-motion .perde{animation:none}
+.js-motion .perde-ic{animation:none;opacity:1}
+.js-motion .hero .satir>span{animation:none;transform:none}
+.perde-ic .harf{display:inline-block;overflow:hidden;vertical-align:bottom}
+.perde-ic .harf>b{display:inline-block;font-weight:400}
+
+/* pencere: kaydırınca büyüyen fotoğraf */
+.pencere{position:relative;height:100svh;overflow:hidden;background:var(--tas);padding:0;display:grid;place-items:center}
+.pencere-kare{position:absolute;inset:0;z-index:0;clip-path:inset(22% 34% 22% 34% round 220px 220px 0 0)}
+.pencere-kare img{width:100%;height:100%;object-fit:cover;transform:scale(1.3)}
+.pencere-kare:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,14,9,0) 50%,rgba(26,14,9,.55));opacity:var(--k,0)}
+.pencere-yazi{position:relative;z-index:3;mix-blend-mode:difference;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(16px,4vw,56px);pointer-events:none}
+.pencere-yazi span{font-family:var(--serif);font-size:clamp(40px,8.5vw,132px);line-height:1;color:#fff;letter-spacing:-.02em}
+.pencere-yazi span:last-child{font-style:italic}
+.pencere-alt{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,6vh,64px);text-align:center;color:#fff;font-size:15px;opacity:0}
+.pencere-alt small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+
+/* bina: oteli keşfedin */
+.bina{background:#140c08;color:#efe9df;overflow:hidden}
+.bina-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.bina h2{font-size:clamp(40px,5.4vw,80px);text-transform:uppercase;letter-spacing:.01em;line-height:.95;color:#efe9df}
+.bina h2 em{display:block;color:var(--altin)}
+.bina .yon{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(239,233,223,.6);margin:22px 0 26px;border-top:1px solid rgba(239,233,223,.18);padding-top:16px}
+.katlar{list-style:none;border-top:1px solid rgba(239,233,223,.14)}
+.katlar li{border-bottom:1px solid rgba(239,233,223,.14)}
+.katlar button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:12px;padding:18px 4px;min-height:56px;transition:color .2s,padding .35s var(--e-out)}
+.katlar button:focus-visible{outline:2px solid var(--altin);outline-offset:2px}
+.katlar .no{font-size:11px;letter-spacing:.18em;color:rgba(239,233,223,.45)}
+.katlar .ad{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px)}
+.katlar .alt{font-size:13px;color:rgba(239,233,223,.55)}
+.katlar li.on button{color:var(--altin);padding-left:14px}
+.katlar li.on .alt{color:rgba(226,180,92,.8)}
+.bina-sahne{position:relative;aspect-ratio:1059/1600;max-height:86svh;margin-left:auto;width:100%;max-width:560px;perspective:1200px}
+.bina-ic{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--e-out)}
+.bina-ic>img{width:100%;height:100%;object-fit:cover;border-radius:2px;filter:saturate(.9)}
+.bina-ag{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(226,180,92,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(226,180,92,.09) 1px,transparent 1px);background-size:40px 40px;mix-blend-mode:screen}
+.bant{position:absolute;left:0;right:0;border-top:1px solid rgba(226,180,92,.0);border-bottom:1px solid rgba(226,180,92,.0);background:rgba(226,180,92,0);transition:background .45s,border-color .45s;cursor:pointer}
+.bant.on{background:rgba(226,180,92,.2);border-color:rgba(226,180,92,.85)}
+.bant .hap{position:absolute;right:-10px;top:50%;transform:translate(100%,-50%) scale(.9);opacity:0;white-space:nowrap;background:#efe9df;color:var(--murekkep);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;border-radius:99px;transition:opacity .35s,transform .45s var(--e-out)}
+.bant.on .hap{opacity:1;transform:translate(0,-50%) scale(1);right:12px}
+.bina-onizle{position:absolute;left:-14%;bottom:8%;width:46%;aspect-ratio:4/3;overflow:hidden;border:6px solid #efe9df;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:translateZ(60px) rotate(-3deg)}
+.bina-onizle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .6s,transform 1.2s var(--e-out)}
+.bina-onizle img.on{opacity:1;transform:scale(1)}
+
+/* kemerli odalar */
+.gunluk{background:var(--tas);text-align:center;padding-bottom:clamp(40px,6vw,80px)}
+.gunluk .ust-baslik{justify-content:center}
+.gunluk h2{font-size:clamp(46px,7vw,104px);line-height:.98;letter-spacing:-.025em}
+.gunluk h2 em{display:block}
+.gunluk .alt-yazi{margin:18px auto 0;color:var(--gri);max-width:44ch}
+.kemerler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);margin-top:clamp(40px,6vw,80px);perspective:1100px}
+.kemer-kart{display:block;text-decoration:none;color:inherit;transform-style:preserve-3d;transition:transform .5s var(--e-out)}
+.kemer-kart:nth-child(even){margin-top:clamp(0px,4vw,56px)}
+.kemer-cerceve{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--tas-2);isolation:isolate}
+.kemer-cerceve img,.kemer-cerceve video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kemer-cerceve video{opacity:0;transition:opacity .5s}
+.kemer-kart.oyna video{opacity:1}
+.kemer-cerceve:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s}
+.kemer-kart:hover .kemer-cerceve:after{opacity:1}
+.oynat{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);display:grid;place-items:center;backdrop-filter:blur(4px);background:rgba(0,0,0,.12);transition:transform .45s var(--e-out),opacity .3s;z-index:2}
+.oynat svg{width:16px;height:16px;fill:#fff;margin-left:3px}
+.kemer-kart.oyna .oynat{transform:scale(.6);opacity:0}
+.kemer-kart h3{font-size:clamp(20px,1.8vw,26px);margin-top:18px}
+.kemer-kart p{font-size:13px;color:var(--gri);margin-top:4px}
+
+/* olanaklar: imleci izleyen fotoğraf */
+.yavas{background:var(--tas-2);position:relative;overflow:hidden}
+.yavas-bas{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;margin-bottom:clamp(36px,5vw,64px)}
+.yavas h2{font-size:clamp(54px,9vw,148px);line-height:.92;letter-spacing:-.03em}
+.yavas h2 em{color:var(--mercan)}
+.daire{width:clamp(130px,17vw,240px);aspect-ratio:1;border-radius:50%;overflow:hidden}
+.daire img{width:100%;height:100%;object-fit:cover}
+.sayac{font-size:12px;letter-spacing:.2em;color:var(--gri);margin-bottom:14px}
+.olanak{list-style:none;border-top:1px solid var(--cizgi)}
+.olanak li{border-bottom:1px solid var(--cizgi);display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:baseline;padding:22px 0;cursor:default;transition:color .25s}
+.olanak .no{font-size:11px;letter-spacing:.18em;color:var(--gri)}
+.olanak b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.8vw,40px);transition:transform .5s var(--e-out)}
+.olanak span{color:var(--gri);font-size:14px}
+.olanak li:hover b{transform:translateX(14px);font-style:italic;color:var(--mercan)}
+.olanak .mob{display:none}
+.takip{position:fixed;left:0;top:0;width:280px;height:340px;pointer-events:none;z-index:40;overflow:hidden;border-radius:999px 999px 4px 4px;opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.takip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.takip img.on{opacity:1}
+
+@media (max-width:900px){
+  .bina-grid{grid-template-columns:1fr}
+  .bina-sahne{margin:0 auto;max-width:420px}
+  .bina-onizle{left:-4%;width:52%}
+  .kemerler{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kemer-kart:nth-child(even){margin-top:28px}
+  .yavas-bas{grid-template-columns:1fr}
+  .olanak li{grid-template-columns:44px 1fr}
+  .olanak span{grid-column:2}
+  .olanak .mob{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:12px;border-radius:2px}
+  .pencere-kare{clip-path:inset(26% 18% 26% 18% round 160px 160px 0 0)}
+}
+@media (prefers-reduced-motion:reduce){.pencere-kare{clip-path:none!important}.pencere-kare img{transform:none}.pencere-alt{opacity:1}}
+
+.js-motion [data-split]{visibility:hidden}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Hotel Berce","url":"https://hotelberce.com/","telephone":"+90 537 495 57 28","email":"info@hotelberce.com","address":{"@type":"PostalAddress","streetAddress":"Küçük Ayasofya, Mustafapaşa Sok. No:6","postalCode":"34122","addressLocality":"Fatih","addressRegion":"İstanbul","addressCountry":"TR"},"geo":{"@type":"GeoCoordinates","latitude":41.0030,"longitude":28.9736},"checkinTime":"14:00","checkoutTime":"11:00","petsAllowed":false,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Ücretsiz Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"7/24 resepsiyon","value":true},{"@type":"LocationFeatureSpecification","name":"Teras","value":true}]}</script>
+</head>
+<body class="no-js">
+<div class="perde" aria-hidden="true"><div class="perde-ic"><span>Hotel <i>Berce</i></span><small>Sultanahmet, İstanbul</small></div></div>
+
+<a class="atla" href="#otel" data-tr="İçeriğe geç" data-en="Skip to content" data-de="Zum Inhalt" data-ru="К содержанию" data-ar="تخطَّ إلى المحتوى">İçeriğe geç</a>
+<header class="ust" id="ust">
+  <div class="wrap">
+    <a href="#" class="logo"><span>Hotel <i>Berce</i></span><small>Sultanahmet, İstanbul</small></a>
+    <ul class="menu">
+      <li><a href="#otel" data-tr="Otel" data-en="The Hotel" data-de="Das Hotel" data-ru="Отель" data-ar="الفندق">Otel</a></li>
+      <li><a href="#odalar" data-tr="Odalar" data-en="Rooms" data-de="Zimmer" data-ru="Номера" data-ar="الغرف">Odalar</a></li>
+      <li><a href="#galeri" data-tr="Galeri" data-en="Gallery" data-de="Galerie" data-ru="Галерея" data-ar="الصور">Galeri</a></li>
+      <li><a href="#konum" data-tr="Konum" data-en="Location" data-de="Lage" data-ru="Расположение" data-ar="الموقع">Konum</a></li>
+      <li><a href="#sss" data-tr="SSS" data-en="FAQ" data-de="FAQ" data-ru="Вопросы" data-ar="الأسئلة">SSS</a></li>
+      <li><a href="#iletisim" data-tr="İletişim" data-en="Contact" data-de="Kontakt" data-ru="Контакты" data-ar="اتصل بنا">İletişim</a></li>
+    </ul>
+    <div class="sag">
+      <select class="dil" id="dil" aria-label="Dil / Language"><option value="tr">TR</option><option value="en">EN</option><option value="de">DE</option><option value="ru">RU</option><option value="ar">ع</option></select>
+      <a href="#rez" class="btn btn-dolu" data-tr="Rezervasyon" data-en="Book now" data-de="Jetzt buchen" data-ru="Забронировать" data-ar="احجز الآن">Rezervasyon</a>
+      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="kapat" id="kapat" aria-label="Kapat">×</button>
+  <ul>
+    <li><a href="#otel" data-tr="Otel" data-en="The Hotel" data-de="Das Hotel" data-ru="Отель" data-ar="الفندق">Otel</a></li>
+    <li><a href="#odalar" data-tr="Odalar" data-en="Rooms" data-de="Zimmer" data-ru="Номера" data-ar="الغرف">Odalar</a></li>
+    <li><a href="#galeri" data-tr="Galeri" data-en="Gallery" data-de="Galerie" data-ru="Галерея" data-ar="الصور">Galeri</a></li>
+    <li><a href="#konum" data-tr="Konum" data-en="Location" data-de="Lage" data-ru="Расположение" data-ar="الموقع">Konum</a></li>
+    <li><a href="#sss" data-tr="SSS" data-en="FAQ" data-de="FAQ" data-ru="Вопросы" data-ar="الأسئلة">SSS</a></li>
+    <li><a href="#iletisim" data-tr="İletişim" data-en="Contact" data-de="Kontakt" data-ru="Контакты" data-ar="اتصل بنا">İletişim</a></li>
+  </ul>
+  <div class="m-dugme"><a class="btn btn-dolu" href="#iletisim" data-tr="Rezervasyon talebi" data-en="Booking request" data-de="Buchungsanfrage" data-ru="Запрос на бронирование" data-ar="طلب حجز">Rezervasyon talebi</a><a class="btn" href="https://wa.me/905374955728" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="alt"><a href="tel:+905374955728">+90 537 495 57 28</a><a href="mailto:info@hotelberce.com">info@hotelberce.com</a></div>
+</div>
+
+<main>
+<section class="hero" aria-label="Giriş">
+  <div class="hero-foto" id="slayt">
+    <video class="hero-film" id="heroFilm" muted loop playsinline preload="auto" poster="img/dis-cephe.webp" aria-hidden="true"></video>
+    <img class="on ilk" src="img/kapi-buyuk.webp" srcset="img/kapi-900.webp 900w, img/kapi-buyuk.webp 1600w" sizes="100vw" alt="Hotel Berce'nin çiçeklerle süslü kapısı" fetchpriority="high" style="object-position:60% 40%">
+    <img data-src="img/dis-cephe.webp" alt="Hotel Berce binası akşam ışıklarıyla" style="object-position:50% 40%">
+    <img data-src="img/teras-2.webp" alt="Denize bakan otel terası" style="object-position:50% 55%">
+  </div>
+  <div class="slayt-bilgi" aria-hidden="true"><span id="slaytAd" data-tr="Gündüz · Çiçekli kapı" data-en="Daytime · The front door" data-de="Tagsüber · Die Eingangstür" data-ru="День · Входная дверь" data-ar="نهارًا · باب الفندق">Gündüz · Çiçekli kapı</span><div class="cizgiler"><i class="on"></i><i></i><i></i></div></div>
+  <div class="wrap hero-metin">
+    <p class="adres-satir" data-tr="Küçük Ayasofya, Mustafapaşa Sokağı No:6" data-en="Küçük Ayasofya, Mustafapaşa Street No:6" data-de="Küçük Ayasofya, Mustafapaşa-Straße Nr. 6" data-ru="Кючюк Айясофья, улица Мустафапаша, 6" data-ar="كوتشوك آياصوفيا، شارع مصطفى باشا رقم 6">Küçük Ayasofya, Mustafapaşa Sokağı No:6</p>
+    <h1>
+      <span class="satir"><span data-tr="Sultanahmet'te," data-en="A small hotel" data-de="Ein kleines Hotel" data-ru="Небольшой отель" data-ar="فندق صغير">Sultanahmet'te,</span></span>
+      <span class="satir"><span data-tr="taş bir sokakta" data-en="on a cobbled lane" data-de="in einer Pflastergasse" data-ru="на мощёной улочке" data-ar="في زقاق حجري">taş bir sokakta</span></span>
+      <span class="satir"><span data-tr="küçük bir otel." data-en="in Sultanahmet." data-de="in Sultanahmet." data-ru="в Султанахмете." data-ar="في السلطان أحمد.">küçük bir otel.</span></span>
+    </h1>
+    <div class="hero-alt">
+      <div><p data-tr="Sultanahmet Camii'ne 3, Ayasofya'ya 8 dakika yürüme mesafesi. Çift kişilik odalar, mutfaklı stüdyo ve aile daireleri." data-en="A 3-minute walk to the Blue Mosque and 8 to Hagia Sophia. Double rooms, a studio with kitchenette and family flats." data-de="3 Gehminuten zur Blauen Moschee, 8 zur Hagia Sophia. Doppelzimmer, ein Studio mit Küchenzeile und Familienapartments." data-ru="3 минуты пешком до Голубой мечети и 8 до Айя-Софии. Двухместные номера, студия с мини-кухней и семейные апартаменты." data-ar="3 دقائق سيرًا إلى الجامع الأزرق و8 دقائق إلى آيا صوفيا. غرف مزدوجة، واستوديو بمطبخ صغير، وشقق عائلية.">Sultanahmet Camii'ne 3, Ayasofya'ya 8 dakika yürüme mesafesi. Çift kişilik odalar, mutfaklı stüdyo ve aile daireleri.</p><button type="button" class="tur-ac tur-baslat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><span data-tr="Oteli sanal gezin" data-en="Take the virtual tour" data-de="Virtueller Rundgang" data-ru="Виртуальная прогулка" data-ar="جولة افتراضية في الفندق">Oteli sanal gezin</span></button></div>
+      <div class="puan"><b>9,0</b><span data-tr="konum puanı · Expedia misafirleri" data-en="location score · Expedia guests" data-de="Bewertung Lage · Expedia-Gäste" data-ru="оценка расположения · гости Expedia" data-ar="تقييم الموقع · ضيوف Expedia">konum puanı · Expedia misafirleri</span><b>8,6</b><span data-tr="personel & hizmet puanı" data-en="staff & service score" data-de="Bewertung Personal & Service" data-ru="оценка персонала и сервиса" data-ar="تقييم الموظفين والخدمة">personel &amp; hizmet puanı</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="rez" id="rez" aria-label="Rezervasyon talebi">
+      <label><span data-tr="Giriş" data-en="Check-in" data-de="Anreise" data-ru="Заезд" data-ar="الوصول">Giriş</span><input type="date" id="giris" required></label>
+      <label><span data-tr="Çıkış" data-en="Check-out" data-de="Abreise" data-ru="Выезд" data-ar="المغادرة">Çıkış</span><input type="date" id="cikis" required></label>
+      <label><span data-tr="Misafir · Oda" data-en="Guests · Room" data-de="Gäste · Zimmer" data-ru="Гости · Номер" data-ar="الضيوف · الغرفة">Misafir · Oda</span>
+        <select id="kisi">
+          <option data-tr="2 kişi · Çift Kişilik Oda" data-en="2 guests · Double Room" data-de="2 Gäste · Doppelzimmer" data-ru="2 гостя · Двухместный номер" data-ar="ضيفان · غرفة مزدوجة">2 kişi · Çift Kişilik Oda</option>
+          <option data-tr="1–2 kişi · Eko Oda" data-en="1–2 guests · Eco Room" data-de="1–2 Gäste · Eco-Zimmer" data-ru="1–2 гостя · Эконом" data-ar="1–2 ضيف · غرفة اقتصادية">1–2 kişi · Eko Oda</option>
+          <option data-tr="2 kişi · Stüdyo Daire" data-en="2 guests · Studio Flat" data-de="2 Gäste · Studio" data-ru="2 гостя · Студия" data-ar="ضيفان · استوديو">2 kişi · Stüdyo Daire</option>
+          <option data-tr="Aile · Aile Dairesi" data-en="Family · Family Flat" data-de="Familie · Familienapartment" data-ru="Семья · Семейные апартаменты" data-ar="عائلة · شقة عائلية">Aile · Aile Dairesi</option>
+        </select>
+      </label>
+      <button class="btn btn-dolu" type="submit" data-tr="Müsaitlik sor" data-en="Check availability" data-de="Verfügbarkeit anfragen" data-ru="Узнать наличие" data-ar="استفسر عن التوفر">Müsaitlik sor</button>
+    </form>
+    <p class="rez-not" id="rezNot" data-tr="<b>Otelden doğrudan</b> · Talebiniz WhatsApp ile resepsiyona gider, fiyatı otel bildirir." data-en="<b>Book direct</b> · Your request goes straight to our front desk on WhatsApp and the hotel replies with the price." data-de="<b>Direkt beim Hotel</b> · Ihre Anfrage geht per WhatsApp an die Rezeption, das Hotel nennt Ihnen den Preis." data-ru="<b>Напрямую в отель</b> · Ваш запрос уходит на ресепшен в WhatsApp, отель сообщит цену." data-ar="<b>مباشرة مع الفندق</b> · يصل طلبك إلى الاستقبال عبر واتساب ويرد الفندق بالسعر."><b>Otelden doğrudan</b> · Talebiniz WhatsApp ile resepsiyona gider, fiyatı otel bildirir.</p>
+  </div>
+</section>
+
+<section class="pencere" id="pencere" aria-label="Teras">
+  <div class="pencere-kare"><img src="img/teras-2.webp" alt="Hotel Berce'nin denize bakan terası" loading="lazy" style="object-position:50% 55%"></div>
+  <div class="pencere-yazi" aria-hidden="true"><span data-tr="Taş sokaktan" data-en="From the lane" data-de="Von der Gasse" data-ru="С улочки" data-ar="من الزقاق">Taş sokaktan</span><span data-tr="terasa." data-en="to the terrace." data-de="zur Terrasse." data-ru="на террасу." data-ar="إلى التراس.">terasa.</span></div>
+  <p class="pencere-alt"><small data-tr="Teras" data-en="The terrace" data-de="Die Terrasse" data-ru="Терраса" data-ar="التراس">Teras</small><span data-tr="Kahvaltıdan sonra çayınızı Marmara'ya bakarak için." data-en="After breakfast, take your tea looking out over the Marmara." data-de="Nach dem Frühstück Tee mit Blick aufs Marmarameer." data-ru="После завтрака — чай с видом на Мраморное море." data-ar="بعد الفطور، اشرب الشاي مطلًّا على بحر مرمرة.">Kahvaltıdan sonra çayınızı Marmara'ya bakarak için.</span></p>
+</section>
+<section class="bina" id="kesfet" aria-label="Oteli keşfedin">
+  <div class="wrap bina-grid">
+    <div>
+      <h2 data-split><span data-tr="Oteli" data-en="Explore" data-de="Das Hotel" data-ru="Отель" data-ar="اكتشف">Oteli</span> <em data-tr="keşfedin" data-en="the hotel" data-de="entdecken" data-ru="изнутри" data-ar="الفندق">keşfedin</em></h2>
+      <p class="yon" data-tr="Bir bölüm seçin, binada yerini görün" data-en="Pick a part of the hotel to see where it is" data-de="Wählen Sie einen Bereich, um ihn am Haus zu sehen" data-ru="Выберите часть отеля, чтобы увидеть её на здании" data-ar="اختر جزءًا لترى مكانه في المبنى">Bir bölüm seçin, binada yerini görün</p>
+      <ul class="katlar">
+        <li class="on" data-bolge="teras"><button type="button"><span class="no">01</span><span class="ad" data-tr="Teras" data-en="Terrace" data-de="Terrasse" data-ru="Терраса" data-ar="التراس">Teras</span><span class="alt" data-tr="Çatı · Marmara manzarası" data-en="Rooftop · Marmara view" data-de="Dach · Marmarablick" data-ru="Крыша · вид на море" data-ar="السطح · إطلالة على مرمرة">Çatı · Marmara manzarası</span></button></li>
+        <li data-bolge="odalar"><button type="button"><span class="no">02</span><span class="ad" data-tr="Odalar ve daireler" data-en="Rooms and flats" data-de="Zimmer und Apartments" data-ru="Номера и апартаменты" data-ar="الغرف والشقق">Odalar ve daireler</span><span class="alt" data-tr="Çift · Stüdyo · Aile · Eko" data-en="Double · Studio · Family · Eco" data-de="Doppel · Studio · Familie · Eco" data-ru="Двухм. · Студия · Семейн. · Эконом" data-ar="مزدوجة · استوديو · عائلية · اقتصادية">Çift · Stüdyo · Aile · Eko</span></button></li>
+        <li data-bolge="giris"><button type="button"><span class="no">03</span><span class="ad" data-tr="Giriş ve lobi" data-en="Entrance and lobby" data-de="Eingang und Lobby" data-ru="Вход и лобби" data-ar="المدخل والردهة">Giriş ve lobi</span><span class="alt" data-tr="7/24 resepsiyon" data-en="24/7 front desk" data-de="Rezeption 24/7" data-ru="Ресепшен 24/7" data-ar="استقبال 24/7">7/24 resepsiyon</span></button></li>
+      </ul>
+    </div>
+    <div class="bina-sahne" id="binaSahne">
+      <div class="bina-ic" id="binaIc">
+        <img src="img/dis-cephe.webp" alt="Hotel Berce binası akşam ışıklarıyla" loading="lazy">
+        <div class="bina-ag" aria-hidden="true"></div>
+        <div class="bant on" data-bolge="teras" style="top:9%;height:11%" aria-hidden="true"><span class="hap" data-tr="Terası aç" data-en="Open terrace" data-de="Terrasse öffnen" data-ru="Открыть" data-ar="افتح">Terası aç</span></div>
+        <div class="bant" data-bolge="odalar" style="top:20%;height:46%" aria-hidden="true"><span class="hap" data-tr="Odalara bak" data-en="See rooms" data-de="Zimmer ansehen" data-ru="Номера" data-ar="الغرف">Odalara bak</span></div>
+        <div class="bant" data-bolge="giris" style="top:66%;height:14%" aria-hidden="true"><span class="hap" data-tr="Girişe bak" data-en="See entrance" data-de="Eingang" data-ru="Вход" data-ar="المدخل">Girişe bak</span></div>
+        <div class="bina-onizle" aria-hidden="true">
+          <img class="on" data-bolge="teras" src="img/teras-1.webp" alt="" loading="lazy">
+          <img data-bolge="odalar" src="img/cift-1.webp" alt="" loading="lazy">
+          <img data-bolge="giris" src="img/lobi.webp" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="otel">
+  <div class="wrap giris">
+    <div class="kolaj gorun">
+      <figure class="k1 acil"><img src="img/cephe.webp" alt="Hotel Berce'nin ahşap cepheli binası ve taş sokak" loading="lazy"><figcaption data-tr="Mustafapaşa Sokağı" data-en="Mustafapaşa Street" data-de="Mustafapaşa-Straße" data-ru="Улица Мустафапаша" data-ar="شارع مصطفى باشا">Mustafapaşa Sokağı</figcaption></figure>
+      <figure class="k2 acil" data-par="-0.08"><img src="img/giris.webp" alt="Çiçeklerle süslü otel kapısı" loading="lazy"></figure>
+    </div>
+    <div class="metin gorun">
+      <h2 data-tr="Meydanın bir sokak arkasında" data-en="One street behind the square" data-de="Eine Straße hinter dem Platz" data-ru="В одной улице от площади" data-ar="على بُعد شارع واحد من الميدان">Meydanın bir sokak arkasında</h2>
+      <p class="buyuk" data-tr="Hotel Berce, Küçük Ayasofya'daki Mustafapaşa Sokağı'nda, ahşap cepheli bir binada. Sokak taş döşeli ve sakin; Sultanahmet Meydanı yürüyerek üç dakika." data-en="Hotel Berce is in a timber-fronted building on Mustafapaşa Street in Küçük Ayasofya. The street is cobbled and quiet; Sultanahmet Square is a three-minute walk." data-de="Hotel Berce liegt in einem Haus mit Holzfassade in der Mustafapaşa-Straße in Küçük Ayasofya. Die Straße ist gepflastert und ruhig; zum Sultanahmet-Platz sind es drei Gehminuten." data-ru="Hotel Berce находится в доме с деревянным фасадом на улице Мустафапаша в районе Кючюк Айясофья. Улица мощёная и тихая; до площади Султанахмет три минуты пешком." data-ar="يقع فندق Berce في مبنى بواجهة خشبية في شارع مصطفى باشا بحي كوتشوك آياصوفيا. الشارع مرصوف بالحجر وهادئ، وميدان السلطان أحمد على بُعد ثلاث دقائق سيرًا.">Hotel Berce, Küçük Ayasofya'daki Mustafapaşa Sokağı'nda, ahşap cepheli bir binada. Sokak taş döşeli ve sakin; Sultanahmet Meydanı yürüyerek üç dakika.</p>
+      <p data-tr="Bütçe dostu Eko Oda'dan iki yatak odalı Aile Dairesi'ne kadar dört konaklama seçeneği var. Resepsiyon günün her saati açık; tur, araç kiralama ve havalimanı transferini sizin için ayarlar." data-en="From the budget Eco Room to the two-bedroom Family Flat, there are four ways to stay. The front desk is open around the clock and arranges tours, car hire and airport transfers." data-de="Vom günstigen Eco-Zimmer bis zum Familienapartment mit zwei Schlafzimmern gibt es vier Möglichkeiten. Die Rezeption ist rund um die Uhr besetzt und organisiert Touren, Mietwagen und Flughafentransfers." data-ru="От недорогого номера Эконом до семейных апартаментов с двумя спальнями — четыре варианта размещения. Ресепшен работает круглосуточно и помогает с экскурсиями, арендой авто и трансфером." data-ar="أربعة خيارات للإقامة، من الغرفة الاقتصادية إلى الشقة العائلية بغرفتي نوم. الاستقبال يعمل على مدار الساعة ويرتب الجولات واستئجار السيارات والنقل من المطار.">Bütçe dostu Eko Oda'dan iki yatak odalı Aile Dairesi'ne kadar dört konaklama seçeneği var. Resepsiyon günün her saati açık; tur, araç kiralama ve havalimanı transferini sizin için ayarlar.</p>
+      <div class="olgular">
+        <div><b>3 dk</b><span data-tr="Sultanahmet Camii" data-en="Blue Mosque" data-de="Blaue Moschee" data-ru="Голубая мечеть" data-ar="الجامع الأزرق">Sultanahmet Camii</span></div>
+        <div><b>4</b><span data-tr="oda tipi" data-en="room types" data-de="Zimmertypen" data-ru="типа номеров" data-ar="أنواع غرف">oda tipi</span></div>
+        <div><b>7/24</b><span data-tr="resepsiyon" data-en="front desk" data-de="Rezeption" data-ru="ресепшен" data-ar="الاستقبال">resepsiyon</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="gunluk" id="gunluk" aria-label="Odalar">
+  <div class="wrap">
+    <p class="ust-baslik" data-tr="Odalar" data-en="The rooms" data-de="Die Zimmer" data-ru="Номера" data-ar="الغرف">Odalar</p>
+    <h2 data-split><span data-tr="Sultanahmet'te" data-en="Step inside" data-de="Treten Sie ein" data-ru="Загляните" data-ar="ادخل إلى">Sultanahmet'te</span> <em data-tr="bir günün içine." data-en="a Sultanahmet day." data-de="in einen Tag in Sultanahmet." data-ru="в день в Султанахмете." data-ar="يوم في السلطان أحمد.">bir günün içine.</em></h2>
+    <p class="alt-yazi" data-tr="Dört oda tipi. Üzerine gelin, odayı görün." data-en="Four room types. Hover to see inside." data-de="Vier Zimmertypen. Zum Ansehen darüberfahren." data-ru="Четыре типа номеров. Наведите, чтобы увидеть." data-ar="أربعة أنواع من الغرف. مرّر لترى الداخل.">Dört oda tipi. Üzerine gelin, odayı görün.</p>
+    <div class="kemerler">
+      <a class="kemer-kart" href="#odalar"><div class="kemer-cerceve"><img src="img/cift-1.webp" alt="Hotel Berce Çift Kişilik Oda" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/oda-cift.mp4" aria-hidden="true"></video><span class="oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><h3 data-tr="Çift Kişilik Oda" data-en="Double Room" data-de="Doppelzimmer" data-ru="Двухместный номер" data-ar="غرفة مزدوجة">Çift Kişilik Oda</h3><p data-tr="İki kişi için" data-en="For two" data-de="For two" data-ru="For two" data-ar="For two">İki kişi için</p></a><a class="kemer-kart" href="#odalar"><div class="kemer-cerceve"><img src="img/studyo-1.webp" alt="Hotel Berce Stüdyo Daire" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/oda-studyo.mp4" aria-hidden="true"></video><span class="oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><h3 data-tr="Stüdyo Daire" data-en="Studio Flat" data-de="Studio" data-ru="Студия" data-ar="استوديو">Stüdyo Daire</h3><p data-tr="Mini mutfaklı" data-en="With a kitchenette" data-de="With a kitchenette" data-ru="With a kitchenette" data-ar="With a kitchenette">Mini mutfaklı</p></a><a class="kemer-kart" href="#odalar"><div class="kemer-cerceve"><img src="img/aile-1.webp" alt="Hotel Berce Aile Dairesi" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/oda-aile.mp4" aria-hidden="true"></video><span class="oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><h3 data-tr="Aile Dairesi" data-en="Family Flat" data-de="Familienapartment" data-ru="Семейные апартаменты" data-ar="شقة عائلية">Aile Dairesi</h3><p data-tr="Aileler için" data-en="For families" data-de="For families" data-ru="For families" data-ar="For families">Aileler için</p></a><a class="kemer-kart" href="#odalar"><div class="kemer-cerceve"><img src="img/eko-2.webp" alt="Hotel Berce Eko Oda" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/oda-eko.mp4" aria-hidden="true"></video><span class="oynat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><h3 data-tr="Eko Oda" data-en="Eco Room" data-de="Eco-Zimmer" data-ru="Эконом" data-ar="غرفة اقتصادية">Eko Oda</h3><p data-tr="Sade ve hesaplı" data-en="Simple and good value" data-de="Simple and good value" data-ru="Simple and good value" data-ar="Simple and good value">Sade ve hesaplı</p></a>
+    </div>
+  </div>
+</section>
+<section class="odalar" id="odalar">
+  <div class="wrap">
+    <div class="bas gorun">
+      <div>
+        <h2 data-tr="Odalar ve daireler" data-en="Rooms and flats" data-de="Zimmer und Apartments" data-ru="Номера и апартаменты" data-ar="الغرف والشقق">Odalar ve daireler</h2>
+      </div>
+      <p data-tr="Dört seçenek var. Fiyat tarihe göre değiştiği için her odanın altındaki butondan resepsiyona sorabilirsiniz." data-en="There are four options. Prices change with the dates, so ask the front desk using the button under each room." data-de="Es gibt vier Optionen. Die Preise hängen vom Datum ab, fragen Sie daher über den Button unter jedem Zimmer bei der Rezeption an." data-ru="Есть четыре варианта. Цены зависят от дат, поэтому уточните на ресепшене кнопкой под каждым номером." data-ar="هناك أربعة خيارات. الأسعار تتغير حسب التاريخ، لذا اسأل الاستقبال عبر الزر أسفل كل غرفة.">Dört seçenek var. Fiyat tarihe göre değiştiği için her odanın altındaki butondan resepsiyona sorabilirsiniz.</p>
+    </div>
+    <div class="oda-grid">
+      <article class="oda gorun">
+        <div class="kayan"><span class="rozet" data-tr="Aileler için" data-en="For families" data-de="Für Familien" data-ru="Для семей" data-ar="للعائلات">Aileler için</span><div class="serit"><img src="img/aile-w62.webp" alt="Hotel Berce Aile Dairesi" loading="lazy"><img src="img/aile-w64.webp" alt="Hotel Berce Aile Dairesi" loading="lazy"><img src="img/aile-1.webp" alt="Hotel Berce Aile Dairesi" loading="lazy"></div><button class="ok geri" type="button" aria-label="Önceki fotoğraf">←</button><button class="ok ileri" type="button" aria-label="Sonraki fotoğraf">→</button><div class="nokta"></div></div>
+        <div class="oda-ic">
+          <h3 data-tr="Aile Dairesi" data-en="Family Flat" data-de="Familienapartment" data-ru="Семейные апартаменты" data-ar="شقة عائلية">Aile Dairesi</h3>
+          <p class="kim" data-tr="2 yatak odası · oturma alanı · tam mutfak" data-en="2 bedrooms · living area · full kitchen" data-de="2 Schlafzimmer · Wohnbereich · Küche" data-ru="2 спальни · гостиная · кухня" data-ar="غرفتا نوم · صالة · مطبخ">2 yatak odası · oturma alanı · tam mutfak</p>
+          <p data-tr="Aileler ve küçük gruplar için geniş bir daire. İki yatak odası, oturma alanı, tam donanımlı mutfak ve özel banyo. İstenirse ek yatak konur; uzun tatiller için ideal." data-en="A spacious flat for families and small groups: two bedrooms, a living area, a fully equipped kitchen and a private bathroom. An extra bed can be added. Ideal for long holidays." data-de="Ein geräumiges Apartment für Familien und kleine Gruppen: zwei Schlafzimmer, Wohnbereich, voll ausgestattete Küche und eigenes Bad. Ein Zustellbett ist möglich. Ideal für längere Ferien." data-ru="Просторные апартаменты для семей и небольших групп: две спальни, гостиная, полностью оборудованная кухня и собственная ванная. Возможна дополнительная кровать. Идеально для долгого отдыха." data-ar="شقة واسعة للعائلات والمجموعات الصغيرة: غرفتا نوم، صالة جلوس، مطبخ مجهز بالكامل وحمام خاص. يمكن إضافة سرير إضافي. مثالية للإجازات الطويلة.">Aileler ve küçük gruplar için geniş bir daire. İki yatak odası, oturma alanı, tam donanımlı mutfak ve özel banyo. İstenirse ek yatak konur; uzun tatiller için ideal.</p>
+          <ul class="ozellik"><li data-tr="Tam mutfak" data-en="Full kitchen" data-de="Küche" data-ru="Кухня" data-ar="مطبخ كامل">Tam mutfak</li><li data-tr="Ek yatak" data-en="Extra bed" data-de="Zustellbett" data-ru="Доп. кровать" data-ar="سرير إضافي">Ek yatak</li><li data-tr="Oturma alanı" data-en="Living area" data-de="Wohnbereich" data-ru="Гостиная" data-ar="صالة جلوس">Oturma alanı</li></ul>
+          <div class="oda-dugme"><button type="button" class="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-tr="Odayı gez" data-en="Walk through" data-de="Rundgang" data-ru="Осмотреть" data-ar="تجوّل في الغرفة">Odayı gez</span></button><a class="sor" href="https://wa.me/905374955728" target="_blank" rel="noopener" data-tr="Bu daireyi sor" data-en="Ask about this flat" data-de="Nach diesem Apartment fragen" data-ru="Спросить об апартаментах" data-ar="اسأل عن هذه الشقة">Bu daireyi sor</a></div>
+        </div>
+      </article>
+      <article class="oda gorun">
+        <div class="kayan"><span class="rozet" data-tr="Teraslı" data-en="With terrace" data-de="Mit Terrasse" data-ru="С террасой" data-ar="مع تراس">Teraslı</span><div class="serit"><img src="img/studyo-w50.webp" alt="Hotel Berce Stüdyo Daire" loading="lazy"><img src="img/studyo-w91.webp" alt="Hotel Berce Stüdyo Daire" loading="lazy"><img src="img/studyo-1.webp" alt="Hotel Berce Stüdyo Daire" loading="lazy"><img src="img/studyo-3.webp" alt="Hotel Berce Stüdyo Daire" loading="lazy"></div><button class="ok geri" type="button" aria-label="Önceki fotoğraf">←</button><button class="ok ileri" type="button" aria-label="Sonraki fotoğraf">→</button><div class="nokta"></div></div>
+        <div class="oda-ic">
+          <h3 data-tr="Stüdyo Daire" data-en="Studio Flat" data-de="Studio" data-ru="Студия" data-ar="استوديو">Stüdyo Daire</h3>
+          <p class="kim" data-tr="2 kişi · mini mutfak · teras" data-en="2 guests · kitchenette · terrace" data-de="2 Gäste · Küchenzeile · Terrasse" data-ru="2 гостя · мини-кухня · терраса" data-ar="ضيفان · مطبخ صغير · تراس">2 kişi · mini mutfak · teras</p>
+          <p data-tr="Çiftler ve uzun süre kalanlar için. Donanımlı mini mutfak, rahat çift kişilik yatak, oturma köşesi, özel banyo ve teras. Otel hizmetiyle ev bağımsızlığı bir arada." data-en="For couples and longer stays: a fitted kitchenette, a comfortable double bed, a sitting corner, a private bathroom and a terrace. The independence of a flat with hotel service." data-de="Für Paare und längere Aufenthalte: Küchenzeile, bequemes Doppelbett, Sitzecke, eigenes Bad und Terrasse. Die Unabhängigkeit einer Wohnung mit Hotelservice." data-ru="Для пар и длительного проживания: мини-кухня, удобная двуспальная кровать, уголок для отдыха, собственная ванная и терраса. Свобода квартиры с гостиничным сервисом." data-ar="للأزواج والإقامات الطويلة: مطبخ صغير مجهز، سرير مزدوج مريح، ركن جلوس، حمام خاص وتراس. استقلالية الشقة مع خدمة الفندق.">Çiftler ve uzun süre kalanlar için. Donanımlı mini mutfak, rahat çift kişilik yatak, oturma köşesi, özel banyo ve teras. Otel hizmetiyle ev bağımsızlığı bir arada.</p>
+          <ul class="ozellik"><li data-tr="Teras" data-en="Terrace" data-de="Terrasse" data-ru="Терраса" data-ar="تراس">Teras</li><li data-tr="Mini mutfak" data-en="Kitchenette" data-de="Küchenzeile" data-ru="Мини-кухня" data-ar="مطبخ صغير">Mini mutfak</li><li data-tr="Uzun konaklama" data-en="Long stays" data-de="Lange Aufenthalte" data-ru="Долгое проживание" data-ar="إقامة طويلة">Uzun konaklama</li></ul>
+          <div class="oda-dugme"><button type="button" class="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-tr="Odayı gez" data-en="Walk through" data-de="Rundgang" data-ru="Осмотреть" data-ar="تجوّل في الغرفة">Odayı gez</span></button><a class="sor" href="https://wa.me/905374955728" target="_blank" rel="noopener" data-tr="Bu daireyi sor" data-en="Ask about this flat" data-de="Nach diesem Apartment fragen" data-ru="Спросить об апартаментах" data-ar="اسأل عن هذه الشقة">Bu daireyi sor</a></div>
+        </div>
+      </article>
+      <article class="oda gorun">
+        <div class="kayan"><span class="rozet" data-tr="Çiftler için" data-en="For couples" data-de="Für Paare" data-ru="Для пар" data-ar="للأزواج">Çiftler için</span><div class="serit"><img src="img/cift-w10.webp" alt="Hotel Berce Çift Kişilik Oda" loading="lazy"><img src="img/cift-1.webp" alt="Hotel Berce Çift Kişilik Oda" loading="lazy"><img src="img/cift-w16.webp" alt="Hotel Berce Çift Kişilik Oda" loading="lazy"><img src="img/cift-2.webp" alt="Hotel Berce Çift Kişilik Oda" loading="lazy"><img src="img/banyo-w49.webp" alt="Hotel Berce Çift Kişilik Oda" loading="lazy"><img src="img/banyo-ayna.webp" alt="Hotel Berce Çift Kişilik Oda" loading="lazy"></div><button class="ok geri" type="button" aria-label="Önceki fotoğraf">←</button><button class="ok ileri" type="button" aria-label="Sonraki fotoğraf">→</button><div class="nokta"></div></div>
+        <div class="oda-ic">
+          <h3 data-tr="Çift Kişilik Oda" data-en="Double Room" data-de="Doppelzimmer" data-ru="Двухместный номер" data-ar="غرفة مزدوجة">Çift Kişilik Oda</h3>
+          <p class="kim" data-tr="2 kişi · özel banyo" data-en="2 guests · private bathroom" data-de="2 Gäste · eigenes Bad" data-ru="2 гостя · своя ванная" data-ar="ضيفان · حمام خاص">2 kişi · özel banyo</p>
+          <p data-tr="Rahat yatak, özel banyo ve ahşap mobilyalarla sıcak, huzurlu bir oda. Gezi için gelenlere de iş için gelenlere de uygun; fiyatına göre güçlü bir seçenek." data-en="A warm, calm room with a comfortable bed, private bathroom and wooden furniture. Good for sightseeing and business trips alike, and strong value for the price." data-de="Ein warmes, ruhiges Zimmer mit bequemem Bett, eigenem Bad und Holzmöbeln. Gut für Besichtigungen und Geschäftsreisen, mit gutem Preis-Leistungs-Verhältnis." data-ru="Тёплый спокойный номер с удобной кроватью, собственной ванной и деревянной мебелью. Подходит и для прогулок по городу, и для деловых поездок, хорошее соотношение цены и качества." data-ar="غرفة دافئة وهادئة بسرير مريح وحمام خاص وأثاث خشبي. مناسبة للسياحة ورحلات العمل، وسعرها مناسب.">Rahat yatak, özel banyo ve ahşap mobilyalarla sıcak, huzurlu bir oda. Gezi için gelenlere de iş için gelenlere de uygun; fiyatına göre güçlü bir seçenek.</p>
+          <ul class="ozellik"><li data-tr="Çift kişilik yatak" data-en="Double bed" data-de="Doppelbett" data-ru="Двуспальная кровать" data-ar="سرير مزدوج">Çift kişilik yatak</li><li data-tr="Özel banyo" data-en="Private bathroom" data-de="Eigenes Bad" data-ru="Своя ванная" data-ar="حمام خاص">Özel banyo</li></ul>
+          <div class="oda-dugme"><button type="button" class="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-tr="Odayı gez" data-en="Walk through" data-de="Rundgang" data-ru="Осмотреть" data-ar="تجوّل في الغرفة">Odayı gez</span></button><a class="sor" href="https://wa.me/905374955728" target="_blank" rel="noopener" data-tr="Bu odayı sor" data-en="Ask about this room" data-de="Nach diesem Zimmer fragen" data-ru="Спросить о номере" data-ar="اسأل عن هذه الغرفة">Bu odayı sor</a></div>
+        </div>
+      </article>
+      <article class="oda gorun">
+        <div class="kayan"><span class="rozet" data-tr="Uygun fiyat" data-en="Best value" data-de="Günstig" data-ru="Выгодно" data-ar="سعر مناسب">Uygun fiyat</span><div class="serit"><img src="img/eko-w2.webp" alt="Hotel Berce Eko Oda" loading="lazy"><img src="img/eko-w5.webp" alt="Hotel Berce Eko Oda" loading="lazy"><img src="img/eko-3.webp" alt="Hotel Berce Eko Oda" loading="lazy"><img src="img/eko-2.webp" alt="Hotel Berce Eko Oda" loading="lazy"></div><button class="ok geri" type="button" aria-label="Önceki fotoğraf">←</button><button class="ok ileri" type="button" aria-label="Sonraki fotoğraf">→</button><div class="nokta"></div></div>
+        <div class="oda-ic">
+          <h3 data-tr="Eko Oda" data-en="Eco Room" data-de="Eco-Zimmer" data-ru="Эконом" data-ar="غرفة اقتصادية">Eko Oda</h3>
+          <p class="kim" data-tr="1–2 kişi · özel banyo" data-en="1–2 guests · private bathroom" data-de="1–2 Gäste · eigenes Bad" data-ru="1–2 гостя · своя ванная" data-ar="1–2 ضيف · حمام خاص">1–2 kişi · özel banyo</p>
+          <p data-tr="Günü şehri gezerek geçirenler için kompakt ve rahat bir oda. Kaliteli yatak, özel banyo ve tüm temel donanım. Bütçeyi koruyup iyi uyumak isteyenlere." data-en="A compact, cosy room for travellers who spend the day out in the city: a quality bed, private bathroom and all the essentials. A good night&#39;s sleep on a budget." data-de="Ein kompaktes, gemütliches Zimmer für Reisende, die den Tag in der Stadt verbringen: gutes Bett, eigenes Bad und alles Nötige. Gut schlafen mit kleinem Budget." data-ru="Компактный уютный номер для тех, кто весь день гуляет по городу: хорошая кровать, своя ванная и всё необходимое. Хороший сон при скромном бюджете." data-ar="غرفة صغيرة ومريحة لمن يقضي يومه في المدينة: سرير جيد وحمام خاص وكل الأساسيات. نوم هانئ بميزانية محدودة.">Günü şehri gezerek geçirenler için kompakt ve rahat bir oda. Kaliteli yatak, özel banyo ve tüm temel donanım. Bütçeyi koruyup iyi uyumak isteyenlere.</p>
+          <ul class="ozellik"><li data-tr="Tek gezgin" data-en="Solo travellers" data-de="Alleinreisende" data-ru="Для путешествующих в одиночку" data-ar="للمسافر المنفرد">Tek gezgin</li><li data-tr="Özel banyo" data-en="Private bathroom" data-de="Eigenes Bad" data-ru="Своя ванная" data-ar="حمام خاص">Özel banyo</li></ul>
+          <div class="oda-dugme"><button type="button" class="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-tr="Odayı gez" data-en="Walk through" data-de="Rundgang" data-ru="Осмотреть" data-ar="تجوّل في الغرفة">Odayı gez</span></button><a class="sor" href="https://wa.me/905374955728" target="_blank" rel="noopener" data-tr="Bu odayı sor" data-en="Ask about this room" data-de="Nach diesem Zimmer fragen" data-ru="Спросить о номере" data-ar="اسأل عن هذه الغرفة">Bu odayı sor</a></div>
+        </div>
+      </article>
+
+    </div>
+    <div class="ortak gorun"><b data-tr="Tüm odalarda:" data-en="In every room:" data-de="In jedem Zimmer:" data-ru="В каждом номере:" data-ar="في كل غرفة:">Tüm odalarda:</b><span data-tr="Klima · Ücretsiz Wi-Fi · TV · Minibar · Kasa · Saç kurutma makinesi · Duş · Oda servisi" data-en="Air conditioning · Free Wi-Fi · TV · Minibar · Safe · Hair dryer · Shower · Room service" data-de="Klimaanlage · Kostenloses WLAN · TV · Minibar · Safe · Föhn · Dusche · Zimmerservice" data-ru="Кондиционер · Бесплатный Wi-Fi · ТВ · Мини-бар · Сейф · Фен · Душ · Обслуживание номеров" data-ar="تكييف · واي فاي مجاني · تلفاز · ميني بار · خزنة · مجفف شعر · دُش · خدمة الغرف">Klima · Ücretsiz Wi-Fi · TV · Minibar · Kasa · Saç kurutma makinesi · Duş · Oda servisi</span></div>
+  </div>
+</section>
+
+<section class="gun koyu" id="gun">
+  <div class="gun-ic">
+    <div class="gun-sol" aria-hidden="true"><div class="kemer" id="kemer"><img class="on" src="img/kahvalti.webp" alt="" loading="lazy"><img src="img/balkon.webp" alt="" loading="lazy"><img src="img/teras-1.webp" alt="" loading="lazy"></div></div>
+    <div class="gun-sag">
+      <div class="an">
+        <p class="saat" data-tr="Sabah" data-en="Morning" data-de="Morgens" data-ru="Утро" data-ar="الصباح">Sabah</p>
+        <h3 data-tr="Açık büfe kahvaltı" data-en="Buffet breakfast" data-de="Frühstücksbuffet" data-ru="Завтрак «шведский стол»" data-ar="فطور بوفيه">Açık büfe kahvaltı</h3>
+        <p data-tr="Kahvaltı her sabah açık büfe olarak kurulur. Fiyata dahil olup olmadığını rezervasyonda resepsiyona sorun." data-en="Breakfast is laid out as a buffet every morning. Ask the front desk whether it is included when you book." data-de="Das Frühstück wird jeden Morgen als Buffet angerichtet. Fragen Sie bei der Buchung, ob es im Preis enthalten ist." data-ru="Каждое утро накрывается завтрак «шведский стол». Уточните при бронировании, включён ли он в цену." data-ar="يُقدَّم الفطور بوفيه كل صباح. اسأل الاستقبال عند الحجز إن كان مشمولًا في السعر.">Kahvaltı her sabah açık büfe olarak kurulur. Fiyata dahil olup olmadığını rezervasyonda resepsiyona sorun.</p>
+        <div class="tadim"><img src="img/kahvalti-d1.webp" alt="Kahvaltıda zeytin çeşitleri" loading="lazy"><img src="img/kahvalti-d3.webp" alt="Kahvaltıda peynir ve mezeler" loading="lazy"><img src="img/kahvalti-d2.webp" alt="Kahvaltıda sıcak yemek" loading="lazy"></div>
+      </div>
+      <div class="an">
+        <p class="saat" data-tr="Gün içinde" data-en="During the day" data-de="Tagsüber" data-ru="Днём" data-ar="خلال النهار">Gün içinde</p>
+        <h3 data-tr="Yürüyerek gezilen şehir" data-en="A city you walk" data-de="Eine Stadt zum Gehen" data-ru="Город для прогулок" data-ar="مدينة تُكتشف سيرًا">Yürüyerek gezilen şehir</h3>
+        <p data-tr="Ayasofya, Yerebatan Sarnıcı, Kapalıçarşı: hepsi yürüme mesafesinde. Resepsiyon tur, araç kiralama ve havalimanı transferi için yardımcı olur." data-en="Hagia Sophia, the Basilica Cistern, the Grand Bazaar: all within walking distance. The front desk helps with tours, car hire and airport transfers." data-de="Hagia Sophia, Zisterne, Großer Basar: alles zu Fuß erreichbar. Die Rezeption hilft bei Touren, Mietwagen und Flughafentransfers." data-ru="Айя-София, цистерна Базилика, Гранд-базар — всё в пешей доступности. Ресепшен поможет с экскурсиями, арендой авто и трансфером." data-ar="آيا صوفيا، صهريج البازيليك، البازار الكبير: كلها على مسافة سير. يساعدك الاستقبال في الجولات واستئجار السيارات والنقل من المطار.">Ayasofya, Yerebatan Sarnıcı, Kapalıçarşı: hepsi yürüme mesafesinde. Resepsiyon tur, araç kiralama ve havalimanı transferi için yardımcı olur.</p>
+      </div>
+      <div class="an">
+        <p class="saat" data-tr="Akşam" data-en="Evening" data-de="Abends" data-ru="Вечер" data-ar="المساء">Akşam</p>
+        <h3 data-tr="Teras" data-en="The terrace" data-de="Die Terrasse" data-ru="Терраса" data-ar="التراس">Teras</h3>
+        <p data-tr="Otelin terası denize bakıyor. Akşam gezisinden dönünce çayınızı Marmara'ya karşı için." data-en="The hotel terrace looks out to the sea. Have your tea facing the Sea of Marmara after an evening walk." data-de="Die Hotelterrasse blickt aufs Meer. Trinken Sie nach dem Abendspaziergang Ihren Tee mit Blick auf das Marmarameer." data-ru="Терраса отеля выходит на море. После вечерней прогулки выпейте чаю с видом на Мраморное море." data-ar="يطل تراس الفندق على البحر. اشرب شايك بعد نزهة المساء أمام بحر مرمرة.">Otelin terası denize bakıyor. Akşam gezisinden dönünce çayınızı Marmara'ya karşı için.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galeri" id="galeri">
+  <div class="wrap">
+    <div class="bas gorun">
+      <div>
+        <h2 data-tr="Fotoğraflar" data-en="Photos" data-de="Fotos" data-ru="Фото" data-ar="الصور">Fotoğraflar</h2>
+      </div>
+      <div class="g-kontrol"><button type="button" id="gGeri" aria-label="Geri">←</button><button type="button" id="gIleri" aria-label="İleri">→</button></div>
+    </div>
+  </div>
+  <div class="g-sahne" id="gSahne"><div class="g-yapis"><div class="g-serit" id="gSerit"><button type="button" class="uzun"><img src="img/dis-cephe.webp" alt="Hotel Berce – Otel binası akşam" loading="lazy"></button><button type="button" class="uzun"><img src="img/teras-1.webp" alt="Hotel Berce – Denize bakan teras" loading="lazy"></button><button type="button" class=""><img src="img/kahvalti-salon.webp" alt="Hotel Berce – Kahvaltı salonu" loading="lazy"></button><button type="button" class=""><img src="img/teras-3.webp" alt="Hotel Berce – Terasta masalar" loading="lazy"></button><button type="button" class="uzun"><img src="img/kapi-buyuk.webp" alt="Hotel Berce – Çiçekli otel kapısı" loading="lazy"></button><button type="button" class=""><img src="img/banyo-w49.webp" alt="Hotel Berce – Banyo" loading="lazy"></button><button type="button" class=""><img src="img/deniz.webp" alt="Hotel Berce – Terastan Marmara" loading="lazy"></button><button type="button" class=""><img src="img/cephe.webp" alt="Hotel Berce – Ahşap cephe" loading="lazy"></button><button type="button" class=""><img src="img/tabela.webp" alt="Hotel Berce – Otel tabelası" loading="lazy"></button><button type="button" class="uzun"><img src="img/kahvalti.webp" alt="Hotel Berce – Açık büfe kahvaltı" loading="lazy"></button><button type="button" class=""><img src="img/lobi.webp" alt="Hotel Berce – Lobi" loading="lazy"></button><button type="button" class=""><img src="img/cift-2.webp" alt="Hotel Berce – Çift kişilik oda" loading="lazy"></button><button type="button" class="uzun"><img src="img/cift-1.webp" alt="Hotel Berce – Çift kişilik oda" loading="lazy"></button><button type="button" class=""><img src="img/studyo-1.webp" alt="Hotel Berce – Stüdyo daire oturma alanı" loading="lazy"></button><button type="button" class=""><img src="img/banyo.webp" alt="Hotel Berce – Mermer banyo" loading="lazy"></button><button type="button" class="uzun"><img src="img/hero.webp" alt="Hotel Berce – Otelin girişi akşam" loading="lazy"></button><button type="button" class=""><img src="img/studyo-3.webp" alt="Hotel Berce – Stüdyo daire" loading="lazy"></button><button type="button" class=""><img src="img/balkon.webp" alt="Hotel Berce – Balkondan sokak" loading="lazy"></button><button type="button" class="uzun"><img src="img/bina-gece.webp" alt="Hotel Berce – Bina akşam" loading="lazy"></button><button type="button" class=""><img src="img/giris.webp" alt="Hotel Berce – Çiçekli giriş" loading="lazy"></button><button type="button" class=""><img src="img/eko-3.webp" alt="Hotel Berce – Eko oda" loading="lazy"></button></div></div></div>
+</section>
+
+
+<section class="puanlar">
+  <div class="wrap p-grid">
+    <div class="gorun">
+      <h2 data-tr="Misafir puanları" data-en="Guest scores" data-de="Gästebewertungen" data-ru="Оценки гостей" data-ar="تقييمات الضيوف">Misafir puanları</h2>
+    </div>
+    <div class="gorun">
+      <ul class="p-liste">
+        <li><div class="ust-s"><span data-tr="Konum" data-en="Location" data-de="Lage" data-ru="Расположение" data-ar="الموقع">Konum</span><b>9,0</b></div><div class="cubuk"><i style="--w:90%"></i></div></li>
+        <li><div class="ust-s"><span data-tr="Personel & hizmet" data-en="Staff & service" data-de="Personal & Service" data-ru="Персонал и сервис" data-ar="الموظفون والخدمة">Personel &amp; hizmet</span><b>8,6</b></div><div class="cubuk"><i style="--w:86%"></i></div></li>
+        <li><div class="ust-s"><span data-tr="Temizlik" data-en="Cleanliness" data-de="Sauberkeit" data-ru="Чистота" data-ar="النظافة">Temizlik</span><b>8,0</b></div><div class="cubuk"><i style="--w:80%"></i></div></li>
+        <li><div class="ust-s"><span data-tr="Tesis & oda durumu" data-en="Property & rooms" data-de="Haus & Zimmer" data-ru="Здание и номера" data-ar="المبنى والغرف">Tesis &amp; oda durumu</span><b>7,6</b></div><div class="cubuk"><i style="--w:76%"></i></div></li>
+      </ul>
+      <p class="kaynak" data-tr="Kaynak: Expedia'daki 244 misafir değerlendirmesi (Kasım 2026)." data-en="Source: 244 guest reviews on Expedia (November 2026)." data-de="Quelle: 244 Gästebewertungen auf Expedia (November 2026)." data-ru="Источник: 244 отзыва гостей на Expedia (ноябрь 2026)." data-ar="المصدر: 244 تقييمًا للضيوف على Expedia (نوفمبر 2026).">Kaynak: Expedia'daki 244 misafir değerlendirmesi (Kasım 2026).</p>
+    </div>
+  </div>
+</section>
+
+<section class="yavas" id="yavas" aria-label="Olanaklar">
+  <div class="wrap">
+    <div class="yavas-bas">
+      <div><p class="sayac">01 — 05</p><h2 data-split><span data-tr="Daha yavaş" data-en="A slower" data-de="Ein langsameres" data-ru="Неспешный" data-ar="إسطنبول">Daha yavaş</span> <em data-tr="bir İstanbul." data-en="Istanbul." data-de="Istanbul." data-ru="Стамбул." data-ar="أهدأ.">bir İstanbul.</em></h2></div>
+      <div class="daire" data-speed="0.25" aria-hidden="true"><img src="img/kapi.webp" alt="" loading="lazy"></div>
+    </div>
+    <ul class="olanak" id="olanak">
+      <li><span class="no">01</span><b data-tr="Teras" data-en="Terrace" data-de="Terrace" data-ru="Terrace" data-ar="Terrace">Teras</b><span data-tr="Marmara'ya bakan çatı katı" data-en="A rooftop facing the Marmara" data-de="A rooftop facing the Marmara" data-ru="A rooftop facing the Marmara" data-ar="A rooftop facing the Marmara">Marmara'ya bakan çatı katı</span><img class="mob" src="img/teras-3.webp" alt="" loading="lazy"></li><li><span class="no">02</span><b data-tr="Açık büfe kahvaltı" data-en="Buffet breakfast" data-de="Buffet breakfast" data-ru="Buffet breakfast" data-ar="Buffet breakfast">Açık büfe kahvaltı</b><span data-tr="Her sabah kahvaltı salonunda" data-en="Every morning in the breakfast room" data-de="Every morning in the breakfast room" data-ru="Every morning in the breakfast room" data-ar="Every morning in the breakfast room">Her sabah kahvaltı salonunda</span><img class="mob" src="img/kahvalti.webp" alt="" loading="lazy"></li><li><span class="no">03</span><b data-tr="7/24 resepsiyon" data-en="24/7 front desk" data-de="24/7 front desk" data-ru="24/7 front desk" data-ar="24/7 front desk">7/24 resepsiyon</b><span data-tr="Gece geç gelseniz de kapı açık" data-en="The door is open however late you arrive" data-de="The door is open however late you arrive" data-ru="The door is open however late you arrive" data-ar="The door is open however late you arrive">Gece geç gelseniz de kapı açık</span><img class="mob" src="img/lobi.webp" alt="" loading="lazy"></li><li><span class="no">04</span><b data-tr="Yürüyerek Sultanahmet" data-en="Sultanahmet on foot" data-de="Sultanahmet on foot" data-ru="Sultanahmet on foot" data-ar="Sultanahmet on foot">Yürüyerek Sultanahmet</b><span data-tr="Sultanahmet Camii'ne 3 dakika" data-en="3 minutes to the Blue Mosque" data-de="3 minutes to the Blue Mosque" data-ru="3 minutes to the Blue Mosque" data-ar="3 minutes to the Blue Mosque">Sultanahmet Camii'ne 3 dakika</span><img class="mob" src="img/dis-cephe.webp" alt="" loading="lazy"></li><li><span class="no">05</span><b data-tr="Havalimanı transferi" data-en="Airport transfer" data-de="Airport transfer" data-ru="Airport transfer" data-ar="Airport transfer">Havalimanı transferi</b><span data-tr="Resepsiyondan ayarlanır" data-en="Arranged by the front desk" data-de="Arranged by the front desk" data-ru="Arranged by the front desk" data-ar="Arranged by the front desk">Resepsiyondan ayarlanır</span><img class="mob" src="img/tabela.webp" alt="" loading="lazy"></li>
+    </ul>
+  </div>
+  <div class="takip" id="takip" aria-hidden="true"><img src="img/teras-3.webp" alt="" loading="lazy"><img src="img/kahvalti.webp" alt="" loading="lazy"><img src="img/lobi.webp" alt="" loading="lazy"><img src="img/dis-cephe.webp" alt="" loading="lazy"><img src="img/tabela.webp" alt="" loading="lazy"></div>
+</section>
+<section class="konum" id="konum">
+  <div class="wrap konum-grid">
+    <div class="gorun">
+      <h2 data-tr="Nasıl gelinir" data-en="Getting here" data-de="Anreise zum Hotel" data-ru="Как добраться" data-ar="كيف تصل">Nasıl gelinir</h2>
+      <p data-tr="Küçük Ayasofya, Sultanahmet'in arka mahallesi. Listeden bir yere dokunun, haritada otelden yolu görün." data-en="Küçük Ayasofya is the back neighbourhood of Sultanahmet. Tap a place in the list to see the way from the hotel." data-de="Küçük Ayasofya ist das ruhige Hinterviertel von Sultanahmet. Tippen Sie auf einen Ort in der Liste, um den Weg vom Hotel zu sehen." data-ru="Кючюк Айясофья — тихий квартал за Султанахметом. Нажмите на место в списке, чтобы увидеть путь от отеля." data-ar="كوتشوك آياصوفيا هو الحي الهادئ خلف السلطان أحمد. اضغط على مكان في القائمة لترى الطريق من الفندق.">Küçük Ayasofya, Sultanahmet'in arka mahallesi. Listeden bir yere dokunun, haritada otelden yolu görün.</p>
+      <ul class="mesafe">
+        <li data-yer="camii" tabindex="0"><span class="yer" data-tr="Sultanahmet Camii" data-en="Blue Mosque" data-de="Blaue Moschee" data-ru="Голубая мечеть" data-ar="الجامع الأزرق">Sultanahmet Camii</span><span class="dk" data-tr="3 dk yürüyüş" data-en="3 min walk" data-de="3 Min. zu Fuß" data-ru="3 мин пешком" data-ar="3 دقائق سيرًا">3 dk yürüyüş</span><span class="m">300 m</span></li>
+        <li data-yer="meydan" tabindex="0"><span class="yer" data-tr="Sultanahmet Meydanı" data-en="Sultanahmet Square" data-de="Sultanahmet-Platz" data-ru="Площадь Султанахмет" data-ar="ميدان السلطان أحمد">Sultanahmet Meydanı</span><span class="dk" data-tr="3 dk yürüyüş" data-en="3 min walk" data-de="3 Min. zu Fuß" data-ru="3 мин пешком" data-ar="3 دقائق سيرًا">3 dk yürüyüş</span><span class="m">300 m</span></li>
+        <li data-yer="ayasofya" tabindex="0"><span class="yer" data-tr="Ayasofya" data-en="Hagia Sophia" data-de="Hagia Sophia" data-ru="Айя-София" data-ar="آيا صوفيا">Ayasofya</span><span class="dk" data-tr="8 dk yürüyüş" data-en="8 min walk" data-de="8 Min. zu Fuß" data-ru="8 мин пешком" data-ar="8 دقائق سيرًا">8 dk yürüyüş</span><span class="m">700 m</span></li>
+        <li data-yer="sarnic" tabindex="0"><span class="yer" data-tr="Yerebatan Sarnıcı" data-en="Basilica Cistern" data-de="Basilika-Zisterne" data-ru="Цистерна Базилика" data-ar="صهريج البازيليك">Yerebatan Sarnıcı</span><span class="dk" data-tr="8 dk yürüyüş" data-en="8 min walk" data-de="8 Min. zu Fuß" data-ru="8 мин пешком" data-ar="8 دقائق سيرًا">8 dk yürüyüş</span><span class="m">700 m</span></li>
+        <li data-yer="carsi" tabindex="0"><span class="yer" data-tr="Kapalıçarşı" data-en="Grand Bazaar" data-de="Großer Basar" data-ru="Гранд-базар" data-ar="البازار الكبير">Kapalıçarşı</span><span class="dk" data-tr="13 dk yürüyüş" data-en="13 min walk" data-de="13 Min. zu Fuß" data-ru="13 мин пешком" data-ar="13 دقيقة سيرًا">13 dk yürüyüş</span><span class="m">1,2 km</span></li>
+        <li data-yer="tramvay" tabindex="0"><span class="yer" data-tr="Sultanahmet tramvay durağı" data-en="Sultanahmet tram stop" data-de="Straßenbahn Sultanahmet" data-ru="Трамвай Султанахмет" data-ar="محطة ترام السلطان أحمد">Sultanahmet tramvay durağı</span><span class="dk" data-tr="9 dk yürüyüş" data-en="9 min walk" data-de="9 Min. zu Fuß" data-ru="9 мин пешком" data-ar="9 دقائق سيرًا">9 dk yürüyüş</span><span class="m"></span></li>
+        <li data-yer="marmaray" tabindex="0"><span class="yer" data-tr="Cankurtaran (Marmaray)" data-en="Cankurtaran (Marmaray)" data-de="Cankurtaran (Marmaray)" data-ru="Джанкуртаран (Мармарай)" data-ar="جانكورتاران (مرمراي)">Cankurtaran (Marmaray)</span><span class="dk" data-tr="9 dk yürüyüş" data-en="9 min walk" data-de="9 Min. zu Fuß" data-ru="9 мин пешком" data-ar="9 دقائق سيرًا">9 dk yürüyüş</span><span class="m"></span></li>
+      </ul>
+    </div>
+    <div class="harita gorun">
+      <svg class="hmap" viewBox="0 0 600 470" role="img" aria-label="Hotel Berce ve çevresindeki yerlerin şematik haritası"><rect width="600" height="470" fill="#e8e5de"/><polygon fill="#c9d3cf" points="0,410 181,399 313,406 444,372 590,325 678,240 853,240 853,859 0,859"/><text x="152" y="453" class="hm-deniz">Marmara</text><rect x="400" y="163" width="73" height="54" rx="6" fill="#d4dbc9"/><polyline fill="none" stroke="#bdb6a8" stroke-width="5" stroke-linecap="round" points="6,77 152,124 283,159 342,178 415,163 473,93 503,27"/><polyline fill="none" stroke="#e8e5de" stroke-width="1.5" stroke-dasharray="4 5" points="6,77 152,124 283,159 342,178 415,163 473,93 503,27"/><polyline fill="none" stroke="#f7f6f2" stroke-width="5" points="0,387 181,375 313,383 444,348 590,302 678,217"/><line class="hm-rota" data-yer="camii" x1="286" y1="356" x2="380" y2="263"/><line class="hm-rota" data-yer="meydan" x1="286" y1="356" x2="327" y2="232"/><line class="hm-rota" data-yer="ayasofya" x1="286" y1="356" x2="479" y2="139"/><line class="hm-rota" data-yer="sarnic" x1="286" y1="356" x2="412" y2="147"/><line class="hm-rota" data-yer="carsi" x1="286" y1="356" x2="126" y2="58"/><line class="hm-rota" data-yer="tramvay" x1="286" y1="356" x2="351" y2="194"/><line class="hm-rota" data-yer="marmaray" x1="286" y1="356" x2="579" y2="279"/><line class="hm-rota" data-yer="kucuk" x1="286" y1="356" x2="251" y2="372"/><g class="hm-yer" data-yer="camii"><circle cx="380" cy="263" r="6"/><text x="392" y="267" text-anchor="start" data-tr="Sultanahmet Camii" data-en="Blue Mosque" data-de="Blaue Moschee" data-ru="Голубая мечеть" data-ar="الجامع الأزرق">Sultanahmet Camii</text></g><g class="hm-yer" data-yer="meydan"><circle cx="327" cy="232" r="6"/><text x="315" y="236" text-anchor="end" data-tr="Sultanahmet Meydanı" data-en="Sultanahmet Square" data-de="Sultanahmet-Platz" data-ru="Площадь Султанахмет" data-ar="ميدان السلطان أحمد">Sultanahmet Meydanı</text></g><g class="hm-yer" data-yer="ayasofya"><circle cx="479" cy="139" r="6"/><text x="491" y="131" text-anchor="start" data-tr="Ayasofya" data-en="Hagia Sophia" data-de="Hagia Sophia" data-ru="Айя-София" data-ar="آيا صوفيا">Ayasofya</text></g><g class="hm-yer" data-yer="sarnic"><circle cx="412" cy="147" r="6"/><text x="400" y="141" text-anchor="end" data-tr="Yerebatan Sarnıcı" data-en="Basilica Cistern" data-de="Basilika-Zisterne" data-ru="Цистерна Базилика" data-ar="صهريج البازيليك">Yerebatan Sarnıcı</text></g><g class="hm-yer" data-yer="carsi"><circle cx="126" cy="58" r="6"/><text x="138" y="62" text-anchor="start" data-tr="Kapalıçarşı" data-en="Grand Bazaar" data-de="Großer Basar" data-ru="Гранд-базар" data-ar="البازار الكبير">Kapalıçarşı</text></g><g class="hm-yer" data-yer="tramvay"><circle cx="351" cy="194" r="6"/><text x="339" y="194" text-anchor="end" data-tr="Sultanahmet tramvay" data-en="Sultanahmet tram" data-de="Tram Sultanahmet" data-ru="Трамвай Султанахмет" data-ar="ترام السلطان أحمد">Sultanahmet tramvay</text></g><g class="hm-yer" data-yer="marmaray"><circle cx="579" cy="279" r="6"/><text x="583" y="301" text-anchor="end" data-tr="Cankurtaran" data-en="Cankurtaran" data-de="Cankurtaran" data-ru="Джанкуртаран" data-ar="جانكورتاران">Cankurtaran</text></g><g class="hm-yer" data-yer="kucuk"><circle cx="251" cy="372" r="6"/><text x="239" y="386" text-anchor="end" data-tr="Küçük Ayasofya Camii" data-en="Little Hagia Sophia" data-de="Kleine Hagia Sophia" data-ru="Малая Айя-София" data-ar="آيا صوفيا الصغرى">Küçük Ayasofya Camii</text></g><g class="hm-otel"><circle cx="286" cy="356" r="22" fill="#3d5f3a" opacity=".18"/><path transform="translate(286 356)" d="M0 0c-9-12-14-19-14-26a14 14 0 0 1 28 0c0 7-5 14-14 26z" fill="#3d5f3a"/><circle cx="286" cy="330" r="5" fill="#f7f6f2"/><text x="306" y="342" text-anchor="start" class="hm-ad">Hotel Berce</text></g></svg>
+      <div class="adres"><b>Hotel Berce</b>Küçük Ayasofya, Mustafapaşa Sok. No:6, 34122 Fatih / İstanbul · <a href="https://maps.google.com/?q=Berce+Hotel+Istanbul" target="_blank" rel="noopener" data-tr="Google Haritalar'da aç" data-en="Open in Google Maps" data-de="In Google Maps öffnen" data-ru="Открыть в Google Картах" data-ar="افتح في خرائط Google">Google Haritalar'da aç</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="hizmet">
+  <div class="wrap">
+    <div class="bas gorun">
+      <div>
+        <h2 data-tr="Hizmetler" data-en="Services" data-de="Service" data-ru="Услуги" data-ar="الخدمات">Hizmetler</h2>
+      </div>
+    </div>
+    <div class="h-grid gorun">
+      <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13"/><path d="M17 9v8l5 4"/></svg><h3 data-tr="7/24 resepsiyon" data-en="24/7 front desk" data-de="Rezeption rund um die Uhr" data-ru="Ресепшен 24/7" data-ar="استقبال على مدار الساعة">7/24 resepsiyon</h3><p data-tr="Gece geç saatte gelseniz de kapı açık." data-en="Arrive late at night and the door is still open." data-de="Auch bei später Ankunft ist die Tür offen." data-ru="Даже при позднем прибытии дверь открыта." data-ar="حتى لو وصلت متأخرًا فالباب مفتوح.">Gece geç saatte gelseniz de kapı açık.</p></div>
+      <div><svg viewBox="0 0 34 34"><path d="M4 22h26M8 22l3-8h12l3 8M10 26a2 2 0 1 0 0 .1M24 26a2 2 0 1 0 0 .1"/></svg><h3 data-tr="Havalimanı transferi" data-en="Airport transfer" data-de="Flughafentransfer" data-ru="Трансфер из аэропорта" data-ar="النقل من المطار">Havalimanı transferi</h3><p data-tr="İstanbul ve Sabiha Gökçen'den karşılama ayarlanır." data-en="Pick-ups from IST and SAW can be arranged." data-de="Abholung von IST und SAW möglich." data-ru="Встреча в аэропортах IST и SAW по запросу." data-ar="يمكن ترتيب الاستقبال من مطاري IST وSAW.">İstanbul ve Sabiha Gökçen'den karşılama ayarlanır.</p></div>
+      <div><svg viewBox="0 0 34 34"><path d="M6 14h22v6a11 6 0 0 1-22 0z"/><path d="M28 15h2a3 3 0 0 1 0 6h-3M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg><h3 data-tr="Açık büfe kahvaltı" data-en="Buffet breakfast" data-de="Frühstücksbuffet" data-ru="Завтрак «шведский стол»" data-ar="فطور بوفيه">Açık büfe kahvaltı</h3><p data-tr="Her sabah taze hazırlanır." data-en="Laid out fresh every morning." data-de="Jeden Morgen frisch angerichtet." data-ru="Свежий каждое утро." data-ar="يُحضَّر طازجًا كل صباح.">Her sabah taze hazırlanır.</p></div>
+      <div><svg viewBox="0 0 34 34"><path d="M5 28h24M8 28V16M26 28V16M5 16h24l-12-9z"/></svg><h3 data-tr="Teras" data-en="Terrace" data-de="Terrasse" data-ru="Терраса" data-ar="تراس">Teras</h3><p data-tr="Deniz manzaralı, misafirlere açık." data-en="Sea view, open to guests." data-de="Mit Meerblick, für Gäste geöffnet." data-ru="С видом на море, открыта для гостей." data-ar="بإطلالة بحرية ومفتوح للضيوف.">Deniz manzaralı, misafirlere açık.</p></div>
+      <div><svg viewBox="0 0 34 34"><path d="M5 13a17 17 0 0 1 24 0M9 17a11 11 0 0 1 16 0M13 21a5 5 0 0 1 8 0"/><circle cx="17" cy="25" r="1.2"/></svg><h3 data-tr="Ücretsiz Wi-Fi" data-en="Free Wi-Fi" data-de="Kostenloses WLAN" data-ru="Бесплатный Wi-Fi" data-ar="واي فاي مجاني">Ücretsiz Wi-Fi</h3><p data-tr="Tüm oda ve dairelerde." data-en="In every room and flat." data-de="In allen Zimmern und Apartments." data-ru="Во всех номерах и апартаментах." data-ar="في كل الغرف والشقق.">Tüm oda ve dairelerde.</p></div>
+      <div><svg viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="16" rx="2"/><path d="M5 14h24"/></svg><h3 data-tr="Araç kiralama" data-en="Car hire" data-de="Mietwagen" data-ru="Аренда авто" data-ar="استئجار سيارة">Araç kiralama</h3><p data-tr="Resepsiyondan ayarlanır." data-en="Arranged at the front desk." data-de="Über die Rezeption." data-ru="Через ресепшен." data-ar="عن طريق الاستقبال.">Resepsiyondan ayarlanır.</p></div>
+      <div><svg viewBox="0 0 34 34"><path d="M9 6h16v22H9zM13 11h8M13 16h8M13 21h5"/></svg><h3 data-tr="Oda servisi" data-en="Room service" data-de="Zimmerservice" data-ru="Обслуживание номеров" data-ar="خدمة الغرف">Oda servisi</h3><p data-tr="Tüm oda tiplerinde." data-en="In every room type." data-de="In allen Zimmertypen." data-ru="Во всех типах номеров." data-ar="في كل أنواع الغرف.">Tüm oda tiplerinde.</p></div>
+      <div><svg viewBox="0 0 34 34"><path d="M7 27V11l10-5 10 5v16M7 27h20M13 27v-7h8v7"/></svg><h3 data-tr="Mutfaklı daireler" data-en="Flats with kitchens" data-de="Apartments mit Küche" data-ru="Апартаменты с кухней" data-ar="شقق بمطبخ">Mutfaklı daireler</h3><p data-tr="Aileler ve uzun konaklamalar için." data-en="For families and longer stays." data-de="Für Familien und längere Aufenthalte." data-ru="Для семей и длительного проживания." data-ar="للعائلات والإقامات الطويلة.">Aileler ve uzun konaklamalar için.</p></div>
+    </div>
+    <div class="saatler gorun">
+      <span><b>14.00</b><span data-tr="giriş saati" data-en="check-in from" data-de="Anreise ab" data-ru="заезд с" data-ar="الوصول من">giriş saati</span></span>
+      <span><b>11.00</b><span data-tr="çıkış saati" data-en="check-out by" data-de="Abreise bis" data-ru="выезд до" data-ar="المغادرة حتى">çıkış saati</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="sss" id="sss">
+  <div class="wrap s-grid">
+    <div class="gorun">
+      <h2 data-tr="Sık sorulanlar" data-en="Questions" data-de="Fragen" data-ru="Вопросы" data-ar="أسئلة شائعة">Sık sorulanlar</h2>
+    </div>
+    <div class="sss-liste gorun"><details><summary data-tr="Giriş ve çıkış saatleri nedir?" data-en="What are the check-in and check-out times?" data-de="Wann sind An- und Abreise?" data-ru="Во сколько заезд и выезд?" data-ar="ما مواعيد الوصول والمغادرة؟">Giriş ve çıkış saatleri nedir?</summary><p data-tr="Giriş 14.00'ten itibaren, çıkış en geç 11.00'dir. Erken giriş veya geç çıkış için resepsiyona yazabilirsiniz." data-en="Check-in is from 14:00 and check-out is by 11:00. Message the front desk about early check-in or late check-out." data-de="Anreise ab 14:00 Uhr, Abreise bis 11:00 Uhr. Für frühere Anreise oder spätere Abreise schreiben Sie der Rezeption." data-ru="Заезд с 14:00, выезд до 11:00. О раннем заезде или позднем выезде напишите на ресепшен." data-ar="الوصول من الساعة 14:00 والمغادرة حتى 11:00. للوصول المبكر أو المغادرة المتأخرة راسل الاستقبال.">Giriş 14.00'ten itibaren, çıkış en geç 11.00'dir. Erken giriş veya geç çıkış için resepsiyona yazabilirsiniz.</p></details><details><summary data-tr="Kahvaltı dahil mi?" data-en="Is breakfast included?" data-de="Ist Frühstück inbegriffen?" data-ru="Завтрак включён?" data-ar="هل الفطور مشمول؟">Kahvaltı dahil mi?</summary><p data-tr="Her sabah açık büfe kahvaltı hazırlanır. Kahvaltının fiyata dahil olup olmadığını rezervasyon sırasında resepsiyona sorun." data-en="A buffet breakfast is laid out every morning. Ask the front desk whether it is included in your rate when you book." data-de="Jeden Morgen gibt es ein Frühstücksbuffet. Fragen Sie bei der Buchung, ob es in Ihrem Preis enthalten ist." data-ru="Каждое утро накрывается завтрак «шведский стол». Уточните при бронировании, включён ли он в ваш тариф." data-ar="يُقدَّم فطور بوفيه كل صباح. اسأل الاستقبال عند الحجز إن كان مشمولًا في سعرك.">Her sabah açık büfe kahvaltı hazırlanır. Kahvaltının fiyata dahil olup olmadığını rezervasyon sırasında resepsiyona sorun.</p></details><details><summary data-tr="Havalimanı transferi var mı?" data-en="Do you offer airport transfers?" data-de="Gibt es einen Flughafentransfer?" data-ru="Есть ли трансфер из аэропорта?" data-ar="هل يوجد نقل من المطار؟">Havalimanı transferi var mı?</summary><p data-tr="Evet. İstanbul Havalimanı ve Sabiha Gökçen'den karşılama resepsiyon tarafından ayarlanır." data-en="Yes. The front desk arranges pick-ups from Istanbul Airport and Sabiha Gökçen." data-de="Ja. Die Rezeption organisiert die Abholung vom Flughafen Istanbul und Sabiha Gökçen." data-ru="Да. Ресепшен организует встречу в аэропорту Стамбула и Сабиха Гёкчен." data-ar="نعم. يرتب الاستقبال الاستقبال من مطار إسطنبول ومطار صبيحة كوكجن.">Evet. İstanbul Havalimanı ve Sabiha Gökçen'den karşılama resepsiyon tarafından ayarlanır.</p></details><details><summary data-tr="Otopark var mı?" data-en="Is there parking?" data-de="Gibt es Parkplätze?" data-ru="Есть ли парковка?" data-ar="هل يوجد موقف سيارات؟">Otopark var mı?</summary><p data-tr="Otelin kendi otoparkı yok; sokakta park yeri bulunabilir. Araçla geliyorsanız önceden resepsiyona danışın." data-en="The hotel has no car park of its own; street parking is available nearby. Check with the front desk before you arrive by car." data-de="Das Hotel hat keinen eigenen Parkplatz; in der Nähe kann man an der Straße parken. Fragen Sie vor der Anreise mit dem Auto bei der Rezeption." data-ru="Собственной парковки у отеля нет; рядом можно припарковаться на улице. Если едете на машине, уточните заранее на ресепшене." data-ar="لا يوجد موقف خاص بالفندق، ويمكن الوقوف في الشارع القريب. إن كنت قادمًا بالسيارة فاسأل الاستقبال مسبقًا.">Otelin kendi otoparkı yok; sokakta park yeri bulunabilir. Araçla geliyorsanız önceden resepsiyona danışın.</p></details><details><summary data-tr="Evcil hayvan kabul ediliyor mu?" data-en="Are pets allowed?" data-de="Sind Haustiere erlaubt?" data-ru="Можно ли с животными?" data-ar="هل يُسمح بالحيوانات الأليفة؟">Evcil hayvan kabul ediliyor mu?</summary><p data-tr="Hayır, otelde evcil hayvan kabul edilmiyor." data-en="No, pets are not allowed at the hotel." data-de="Nein, Haustiere sind im Hotel nicht erlaubt." data-ru="Нет, проживание с животными не допускается." data-ar="لا، لا يُسمح بالحيوانات الأليفة في الفندق.">Hayır, otelde evcil hayvan kabul edilmiyor.</p></details><details><summary data-tr="Sultanahmet'e nasıl ulaşırım?" data-en="How do I get to Sultanahmet?" data-de="Wie komme ich nach Sultanahmet?" data-ru="Как добраться до Султанахмета?" data-ar="كيف أصل إلى السلطان أحمد؟">Sultanahmet'e nasıl ulaşırım?</summary><p data-tr="Sultanahmet Camii ve meydan 3 dakika yürüme mesafesinde. Sultanahmet tramvay durağı ve Cankurtaran Marmaray istasyonu 9 dakika uzaklıkta." data-en="The Blue Mosque and the square are a 3-minute walk away. Sultanahmet tram stop and Cankurtaran Marmaray station are 9 minutes away." data-de="Blaue Moschee und Platz sind 3 Gehminuten entfernt. Straßenbahnhaltestelle Sultanahmet und Marmaray-Station Cankurtaran sind 9 Minuten entfernt." data-ru="Голубая мечеть и площадь — в 3 минутах пешком. Трамвайная остановка Султанахмет и станция Мармарай Джанкуртаран — в 9 минутах." data-ar="الجامع الأزرق والميدان على بُعد 3 دقائق سيرًا. محطة ترام السلطان أحمد ومحطة مرمراي جانكورتاران على بُعد 9 دقائق.">Sultanahmet Camii ve meydan 3 dakika yürüme mesafesinde. Sultanahmet tramvay durağı ve Cankurtaran Marmaray istasyonu 9 dakika uzaklıkta.</p></details></div>
+  </div>
+</section>
+
+<section class="iletisim koyu" id="iletisim">
+  <div class="arka"><img data-par="0.12" style="height:120%;margin-top:-10%" src="img/kapi.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <h2 data-tr="Tarihinizi yazın, fiyatı otel söylesin." data-en="Send your dates, get the price from the hotel." data-de="Schreiben Sie Ihr Datum, das Hotel nennt den Preis." data-ru="Напишите даты — отель назовёт цену." data-ar="اكتب تواريخك، والفندق يخبرك بالسعر.">Tarihinizi yazın, fiyatı otel söylesin.</h2>
+    <p data-tr="Formu doldurun, mesajınız hazır olarak WhatsApp'ta açılsın. Resepsiyon günün her saati açık." data-en="Fill in the form and your message opens in WhatsApp, ready to send. The front desk is open around the clock." data-de="Füllen Sie das Formular aus, Ihre Nachricht öffnet sich fertig in WhatsApp. Die Rezeption ist rund um die Uhr besetzt." data-ru="Заполните форму, и сообщение откроется в WhatsApp готовым к отправке. Ресепшен работает круглосуточно." data-ar="املأ النموذج وستفتح رسالتك جاهزة في واتساب. الاستقبال يعمل على مدار الساعة.">Formu doldurun, mesajınız hazır olarak WhatsApp'ta açılsın. Resepsiyon günün her saati açık.</p>
+    <form class="defter" id="defter" novalidate>
+      <div class="d-bas"><span data-tr="Rezervasyon talebi" data-en="Booking request" data-de="Buchungsanfrage" data-ru="Запрос на бронирование" data-ar="طلب حجز">Rezervasyon talebi</span><small data-tr="WhatsApp'tan resepsiyona gider" data-en="Sent to the front desk on WhatsApp" data-de="Geht per WhatsApp an die Rezeption" data-ru="Уходит на ресепшен в WhatsApp" data-ar="تُرسل إلى الاستقبال عبر واتساب">WhatsApp'tan resepsiyona gider</small></div>
+      <label class="tam"><span data-tr="Adınız" data-en="Your name" data-de="Ihr Name" data-ru="Ваше имя" data-ar="اسمك">Adınız</span><input id="dAd" autocomplete="name" required></label>
+      <label><span data-tr="Giriş" data-en="Check-in" data-de="Anreise" data-ru="Заезд" data-ar="الوصول">Giriş</span><input type="date" id="dGiris" required></label>
+      <label><span data-tr="Çıkış" data-en="Check-out" data-de="Abreise" data-ru="Выезд" data-ar="المغادرة">Çıkış</span><input type="date" id="dCikis" required></label>
+      <label><span data-tr="Yetişkin" data-en="Adults" data-de="Erwachsene" data-ru="Взрослые" data-ar="البالغون">Yetişkin</span><select id="dYet"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label><span data-tr="Çocuk" data-en="Children" data-de="Kinder" data-ru="Дети" data-ar="الأطفال">Çocuk</span><select id="dCoc"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label class="tam"><span data-tr="Not (isteğe bağlı)" data-en="Note (optional)" data-de="Notiz (optional)" data-ru="Примечание (необязательно)" data-ar="ملاحظة (اختياري)">Not (isteğe bağlı)</span><input id="dNot" data-ph-tr="Örn. havalimanı transferi, erken giriş" data-ph-en="e.g. airport transfer, early check-in" placeholder="Örn. havalimanı transferi, erken giriş"></label>
+      <p class="d-hata" id="dHata" role="alert"></p>
+      <button class="btn btn-dolu tam" type="submit" data-tr="WhatsApp'tan gönder" data-en="Send on WhatsApp" data-de="Per WhatsApp senden" data-ru="Отправить в WhatsApp" data-ar="أرسل عبر واتساب">WhatsApp'tan gönder</button>
+      <p class="d-alt tam"><span data-tr="ya da arayın:" data-en="or call:" data-de="oder anrufen:" data-ru="или позвоните:" data-ar="أو اتصل:">ya da arayın:</span> <a href="tel:+905374955728">+90 537 495 57 28</a></p>
+    </form>
+    <div class="kanallar">
+      <a href="tel:+905374955728"><small data-tr="Telefon · WhatsApp" data-en="Phone · WhatsApp" data-de="Telefon · WhatsApp" data-ru="Телефон · WhatsApp" data-ar="هاتف · واتساب">Telefon · WhatsApp</small><span>+90 537 495 57 28</span></a>
+      <a href="mailto:info@hotelberce.com"><small data-tr="E-posta" data-en="Email" data-de="E-Mail" data-ru="Эл. почта" data-ar="البريد الإلكتروني">E-posta</small><span>info@hotelberce.com</span></a>
+      <div><small data-tr="Adres" data-en="Address" data-de="Adresse" data-ru="Адрес" data-ar="العنوان">Adres</small><span>Mustafapaşa Sok. No:6, Sultanahmet</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap f-ust">
+    <div><a href="#" class="logo f-logo"><span>Hotel <i>Berce</i></span><small>Sultanahmet, İstanbul</small></a><p data-tr="Küçük Ayasofya'nın taş sokağında, Sultanahmet Camii'ne üç dakika." data-en="On a cobbled lane in Küçük Ayasofya, three minutes from the Blue Mosque." data-de="In einer Pflastergasse in Küçük Ayasofya, drei Minuten von der Blauen Moschee." data-ru="На мощёной улочке в Кючюк Айясофья, в трёх минутах от Голубой мечети." data-ar="في زقاق حجري بحي كوتشوك آياصوفيا، على بُعد ثلاث دقائق من الجامع الأزرق.">Küçük Ayasofya'nın taş sokağında, Sultanahmet Camii'ne üç dakika.</p></div>
+    <div><small data-tr="Keşfet" data-en="Explore" data-de="Entdecken" data-ru="Разделы" data-ar="استكشف">Keşfet</small><a href="#odalar" data-tr="Odalar" data-en="Rooms" data-de="Zimmer" data-ru="Номера" data-ar="الغرف">Odalar</a><a href="#galeri" data-tr="Galeri" data-en="Gallery" data-de="Galerie" data-ru="Галерея" data-ar="الصور">Galeri</a><a href="#konum" data-tr="Konum" data-en="Location" data-de="Lage" data-ru="Расположение" data-ar="الموقع">Konum</a><a href="#sss" data-tr="Sık sorulanlar" data-en="FAQ" data-de="FAQ" data-ru="Вопросы" data-ar="الأسئلة">Sık sorulanlar</a></div>
+    <div><small data-tr="İletişim" data-en="Contact" data-de="Kontakt" data-ru="Контакты" data-ar="اتصل بنا">İletişim</small><a href="tel:+905374955728">+90 537 495 57 28</a><a href="https://wa.me/905374955728" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hotelberce.com">info@hotelberce.com</a></div>
+    <div><small data-tr="Adres" data-en="Address" data-de="Adresse" data-ru="Адрес" data-ar="العنوان">Adres</small><span>Mustafapaşa Sok. No:6</span><span>Küçük Ayasofya, 34122 Fatih / İstanbul</span><a href="#rez" class="f-btn" data-tr="Rezervasyon talebi" data-en="Request a booking" data-de="Buchungsanfrage" data-ru="Запрос на бронирование" data-ar="طلب حجز">Rezervasyon talebi</a></div>
+  </div>
+  <div class="wrap f-alt"><span>© 2026 Hotel Berce</span><span data-tr="Tasarım: Atölye K Dizayn" data-en="Design: Atölye K Dizayn" data-de="Design: Atölye K Dizayn" data-ru="Дизайн: Atölye K Dizayn" data-ar="تصميم: Atölye K Dizayn">Tasarım: Atölye K Dizayn</span></div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Hızlı iletişim">
+  <a href="tel:+905374955728"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-tr="Ara" data-en="Call" data-de="Anrufen" data-ru="Позвонить" data-ar="اتصال">Ara</span></a>
+  <a href="https://wa.me/905374955728" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+  <a href="#rez"><span data-tr="Rezervasyon" data-en="Book" data-de="Buchen" data-ru="Бронь" data-ar="احجز">Rezervasyon</span></a>
+</nav>
+
+<div class="tur" id="tur" role="dialog" aria-modal="true" aria-label="Sanal gezinti" hidden>
+  <div class="tur-sahne" id="turSahne"><div class="tur-ic" id="turIc"><img id="turImg" alt=""><div class="tur-hs" id="turHs"></div></div><div class="tur-perde"></div></div>
+  <div class="tur-ust"><div><small id="turAlanSay"></small><b id="turAd"></b><span id="turSay"></span></div><div class="tur-ust-sag"><button type="button" class="tur-oto" id="turOto"><span data-tr="Otomatik gezi" data-en="Auto tour" data-de="Automatische Tour" data-ru="Автотур" data-ar="جولة تلقائية">Otomatik gezi</span></button><button type="button" class="tur-kapat" id="turKapat" aria-label="Kapat">×</button></div></div>
+  <p class="tur-ipucu" id="turIpucu" data-tr="Etrafa bakmak için sürükleyin · Parlayan noktalara dokunup yürüyün" data-en="Drag to look around · Tap the glowing points to walk" data-de="Ziehen zum Umsehen · Auf die leuchtenden Punkte tippen, um zu gehen" data-ru="Перетащите, чтобы осмотреться · Нажмите на светящиеся точки, чтобы пройти" data-ar="اسحب للنظر حولك · اضغط على النقاط المضيئة للتجول">Etrafa bakmak için sürükleyin · Parlayan noktalara dokunup yürüyün</p>
+  <nav class="tur-plan" id="turPlan" aria-label="Otel planı"></nav>
+  <div class="tur-alt"><button type="button" id="turGeri" aria-label="Önceki">←</button><div class="tur-nokta" id="turNokta"></div><button type="button" id="turIleri" aria-label="Sonraki">→</button></div>
+</div>
+
+<div class="kutu" id="kutu" role="dialog" aria-modal="true" aria-label="Fotoğraf">
+  <button class="k-kapat" id="kKapat" aria-label="Kapat">×</button>
+  <button class="k-geri" id="kGeri" aria-label="Önceki">‹</button>
+  <img id="kImg" alt="">
+  <button class="k-ileri" id="kIleri" aria-label="Sonraki">›</button>
+  <div class="k-say" id="kSay"></div>
+</div>
+
+<script>
+{
+document.body.classList.remove('no-js');
+const WA='905374955728';let dil='tr';const az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+function sorLinkleri(){$$('.sor').forEach(a=>{
+  const ad=a.closest('.oda').querySelector('h3').textContent;
+  const m=dil==='tr'?`Merhaba Hotel Berce, ${ad} hakkında bilgi ve fiyat almak istiyorum.`:`Hello Hotel Berce, I'd like information and a price for the ${ad}.`;
+  a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+})}
+const MS={
+ tr:{hazir:'Mesajınız hazır: ',gonder:'WhatsApp’ta gönder',ad:'Lütfen adınızı yazın.',tarih:'Lütfen giriş ve çıkış tarihini seçin.',ac:'Mesajınız hazır, WhatsApp’ta açmak için dokunun',kose:'Köşe ',ph:'Örn. havalimanı transferi, erken giriş',s:['Gündüz · Çiçekli kapı','Akşam · Otelin binası','Teras · Deniz manzarası']},
+ en:{hazir:'Your message is ready: ',gonder:'Send on WhatsApp',ad:'Please enter your name.',tarih:'Please choose your dates.',ac:'Your message is ready, tap to open WhatsApp',kose:'View ',ph:'e.g. airport transfer, early check-in',s:['Daytime · The front door','Evening · The building','Terrace · Sea view']},
+ de:{hazir:'Ihre Nachricht ist fertig: ',gonder:'Per WhatsApp senden',ad:'Bitte geben Sie Ihren Namen ein.',tarih:'Bitte wählen Sie Ihre Daten.',ac:'Nachricht fertig, tippen um WhatsApp zu öffnen',kose:'Ansicht ',ph:'z. B. Flughafentransfer, frühe Anreise',s:['Tagsüber · Die Eingangstür','Abends · Das Haus','Terrasse · Meerblick']},
+ ru:{hazir:'Сообщение готово: ',gonder:'Отправить в WhatsApp',ad:'Пожалуйста, укажите имя.',tarih:'Пожалуйста, выберите даты.',ac:'Сообщение готово, нажмите, чтобы открыть WhatsApp',kose:'Вид ',ph:'напр. трансфер из аэропорта, ранний заезд',s:['День · Входная дверь','Вечер · Здание отеля','Терраса · Вид на море']},
+ ar:{hazir:'رسالتك جاهزة: ',gonder:'أرسل عبر واتساب',ad:'يرجى كتابة اسمك.',tarih:'يرجى اختيار التواريخ.',ac:'رسالتك جاهزة، اضغط لفتح واتساب',kose:'زاوية ',ph:'مثال: النقل من المطار، وصول مبكر',s:['نهارًا · باب الفندق','مساءً · مبنى الفندق','التراس · إطلالة بحرية']}};
+const T=k=>(MS[dil]||MS.en)[k];
+const yaziTipi={ru:'family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&subset=cyrillic',ar:'family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600'};
+function dilUygula(d){
+  dil=d;document.documentElement.lang=d;document.documentElement.dir=d==='ar'?'rtl':'ltr';
+  if(yaziTipi[d]&&!document.getElementById('yt-'+d)){const l=document.createElement('link');l.id='yt-'+d;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+yaziTipi[d]+'&display=swap';document.head.appendChild(l)}
+  $$('[data-tr]').forEach(e=>{const v=e.dataset[d]||e.dataset.en;if(v!=null)e.innerHTML=v});
+  $$('[data-ph-tr]').forEach(e=>{e.placeholder=T('ph')});
+  $('#dil').value=d;
+  sorLinkleri();
+  try{localStorage.setItem('berce-dil',d)}catch(e){}
+}
+$('#dil').addEventListener('change',e=>dilUygula(e.target.value));
+try{const k=localStorage.getItem('berce-dil');const nl=(navigator.language||'tr').slice(0,2);const auto=['tr','en','de','ru','ar'].includes(nl)?nl:'en';const d=k||auto;if(d!=='tr')dilUygula(d);else sorLinkleri()}catch(e){sorLinkleri()}
+
+const ust=$('#ust'),mbar=$('#mbar');
+let sonY=0;const kaydir=()=>{const y=scrollY;ust.classList.toggle('kati',y>innerHeight*.75);mbar.classList.toggle('gor',y>innerHeight*.6);ust.classList.toggle('sakli',y>sonY+4&&y>innerHeight);if(y<sonY-4||y<innerHeight)ust.classList.remove('sakli');sonY=y};
+addEventListener('scroll',kaydir,{passive:true});kaydir();
+
+const mm=$('#mmenu'),bg=$('#burger');
+const menu=a=>{mm.classList.toggle('acik',a);mm.setAttribute('aria-hidden',!a);bg.setAttribute('aria-expanded',a);document.body.style.overflow=a?'hidden':''};
+bg.addEventListener('click',()=>menu(true));$('#kapat').addEventListener('click',()=>menu(false));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+
+/* tarih */
+const g=$('#giris'),c=$('#cikis'),fmt=d=>d.toISOString().slice(0,10),t=new Date();
+g.min=fmt(t);c.min=fmt(new Date(t.getTime()+864e5));
+g.addEventListener('change',()=>{const n=new Date(g.value);n.setDate(n.getDate()+1);c.min=fmt(n);if(!c.value||c.value<=g.value)c.value=fmt(n)});
+const trT=s=>{const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
+$('#rez').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!g.value){g.focus();try{g.showPicker()}catch(x){}return}
+  if(!c.value){c.focus();try{c.showPicker()}catch(x){}return}
+  const k=$('#kisi'),o=k.options[k.selectedIndex].textContent;
+  const m=dil==='tr'?`Merhaba Hotel Berce, ${trT(g.value)} – ${trT(c.value)} tarihleri için müsaitlik ve fiyat öğrenmek istiyorum. (${o})`:`Hello Hotel Berce, I'd like to check availability and price for ${trT(g.value)} – ${trT(c.value)}. (${o})`;
+  const u='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  let w=null;try{w=window.open(u,'_blank','noopener')}catch(x){}
+  $('#rezNot').innerHTML=T('hazir')+'<a href="'+u+'" target="_blank" rel="noopener">'+T('gonder')+'</a>';
+});
+
+/* sanal gezinti: alanlar arasında yürüyün, odaların içinde etrafa bakın */
+{
+const AL=[{"id": "sokak", "r": ["wext", "7934fde2", "33455227"]}, {"id": "giris", "r": ["w26", "111b6e08", "111b6e08-d2", "111b6e08-d1", "w3", "w11"]}, {"id": "lobi", "r": ["w7", "d2c4a843-d1", "w87"]}, {"id": "kahvalti", "r": ["w60", "w59", "a36b5d0e", "a36b5d0e-d4", "a36b5d0e-d6", "a36b5d0e-d1", "a36b5d0e-d7", "a36b5d0e-d3", "a36b5d0e-d2"]}, {"id": "teras", "r": ["w42", "w43", "w44", "w41", "w58"]}, {"id": "aile", "r": ["w62", "w64", "w66", "w71", "df518393", "df518393-d1"]}, {"id": "studyo", "r": ["w50", "w91", "01ed5777", "01ed5777-d1", "01ed5777-d2", "w47", "4de14ae0", "16d06c39"]}, {"id": "cift", "r": ["w10", "w16", "06c1dbea", "06c1dbea-d1", "f424fd78", "f424fd78-d1", "f424fd78-d2", "w33", "w57", "803301f4"]}, {"id": "eko", "r": ["w2", "w5", "w78", "183ce0cd", "w85"]}, {"id": "banyo", "r": ["w49", "w100", "w76", "w81", "w84", "w12", "aa27e31b", "aa27e31b-d1", "w61"]}, {"id": "balkon", "r": ["a00aa7cd"]}, {"id": "gece", "r": ["722d8eb3"]}],AD={"sokak": {"tr": "Mustafapaşa Sokağı", "en": "Mustafapaşa Street", "de": "Mustafapaşa-Straße", "ru": "Улица Мустафапаша", "ar": "شارع مصطفى باشا"}, "giris": {"tr": "Giriş", "en": "Entrance", "de": "Eingang", "ru": "Вход", "ar": "المدخل"}, "lobi": {"tr": "Lobi ve koridor", "en": "Lobby and corridor", "de": "Lobby und Flur", "ru": "Лобби и коридор", "ar": "الردهة والممر"}, "kahvalti": {"tr": "Kahvaltı salonu", "en": "Breakfast room", "de": "Frühstücksraum", "ru": "Зал для завтрака", "ar": "قاعة الفطور"}, "teras": {"tr": "Deniz manzaralı teras", "en": "Sea-view terrace", "de": "Terrasse mit Meerblick", "ru": "Терраса с видом на море", "ar": "تراس بإطلالة بحرية"}, "aile": {"tr": "Aile Dairesi", "en": "Family Flat", "de": "Familienapartment", "ru": "Семейные апартаменты", "ar": "شقة عائلية"}, "studyo": {"tr": "Stüdyo Daire", "en": "Studio Flat", "de": "Studio", "ru": "Студия", "ar": "استوديو"}, "cift": {"tr": "Çift Kişilik Oda", "en": "Double Room", "de": "Doppelzimmer", "ru": "Двухместный номер", "ar": "غرفة مزدوجة"}, "eko": {"tr": "Eko Oda", "en": "Eco Room", "de": "Eco-Zimmer", "ru": "Эконом", "ar": "غرفة اقتصادية"}, "banyo": {"tr": "Banyolar", "en": "Bathrooms", "de": "Bäder", "ru": "Ванные", "ar": "الحمامات"}, "balkon": {"tr": "Balkon", "en": "Balcony", "de": "Balkon", "ru": "Балкон", "ar": "الشرفة"}, "gece": {"tr": "Akşam", "en": "Evening", "de": "Abends", "ru": "Вечер", "ar": "المساء"}},HL={"kapiya": {"tr": "Kapıya yürü", "en": "Walk to the door", "de": "Zur Tür gehen", "ru": "К двери", "ar": "امشِ إلى الباب"}, "icer": {"tr": "İçeri gir", "en": "Go inside", "de": "Hineingehen", "ru": "Войти", "ar": "ادخل"}, "odalar": {"tr": "Merdivenden odalara", "en": "Up to the rooms", "de": "Hoch zu den Zimmern", "ru": "Наверх к номерам", "ar": "إلى الغرف"}, "oda": {"tr": "Odaya gir", "en": "Enter the room", "de": "Ins Zimmer", "ru": "В номер", "ar": "ادخل الغرفة"}, "kahvalti": {"tr": "Kahvaltı salonu", "en": "Breakfast room", "de": "Frühstücksraum", "ru": "Завтрак", "ar": "قاعة الفطور"}, "teras": {"tr": "Terasa çık", "en": "Out to the terrace", "de": "Auf die Terrasse", "ru": "На террасу", "ar": "إلى التراس"}, "banyo": {"tr": "Banyoya bak", "en": "See the bathroom", "de": "Zum Bad", "ru": "Ванная", "ar": "الحمام"}, "balkon": {"tr": "Balkona çık", "en": "Step onto the balcony", "de": "Auf den Balkon", "ru": "На балкон", "ar": "إلى الشرفة"}, "koridor": {"tr": "Koridora çık", "en": "Into the corridor", "de": "In den Flur", "ru": "В коридор", "ar": "إلى الممر"}},HS={"wext": [{"x": 55, "y": 82, "to": "w26", "l": "kapiya"}], "33455227": [{"x": 30, "y": 84, "to": "w26", "l": "kapiya"}], "7934fde2": [{"x": 55, "y": 86, "to": "w26", "l": "kapiya"}], "w26": [{"x": 62, "y": 45, "to": "w7", "l": "icer"}], "111b6e08": [{"x": 58, "y": 55, "to": "w7", "l": "icer"}], "w7": [{"x": 7, "y": 45, "to": "w87", "l": "odalar"}, {"x": 84, "y": 30, "to": "w60", "l": "kahvalti"}], "w87": [{"x": 78, "y": 55, "to": "w10", "l": "oda"}], "w60": [{"x": 80, "y": 28, "to": "w42", "l": "teras"}], "06c1dbea": [{"x": 84, "y": 55, "to": "w49", "l": "banyo"}], "01ed5777": [{"x": 47, "y": 55, "to": "a00aa7cd", "l": "balkon"}], "183ce0cd": [{"x": 73, "y": 62, "to": "w87", "l": "koridor"}], "722d8eb3": [{"x": 47, "y": 46, "to": "w7", "l": "icer"}]};
+const tur=$('#tur'),ic=$('#turIc'),ti=$('#turImg'),ts=$('#turSahne');
+const R2A={};AL.forEach((a,ai)=>a.r.forEach((r,ri)=>R2A[r]=[ai,ri]));
+let gelis=0,cur='',x=0,y=0,hx=0,hy=0,mx=0,my=0,surukle=null,son=0,anim=0,oto=null,mesgul=false;
+const src=r=>'tur/'+r+'.webp';
+const boyut=()=>{const r=(ti.naturalWidth||4)/(ti.naturalHeight||3),W=innerWidth,H=innerHeight;const w=Math.max(W*1.16,H*1.16*r),h=w/r;
+  ic.style.width=w+'px';ic.style.height=h+'px';ic.style.left=(W-w)/2+'px';ic.style.top=(H-h)/2+'px';mx=(w-W)/2;my=(h-H)/2};
+const uygula=z=>{ic.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'+(z?' scale('+z+')':'')};
+const dongu=t=>{if(tur.hidden)return;
+  if(!surukle&&t-son>2200&&!az&&!mesgul){hx=Math.sin(t/5200)*mx*.8;hy=Math.cos(t/6400)*my*.45}
+  if(!mesgul){x+=(hx-x)*.05;y+=(hy-y)*.05;uygula(az?1:1+Math.min(1,(t-gelis)/9000)*.07)}anim=requestAnimationFrame(dongu)};
+const plan=()=>{$('#turPlan').innerHTML=AL.map((a,i)=>'<button type="button" data-i="'+i+'"'+(R2A[cur][0]===i?' class="on" aria-current="true"':'')+'>'+AD[a.id][dil]+'</button>').join('');
+  $$('#turPlan button').forEach(b=>b.addEventListener('click',()=>{otoDur();git(AL[+b.dataset.i].r[0],null)}));
+  const on=$('#turPlan .on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})};
+const bilgi=()=>{const[ai,ri]=R2A[cur],a=AL[ai];$('#turAd').textContent=AD[a.id][dil];
+  $('#turAlanSay').textContent=(ai+1)+' / '+AL.length;$('#turSay').textContent=a.r.length>1?T('kose')+(ri+1)+' / '+a.r.length:'';
+  $('#turNokta').innerHTML=a.r.map((_,k)=>'<i'+(k===ri?' class="on"':'')+'></i>').join('');plan();
+  const h=HS[cur]||[];$('#turHs').innerHTML=h.map(p=>'<button type="button" class="hs" style="left:'+p.x+'%;top:'+p.y+'%" data-to="'+p.to+'" data-x="'+p.x+'" data-y="'+p.y+'"><i></i><span>'+HL[p.l][dil]+'</span></button>').join('');
+  $$('#turHs .hs').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();otoDur();git(b.dataset.to,[+b.dataset.x,+b.dataset.y])}))};
+const yukle=r=>new Promise(res=>{const im=new Image();im.onload=im.onerror=()=>res();im.src=src(r)});
+const git=async(r,hedef)=>{if(mesgul||r===cur)return;mesgul=true;
+  const ilk=!cur;
+  if(!az&&!ilk){
+    if(hedef){ic.style.transformOrigin=(hedef[0]/100*ic.offsetWidth)+'px '+(hedef[1]/100*ic.offsetHeight)+'px'}else ic.style.transformOrigin='50% 50%';
+    tur.classList.add('yuru');requestAnimationFrame(()=>uygula(hedef?2.2:1.3))}
+  await Promise.all([yukle(r),new Promise(z=>setTimeout(z,az||ilk?0:740))]);
+  cur=r;ti.src=src(r);ti.alt=AD[AL[R2A[r][0]].id][dil];
+  await new Promise(z=>{if(ti.complete&&ti.naturalWidth)z();else ti.onload=z});
+  tur.classList.remove('yuru');ic.style.transformOrigin='50% 50%';boyut();x=hx=-mx*.45;y=hy=0;uygula();
+  tur.classList.remove('gel');void tur.offsetWidth;tur.classList.add('gel');bilgi();son=gelis=performance.now();mesgul=false;
+  const[ai,ri]=R2A[r],a=AL[ai];const n=a.r[ri+1]||(AL[ai+1]||AL[0]).r[0];const pre=new Image();pre.src=src(n)};
+const adim=d=>{const[ai,ri]=R2A[cur],a=AL[ai];const n=ri+d;
+  if(n>=a.r.length){git(AL[(ai+1)%AL.length].r[0],null);return}
+  if(n<0){const p=AL[(ai-1+AL.length)%AL.length];git(p.r[p.r.length-1],null);return}
+  git(a.r[n],null)};
+const otoDur=()=>{clearInterval(oto);oto=null;$('#turOto').classList.remove('on')};
+const ac=r=>{tur.hidden=false;document.body.style.overflow='hidden';$('#turIpucu').classList.remove('gizli');setTimeout(()=>$('#turIpucu').classList.add('gizli'),3800);
+  cancelAnimationFrame(anim);anim=requestAnimationFrame(dongu);cur='';git(r);$('#turKapat').focus()};
+const kapa=()=>{tur.hidden=true;document.body.style.overflow='';cancelAnimationFrame(anim);otoDur()};
+$$('.gez').forEach(b=>b.addEventListener('click',()=>{const k=b.closest('.oda');const i=[...$$('.oda')].indexOf(k);const ids=['aile','studyo','cift','eko'];const a=AL.find(z=>z.id===ids[i])||AL[0];ac(a.r[0])}));
+$$('.tur-baslat').forEach(b=>b.addEventListener('click',()=>ac(AL[0].r[0])));
+$('#turKapat').addEventListener('click',kapa);$('#turGeri').addEventListener('click',()=>{otoDur();adim(-1)});$('#turIleri').addEventListener('click',()=>{otoDur();adim(1)});
+$('#turOto').addEventListener('click',()=>{if(oto){otoDur();return}$('#turOto').classList.add('on');adim(1);oto=setInterval(()=>adim(1),6500)});
+ts.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;surukle={sx:e.clientX,sy:e.clientY,ox:hx,oy:hy};try{ts.setPointerCapture(e.pointerId)}catch(z){}$('#turIpucu').classList.add('gizli')});
+ts.addEventListener('pointermove',e=>{if(surukle){hx=Math.max(-mx,Math.min(mx,surukle.ox+(e.clientX-surukle.sx)*1.2));hy=Math.max(-my,Math.min(my,surukle.oy+(e.clientY-surukle.sy)*1.2));son=performance.now()}
+  else if(e.pointerType==='mouse'){hx=-(e.clientX/innerWidth-.5)*2*mx;hy=-(e.clientY/innerHeight-.5)*2*my;son=performance.now()}});
+ts.addEventListener('pointerup',()=>{surukle=null});
+addEventListener('resize',()=>{if(!tur.hidden){boyut();uygula()}});
+addEventListener('keydown',e=>{if(tur.hidden)return;if(e.key==='Escape')kapa();if(e.key==='ArrowRight'){otoDur();adim(1)}if(e.key==='ArrowLeft'){otoDur();adim(-1)}});
+$('#dil').addEventListener('change',()=>{if(!tur.hidden&&cur)bilgi()});
+}
+
+/* defter formu */
+const dG=$('#dGiris'),dC=$('#dCikis');dG.min=g.min;dC.min=c.min;
+dG.addEventListener('change',()=>{const n=new Date(dG.value);n.setDate(n.getDate()+1);dC.min=fmt(n);if(!dC.value||dC.value<=dG.value)dC.value=fmt(n)});
+$('#defter').addEventListener('submit',e=>{
+  e.preventDefault();const h=$('#dHata');const ad=$('#dAd').value.trim();
+  if(!ad){h.textContent=T('ad');$('#dAd').focus();return}
+  if(!dG.value||!dC.value){h.textContent=T('tarih');(dG.value?dC:dG).focus();return}
+  h.textContent='';const y=$('#dYet').value,cc=$('#dCoc').value,nt=$('#dNot').value.trim();
+  const m=dil==='tr'?`Merhaba Hotel Berce, ben ${ad}. ${trT(dG.value)} – ${trT(dC.value)} tarihleri için ${y} yetişkin${cc!=='0'?', '+cc+' çocuk':''} olarak oda ve fiyat bilgisi almak istiyorum.${nt?' Not: '+nt:''}`:`Hello Hotel Berce, this is ${ad}. I'd like a room and price for ${trT(dG.value)} – ${trT(dC.value)}, ${y} adult(s)${cc!=='0'?' and '+cc+' child(ren)':''}.${nt?' Note: '+nt:''}`;
+  const u='https://wa.me/'+WA+'?text='+encodeURIComponent(m);let w=null;try{w=window.open(u,'_blank','noopener')}catch(x){}
+  h.innerHTML='<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--mercan);font-weight:700">'+T('ac')+'</a>';
+});
+
+/* oda foto kaydırıcıları */
+$$('.kayan').forEach(k=>{
+  const s=k.querySelector('.serit'),n=s.children.length,nk=k.querySelector('.nokta');
+  if(n<2){k.querySelectorAll('.ok').forEach(b=>b.remove());return}
+  nk.innerHTML='<i></i>'.repeat(n);const dots=[...nk.children];
+  const sy=document.createElement('span');sy.className='say';k.appendChild(sy);
+  const aktif=()=>{const i=Math.round(s.scrollLeft/s.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',i===j));sy.textContent=(i+1)+' / '+n};
+  s.addEventListener('scroll',aktif,{passive:true});aktif();
+  const git=d=>{const i=Math.round(s.scrollLeft/s.clientWidth);const h=(i+d+n)%n;s.scrollTo({left:h*s.clientWidth,behavior:'smooth'})};
+  k.querySelector('.geri').addEventListener('click',()=>git(-1));
+  k.querySelector('.ileri').addEventListener('click',()=>git(1));
+});
+
+/* galeri: masaüstünde dikey kaydırma yatay akar */
+const gSahne=$('#gSahne');
+const pinKur=()=>{
+  const ok=innerWidth>980&&!az;gSahne.classList.toggle('pin',ok);$('#galeri').classList.toggle('pinli',ok);
+  if(!ok){gSahne.style.height='';$('#gSerit').style.transform='';return}
+  const fark=$('#gSerit').scrollWidth-innerWidth;gSahne.style.height=(innerHeight+fark)+'px';gSahne.dataset.fark=fark;
+};
+const pinKay=()=>{if(!gSahne.classList.contains('pin'))return;const r=gSahne.getBoundingClientRect();const f=+gSahne.dataset.fark;const t=Math.min(Math.max(-r.top,0),f);$('#gSerit').style.transform=`translate3d(${-t}px,0,0)`};
+addEventListener('resize',()=>{pinKur();pinKay()});addEventListener('scroll',pinKay,{passive:true});
+addEventListener('load',()=>{pinKur();pinKay()});pinKur();
+
+/* galeri + büyük görünüm */
+const gs=$('#gSerit');
+$('#gGeri').addEventListener('click',()=>gs.scrollBy({left:-gs.clientWidth*.8,behavior:'smooth'}));
+$('#gIleri').addEventListener('click',()=>gs.scrollBy({left:gs.clientWidth*.8,behavior:'smooth'}));
+const tum=$$('.g-serit img, .kayan img');
+const fotolar=[...new Map(tum.map(i=>[i.getAttribute('src'),i.alt])).entries()];
+let ki=0;const kutu=$('#kutu'),kImg=$('#kImg');
+const goster=i=>{ki=(i+fotolar.length)%fotolar.length;kImg.src=fotolar[ki][0];kImg.alt=fotolar[ki][1];$('#kSay').textContent=(ki+1)+' / '+fotolar.length};
+const ac=src=>{goster(fotolar.findIndex(f=>f[0]===src));kutu.classList.add('acik');document.body.style.overflow='hidden';$('#kKapat').focus()};
+const kapat=()=>{kutu.classList.remove('acik');document.body.style.overflow=''};
+tum.forEach(i=>i.addEventListener('click',()=>ac(i.getAttribute('src'))));
+$('#kKapat').addEventListener('click',kapat);$('#kGeri').addEventListener('click',()=>goster(ki-1));$('#kIleri').addEventListener('click',()=>goster(ki+1));
+kutu.addEventListener('click',e=>{if(e.target===kutu)kapat()});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){kapat();menu(false)}
+  if(kutu.classList.contains('acik')){if(e.key==='ArrowLeft')goster(ki-1);if(e.key==='ArrowRight')goster(ki+1)}
+});
+
+/* yumuşak kaydırma (yalnız fareli cihazlar, sayfa yüklendikten sonra) */
+
+
+/* etkileşimli harita */
+const hYer=$$('.hm-yer'),hRota=$$('.hm-rota'),hLi=$$('.mesafe li[data-yer]');
+const sec=k=>{hYer.forEach(e=>e.classList.toggle('on',e.dataset.yer===k));hRota.forEach(e=>e.classList.toggle('on',e.dataset.yer===k));hLi.forEach(e=>e.classList.toggle('on',e.dataset.yer===k))};
+hLi.forEach(li=>{li.addEventListener('mouseenter',()=>sec(li.dataset.yer));li.addEventListener('click',()=>sec(li.dataset.yer));li.addEventListener('focus',()=>sec(li.dataset.yer));li.addEventListener('keydown',e=>{if(e.key==='Enter')sec(li.dataset.yer)})});
+sec('camii');
+
+/* belirme */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('ic');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.gorun,.acil').forEach(el=>io.observe(el));
+
+/* gün anlatımı: kemerdeki fotoğraf değişir */
+const kem=$$('#kemer img'),anlar=$$('.an');
+const anIO=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return;const i=anlar.indexOf(en.target);
+  anlar.forEach(a=>a.classList.toggle('aktif',a===en.target));
+  kem.forEach((x,k)=>x.classList.toggle('on',k===i));
+}),{threshold:.5});
+anlar.forEach(a=>anIO.observe(a));
+
+/* hero slayt */
+const sl=$$('#slayt img'),cz=$$('.cizgiler i'),adlar=[['Gündüz · Çiçekli kapı','Daytime · The front door'],['Akşam · Otelin binası','Evening · The building'],['Teras · Deniz manzarası','Terrace · Sea view']];
+let si=0;
+const slayt=i=>{si=i%sl.length;sl.forEach((x,k)=>x.classList.toggle('on',k===si));cz.forEach((x,k)=>{x.classList.remove('on');void x.offsetWidth;x.classList.toggle('on',k===si)});const e=$('#slaytAd');['tr','en','de','ru','ar'].forEach(k=>e.dataset[k]=MS[k].s[si]);e.textContent=T('s')[si]};
+if(innerWidth<760){const b=$$('#slayt img')[1];b.src=b.dataset.src;sl[0].classList.remove('on','ilk');b.classList.add('on','ilk');si=1;slayt(1)}
+addEventListener('load',()=>$$('#slayt img[data-src]').forEach(i=>{if(!i.src)i.src=i.dataset.src}));
+if(!az){setInterval(()=>{sl[0].classList.remove('ilk');slayt(si+1)},6000)}
+
+/* hafif paralaks */
+const par=$$('[data-par]');
+if(!az&&par.length){const upd=()=>{par.forEach(e=>{const r=e.getBoundingClientRect();const k=+e.dataset.par;e.style.transform=`translateY(${((r.top+r.height/2-innerHeight/2)*k).toFixed(1)}px)`})};addEventListener('scroll',upd,{passive:true});upd()}
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+/* ===== V2 HAREKET KATMANI ===== */
+{
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const fail=()=>root.classList.remove('js-motion');
+const Q=(s,r=document)=>r.querySelector(s),QA=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* hero filmi */
+const hero=Q('.hero'),film=Q('#heroFilm');
+if(film&&!reduce){
+  const dik=innerWidth<760;film.src=dik?'vid/berce-film-dik.mp4':'vid/berce-film.mp4';
+  film.addEventListener('playing',()=>{film.classList.add('oynuyor');hero.classList.add('film-var')},{once:true});
+  film.play&&film.play().catch(()=>{});
+}
+
+/* bina: bölge seçimi */
+const sec=b=>{QA('.katlar li,.bant,.bina-onizle img').forEach(e=>e.classList.toggle('on',e.dataset.bolge===b))};
+QA('.katlar li').forEach(li=>{const b=li.dataset.bolge;li.querySelector('button').addEventListener('click',()=>{sec(b);if(b==='odalar'){}});li.addEventListener('mouseenter',()=>sec(b))});
+QA('.bant').forEach(e=>{e.addEventListener('mouseenter',()=>sec(e.dataset.bolge));e.addEventListener('click',()=>{const h={teras:'#pencere',odalar:'#gunluk',giris:'#otel'}[e.dataset.bolge];const t=Q(h);t&&t.scrollIntoView({behavior:'smooth'})})});
+
+/* kemer kartları: üzerine gelince film */
+QA('.kemer-kart').forEach(k=>{
+  const v=Q('video',k);
+  const ac=()=>{if(!v.src)v.src=v.dataset.src;k.classList.add('oyna');v.play().catch(()=>{})};
+  const kapa=()=>{k.classList.remove('oyna');v.pause()};
+  if(fine){k.addEventListener('mouseenter',ac);k.addEventListener('mouseleave',kapa)}
+  else if(!reduce){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?ac():kapa()),{threshold:.7}).observe(k)}
+});
+
+try{
+  if(reduce||!window.gsap||!window.ScrollTrigger||!window.SplitText)throw 'no-motion';
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+  gsap.defaults({ease:'expo.out',duration:1.2});
+
+  /* yumuşak kaydırma */
+  let lenis=null;
+  if(fine&&window.Lenis){
+    root.style.scrollBehavior='auto';
+    lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    QA('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2)return;const t=Q(h);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.5})}));
+  }
+
+  /* 1. AÇILIŞ: harfler yükselir, pencereden film açılır */
+  const perde=Q('.perde'),pic=Q('.perde-ic span');
+  if(perde&&pic){
+    const harfle=el=>{const nodes=[...el.childNodes];el.innerHTML='';nodes.forEach(n=>{const txt=n.textContent;const wrap=n.nodeType===1?document.createElement(n.tagName):null;const hedef=wrap||el;[...txt].forEach(c=>{const s=document.createElement('span');s.className='harf';s.innerHTML='<b>'+(c===' '?'&nbsp;':c)+'</b>';hedef.appendChild(s)});if(wrap)el.appendChild(wrap)})};
+    harfle(pic);
+    const foto=Q('.hero-foto');
+    const tl=gsap.timeline();
+    tl.from('.perde-ic .harf>b',{yPercent:115,duration:1.1,stagger:.045})
+      .from('.perde-ic small',{autoAlpha:0,y:12,duration:.8},'-=.7')
+      .to('.perde-ic',{autoAlpha:0,y:-30,duration:.6,ease:'power2.in'},'+=.25')
+      .set(foto,{clipPath:'inset(30% 36% 30% 36% round 200px 200px 0 0)'})
+      .to(perde,{autoAlpha:0,duration:.5,ease:'none'})
+      .to(foto,{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0 0)',duration:1.6,ease:'expo.inOut'},'<')
+      .from('.hero-foto video,.hero-foto img',{scale:1.35,duration:2.2,ease:'expo.out'},'<')
+      .from('.hero .satir>span',{yPercent:110,duration:1.2,stagger:.1},'-=1.1')
+      .from('.hero .adres-satir,.hero-alt>*',{autoAlpha:0,y:20,stagger:.08,duration:1},'-=.9')
+      .set(perde,{display:'none'});
+  }
+
+  /* hero: imleçle hafif derinlik */
+  if(fine){
+    const fx=gsap.quickTo('.hero-foto','x',{duration:1.2,ease:'power3'}),fy=gsap.quickTo('.hero-foto','y',{duration:1.2,ease:'power3'});
+    const mx=gsap.quickTo('.hero-metin','x',{duration:1.2,ease:'power3'});
+    gsap.set('.hero-foto',{scale:1.05});
+    hero.addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;fx(-nx*24);fy(-ny*16);mx(nx*10)});
+  }
+  /* hero kaydırınca: film geri çekilir */
+  gsap.to('.hero-foto',{yPercent:18,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+
+  /* başlıklar: satır maskesi */
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+    QA('[data-split]').forEach(el=>{SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit(self){gsap.set(el,{visibility:'visible'});return gsap.from(self.lines,{yPercent:110,duration:1.3,stagger:.1,scrollTrigger:{trigger:el,start:'top 85%',once:true}})}})});
+    ScrollTrigger.refresh();
+  });
+
+  /* 2. PENCERE: kaydırınca fotoğraf büyür */
+  const pen=Q('#pencere');
+  if(pen){
+    const tl=gsap.timeline({scrollTrigger:{trigger:pen,start:'top top',end:'+=140%',pin:true,scrub:1}});
+    tl.to('.pencere-kare',{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0 0)',ease:'none'},0)
+      .to('.pencere-kare img',{scale:1,ease:'none'},0)
+      .to('.pencere-yazi span:first-child',{xPercent:-70,autoAlpha:0,ease:'none'},0)
+      .to('.pencere-yazi span:last-child',{xPercent:70,autoAlpha:0,ease:'none'},0)
+      .to('.pencere-kare',{'--k':1,ease:'none'},.5)
+      .to('.pencere-alt',{autoAlpha:1,y:-10,ease:'none'},.6);
+  }
+
+  /* 3. BİNA: içeri kayar, imleçle 3B eğilir */
+  gsap.from('#binaSahne',{yPercent:12,autoAlpha:0,duration:1.6,scrollTrigger:{trigger:'#kesfet',start:'top 70%',once:true}});
+  gsap.from('.katlar li',{x:-30,autoAlpha:0,stagger:.08,scrollTrigger:{trigger:'.katlar',start:'top 85%',once:true}});
+  if(fine){
+    const sah=Q('#binaSahne'),ic=Q('#binaIc');
+    const rx=gsap.quickTo(ic,'rotationX',{duration:.8,ease:'power3'}),ry=gsap.quickTo(ic,'rotationY',{duration:.8,ease:'power3'});
+    sah.addEventListener('pointermove',e=>{const r=sah.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*14);rx(-((e.clientY-r.top)/r.height-.5)*10)});
+    sah.addEventListener('pointerleave',()=>{rx(0);ry(0)});
+  }
+
+  /* 4. KEMERLER: perdeyle açılır, imleçle eğilir */
+  QA('.kemer-cerceve').forEach((el,i)=>{
+    gsap.fromTo(el,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'expo.inOut',delay:i*.08,scrollTrigger:{trigger:'.kemerler',start:'top 80%',once:true}});
+  });
+  if(fine)QA('.kemer-kart').forEach(k=>{
+    const rx=gsap.quickTo(k,'rotationX',{duration:.6,ease:'power3'}),ry=gsap.quickTo(k,'rotationY',{duration:.6,ease:'power3'});
+    k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;ry((px-.5)*12);rx(-(py-.5)*10);k.style.setProperty('--mx',px*100+'%');k.style.setProperty('--my',py*100+'%')});
+    k.addEventListener('pointerleave',()=>{rx(0);ry(0)});
+  });
+
+  /* 5. OLANAKLAR: imleci izleyen fotoğraf */
+  const tk=Q('#takip');
+  if(fine&&tk){
+    const tx=gsap.quickTo(tk,'x',{duration:.7,ease:'power3'}),ty=gsap.quickTo(tk,'y',{duration:.7,ease:'power3'});
+    let son=0;
+    QA('#olanak li').forEach((li,i)=>{
+      li.addEventListener('mouseenter',()=>{QA('img',tk).forEach((im,k)=>im.classList.toggle('on',k===i));gsap.to(tk,{autoAlpha:1,scale:1,rotation:(i%2?4:-4),duration:.6})});
+    });
+    Q('#olanak').addEventListener('mouseleave',()=>gsap.to(tk,{autoAlpha:0,scale:.6,duration:.4}));
+    addEventListener('pointermove',e=>{tx(e.clientX);ty(e.clientY)});
+  }
+  gsap.from('#olanak li',{y:30,autoAlpha:0,stagger:.07,scrollTrigger:{trigger:'#olanak',start:'top 85%',once:true}});
+
+  /* paralaks */
+  QA('[data-speed]').forEach(el=>gsap.to(el,{yPercent:()=>-parseFloat(el.dataset.speed)*60,rotation:20,ease:'none',scrollTrigger:{trigger:el.closest('section'),start:'top bottom',end:'bottom top',scrub:true}}));
+
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}catch(e){fail();if(e!=='no-motion')console.error(e)}
+}
+</script>
+</body>
+</html>

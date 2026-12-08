@@ -426,6 +426,51 @@ details.q p{padding:0 0 18px;color:var(--mute);max-width:66ch}
 @supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
 @keyframes grow{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.tape-in,.map-tr .pulse{animation:none}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* === ferah & güven revizyonu === */
+body{line-height:1.7}
+h1,h2,h3{font-stretch:108%}
+.sec{padding:clamp(80px,10vw,144px) 0}
+.head h2,.quote h2,.guard h2{font-size:clamp(2rem,1.4rem + 2vw,3.2rem);line-height:1.08}
+.head{margin-bottom:clamp(40px,6vw,72px)}
+.eyebrow{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.hero.kraft{background:radial-gradient(1200px 500px at 85% 40%,#efe4cf 0,transparent 60%),linear-gradient(180deg,#fcfaf6,#f5f0e6)}
+.hero h1{font-size:clamp(2.5rem,1.6rem + 3.4vw,4.6rem);line-height:1.04;font-stretch:112%}
+.hero .lead{color:#3b4252;font-size:clamp(1.08rem,1rem + .35vw,1.28rem);line-height:1.65;max-width:48ch}
+.hero-grid{padding:clamp(80px,9vw,128px) 0 clamp(72px,8vw,112px)}
+.mini dt{color:var(--mute)}
+.trust{background:#fff;padding:clamp(72px,9vw,120px) 0;border-bottom:1px solid var(--rule)}
+.trust-hd{max-width:640px;margin-bottom:clamp(36px,5vw,60px)}
+.trust-hd h2{font-size:clamp(2rem,1.4rem + 2vw,3.2rem);color:var(--navy);line-height:1.08}
+.trust-hd>p:last-child{color:var(--mute);margin-top:14px;font-size:1.08rem}
+.trust-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trust-grid li{display:flex;gap:18px;padding:28px;border:1px solid var(--rule);border-radius:14px;background:#fffdf9;transition:transform .3s var(--ease-out),box-shadow .3s}
+.trust-grid li:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(12,23,51,.35)}
+.ti{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:#fdecea;color:var(--red)}
+.ti svg{width:26px;height:26px}
+.trust-grid b{display:block;font-size:1.12rem;color:var(--navy);margin-bottom:4px}
+.trust-grid p{color:var(--mute);font-size:.97rem}
+@media (max-width:900px){.trust-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.trust-grid{grid-template-columns:1fr}.trust-grid li{padding:22px}}
+.quote{background:#f4f1ea;color:var(--ink)}
+.quote h2{color:var(--navy)}
+.quote .side p{color:var(--mute)}
+.quote .side ul{color:var(--ink)}
+.quote .side li svg{color:var(--red)}
+.qq{border:1px solid var(--rule);border-top:8px solid var(--red);border-radius:10px;box-shadow:0 30px 60px -36px rgba(12,23,51,.4)}
+#guvence.kraft{background:#eef2f7}
+.guard .txt p{color:#3b4252}
+.senet{border-radius:10px}
+#liste.kraft{background:#f4f1ea}
+.dahil{background:#fff;padding:clamp(80px,10vw,136px) 0}
+.dahil .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.dahil h2{font-size:clamp(2rem,1.4rem + 2vw,3.2rem);color:var(--navy);line-height:1.08}
+.dahil .wrap>div>p:not(.eyebrow){color:var(--mute);margin:16px 0 28px;max-width:46ch;font-size:1.05rem}
+.dahil-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.dahil-list li{display:flex;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--rule);font-weight:600;font-size:1.05rem}
+.dahil-list svg{flex:none;width:26px;height:26px;padding:4px;border-radius:50%;background:#e7f6ee;color:#1d9e55}
+@media (max-width:900px){.dahil .wrap{grid-template-columns:1fr}}
+.card-biz,.panel{border-radius:12px}
 </style>
 </head>
 <body>
@@ -528,6 +573,7 @@ details.q p{padding:0 0 18px;color:var(--mute);max-width:66ch}
   </div>
 </section>
 
+<section class="trust" aria-labelledby="trh"><div class="wrap"><div class="trust-hd"><p class="eyebrow">Neden Doğuş Kargo</p><h2 id="trh">Eşyanız emin ellerde.</h2><p>Taşınma stresli bir iş. Biz her adımı önceden anlatır, yazıya döker ve sözümüzü tutarız.</p></div><ul class="trust-grid"><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Sigortalı taşıma</b><p>Eşyanız yola çıkmadan sigortalanır. Hasar olursa takibi bizde.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>2013'ten beri</b><p>Kartal merkezli, yılların tecrübesiyle aynı usta kadro.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span><div><b>Ücretsiz ekspertiz</b><p>Evinize geliriz ya da görüntülü arayın. Sizi hiçbir şeye bağlamaz.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><b>Yazılı fiyat</b><p>Net fiyat ekspertizden sonra yazılı verilir. Ne ödeyeceğinizi baştan bilirsiniz.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><b>Aktarmasız taşıma</b><p>Eşyanız yükleyen araçla ve yükleyen ekiple gider, el değiştirmez.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>İstanbul ve 81 il</b><p>Başta İstanbul olmak üzere Türkiye'nin her iline, askeri lojman ve kamu kurumları dahil.</p></div></li></ul></div></section>
 <section class="quote" aria-labelledby="qh">
   <div class="wrap">
     <div class="side">
@@ -641,6 +687,7 @@ details.q p{padding:0 0 18px;color:var(--mute);max-width:66ch}
   </div>
 </section>
 
+<section class="dahil" aria-labelledby="dh"><div class="wrap"><div><p class="eyebrow">Şeffaf hizmet</p><h2 id="dh">Fiyata neler dahil?</h2><p>Teklifimizde ne olduğunu açıkça yazarız. Fiyatı en çok oda sayısı, kat ve mesafe belirler; dış cephe asansörü gerekiyorsa ekspertizde ayrıca belirtilir.</p><a class="btn btn-red" href="#teklif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Ücretsiz fiyat isteyin</a></div><ul class="dahil-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ücretsiz ekspertiz ve yazılı eşya listesi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Taşıma sigortası, yola çıkmadan</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Kırılacakların balonlu naylon ve koliyle paketlenmesi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mobilya söküm ve yeni evde kurulum</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Beyaz eşya bağlantılarının sökülmesi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>En az 4 kişilik deneyimli ekip, sabah 06.30'da kapıda</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Eşyaların yeni evde istediğiniz odaya yerleştirilmesi</span></li></ul></div></section>
 <section class="sec dark" id="kurumsal" aria-labelledby="kh">
   <div class="wrap">
     <div class="head">

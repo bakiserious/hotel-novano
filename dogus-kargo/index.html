@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://doguskargo.com/img/doguskargo-og.png">
 <meta name="theme-color" content="#0c1733">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23d6241c'/%3E%3Cpath d='M14 12h18c12 0 20 8.5 20 20s-8 20-20 20H14V40h17c4.6 0 8-3.4 8-8s-3.4-8-8-8H14z' fill='%23fff'/%3E%3Cpath d='M8 27h15v-6l10 11-10 11v-6H8z' fill='%23ffb81c'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js-motion')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +20,13 @@
 {"@context":"https://schema.org","@type":"MovingCompany","name":"Doğuş Kargo İstanbul","foundingDate":"2013","telephone":["+905387746750","+905338178656"],"email":"info@doguskargo.com","address":{"@type":"PostalAddress","streetAddress":"Yeni Mah. Yeşilbağ Sok. No:40 D:3","addressLocality":"Kartal","addressRegion":"İstanbul","addressCountry":"TR"},"areaServed":["İstanbul","Türkiye"],"sameAs":["https://www.facebook.com/kargodogus","https://www.instagram.com/kargodogus","https://twitter.com/kargodogus"]}
 </script>
 <style>
+/* HAREKET PLANI
+   Vay 1: açılış sahnesi sabitlenir; kaydırdıkça gün doğar, asansör merdiveni açılır, eşya 18. kata çıkar.
+   Vay 2: hizmetler yatay şeritte kayar, altta kamyon yol boyunca ilerler.
+   Bölüm rolleri: başlıklar satır maskesiyle açılır, fotoğraflar perdeyle, rota haritasında hatlar çizilir, süreçte kabin kat kat çıkar.
+   Etkileşim: mıknatıs butonlar (yalnız fare). Yasak: sayan sayılar, zıplayan easing, her yerde aynı fade-up. */
 :root{
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-inout:cubic-bezier(.77,0,.175,1);
   --navy:#0c1733; --navy-2:#13234a; --navy-3:#1c3163;
   --red:#d6241c; --red-d:#a91a14;
   --amber:#ffb81c; --amber-d:#e09c00;
@@ -378,12 +385,99 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
   .mbar a.w svg{color:#3ddc84}
   body{padding-bottom:66px}
 }
-.js .rv{opacity:0;transform:translateY(28px)}
+
+/* ===== v3 hareket ve sahne ===== */
+.js-motion [data-split]{visibility:hidden}
+[hidden]{display:none!important}
+[data-split]>div{padding:.12em 0 .1em;margin:-.12em 0 -.1em}
+.js-motion [data-reveal]{opacity:0}
+.progress{position:fixed;inset:0 0 auto;height:3px;background:var(--amber);transform-origin:0 50%;transform:scaleX(0);z-index:80;pointer-events:none}
+@supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+.hdr{transition:transform .45s var(--ease-out)}
+.hdr.is-hidden{transform:translateY(-100%)}
+
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;isolation:isolate;padding:0}
+.hero::after{display:none}
+.stage{position:relative;height:calc(100svh - 108px);min-height:600px;max-height:1000px}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-copy{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
+.hero-copy .wrap{pointer-events:none}
+.hero-copy .inner{max-width:min(560px,46vw);pointer-events:auto}
+.hero h1{font-size:clamp(2.8rem,5.6vw,5.6rem);margin:16px 0 20px;line-height:.86;text-shadow:0 4px 30px rgba(7,14,34,.45)}
+.hero-lead{max-width:38ch;color:#dfe5f2;text-shadow:0 2px 12px rgba(7,14,34,.6)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hud{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(110px,16vh,170px);background:rgba(12,23,51,.72);border:1px solid rgba(255,184,28,.45);border-radius:var(--r);padding:12px 16px;font-family:var(--f-head);text-transform:uppercase;backdrop-filter:blur(6px);min-width:150px}
+.hud small{display:block;font-family:var(--f-body);font-size:.66rem;letter-spacing:.18em;color:#b9c2d8;font-weight:800}
+.hud b{display:block;font-size:2.6rem;line-height:1;color:var(--amber);font-weight:900}
+.hud span{display:block;font-size:.9rem;font-weight:800;color:#fff;letter-spacing:.04em}
+.hint{position:absolute;left:max(20px,calc((100% - 1240px)/2));bottom:22px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:#c3cbde;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:2px;height:34px;background:linear-gradient(var(--amber),transparent);animation:hint 1.8s var(--ease-inout) infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:860px){
+  .stage{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+  .scene{position:relative;order:2;height:auto;aspect-ratio:1040/770}
+  .hero-copy{position:relative;order:1;padding:40px 0 10px}
+  .hero-copy .inner{max-width:none}
+  .hud{top:auto;bottom:16px;right:16px;padding:8px 12px;min-width:0}.hud b{font-size:1.8rem}
+  .hint{display:none}
+}
+.qwrap{background:var(--paper);position:relative;z-index:2;padding:0 0 clamp(48px,6vw,80px)}
+.qwrap .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.qwrap .qq{margin-top:-90px}
+.qwrap .side-txt{padding-top:44px}
+.qwrap .side-txt h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.qwrap .side-txt p{color:var(--mute);margin-top:14px;max-width:44ch}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.proof div{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.proof b{font-family:var(--f-head);font-size:2.4rem;line-height:1;color:var(--navy);display:block}
+.proof span{font-size:.85rem;color:var(--mute);font-weight:700}
+@media (max-width:860px){.qwrap .wrap{grid-template-columns:minmax(0,1fr)}.qwrap .qq{margin-top:0}.qwrap .side-txt{padding-top:30px;order:2}.qwrap{padding-top:24px}}
+
+/* yatay hizmetler */
+.hz-sec{background:var(--paper);overflow:hidden}
+.hz-head{padding-top:clamp(64px,9vw,120px)}
+.hz{display:flex;align-items:center;min-height:100svh;overflow:hidden;position:relative}
+.hz-track{flex:none;display:flex;gap:22px;width:max-content;padding-inline:max(5vw,20px) 12vw;align-items:stretch}
+.hz-track .card{flex:none;width:min(70vw,380px)}
+.hz-track .card .ph{aspect-ratio:4/3}
+.road{position:absolute;left:0;right:0;bottom:6vh;height:30px;pointer-events:none}
+.road::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--navy) 0 26px,transparent 26px 44px);opacity:.35}
+.road .mini{position:absolute;left:4vw;top:-4px;width:64px;height:34px;color:var(--red)}
+.hz-intro{flex:none;width:min(80vw,380px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hz-intro p{color:var(--mute)}
+@media (max-width:899px){
+  .hz{min-height:0;display:block;padding:0 0 64px}
+  .hz-track{width:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));padding-inline:20px;gap:16px}
+  .hz-track .card,.hz-intro{width:auto}
+  .road{display:none}
+}
+
+/* süreç: yapışkan kule */
+.tower{position:sticky;top:120px}
+.cab{transition:transform .9s var(--ease-out)}
+
+/* rota haritası */
+.map-tr{position:relative;margin-top:40px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden}
+.map-tr svg{display:block;width:100%;height:auto}
+.map-tr .dots{fill:rgba(255,255,255,.09)}
+.map-tr .rt{fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linecap:round}
+.map-tr .city circle{fill:#fff}
+.map-tr .city text{fill:#d6dcea;font:700 15px var(--f-body)}
+.map-tr .ist circle{fill:var(--red)}
+.map-tr .ist text{fill:#fff;font:800 18px var(--f-body)}
+.map-tr .pulse{fill:none;stroke:var(--red);stroke-width:2;transform-origin:center;transform-box:fill-box;animation:pulse 2.4s var(--ease-out) infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(3.2);opacity:0}}
+.gal button[data-clip]{will-change:clip-path}
+.btn[data-magnetic]{will-change:transform}
+@media (prefers-reduced-motion:reduce){.hint i,.map-tr .pulse{animation:none}}
+
 @media (prefers-reduced-motion:reduce){.ticker-in{animation:none}.js .rv{opacity:1;transform:none}*{transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
+<div class="progress" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
@@ -435,7 +529,7 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
   </div>
 </div></header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" data-overflow-ok aria-hidden="true">
   <div class="drawer-top"><span class="eyebrow">Menü</span><button class="burger" id="dclose" aria-label="Menüyü kapat" style="display:grid;place-items:center"><svg><use href="#i-x"/></svg></button></div>
   <nav aria-label="Mobil menü">
     <a href="#hizmetler">Hizmetler</a><a href="#hesapla">Eşya Hesapla</a><a href="#asansor">Asansör</a><a href="#video">Video Ekspertiz</a><a href="#surec">Taşınma Günü</a><a href="#galeri">Galeri</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a>
@@ -444,27 +538,91 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 </div>
 
 <main id="icerik">
-<section class="hero">
-  <div class="hero-bg"></div>
-  <img class="hero-photo" src="https://doguskargo.com/img/slayt1.webp" alt="" onerror="this.remove()" fetchpriority="high">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Kartal / İstanbul · 2013'ten beri</span>
-      <h1 aria-label="Evinizi kat kat değil, tek seferde taşıyoruz">
-        <span class="line"><span>EVİNİZİ</span></span>
-        <span class="line"><span>KAT KAT <span class="r">DEĞİL,</span></span></span>
-        <span class="line"><span>TEK SEFERDE</span></span>
-        <span class="line"><span>TAŞIYORUZ.</span></span>
-      </h1>
-      <p class="hero-lead">İstanbul içinde ve şehirler arasında asansörlü, sigortalı evden eve nakliyat. Paketleme, söküm ve kurulum fiyata dahil.</p>
-      <div class="proof">
-        <div><b>56 m</b><span>asansör erişimi</span></div>
-        <div><b>18 kat</b><span>dış cepheden taşıma</span></div>
-        <div><b>4+ kişi</b><span>her taşınmada ekip</span></div>
-        <div><b>%100</b><span>sigortalı eşya</span></div>
-      </div>
+<section class="hero" id="ust">
+ <div class="stage" id="stage">
+  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070e22"/><stop offset=".62" stop-color="#13234a"/><stop offset="1" stop-color="#1e3470"/></linearGradient>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2f66" stop-opacity="0"/><stop offset=".55" stop-color="#d6241c" stop-opacity=".35"/><stop offset=".85" stop-color="#ffb81c" stop-opacity=".9"/><stop offset="1" stop-color="#ffd36a"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#ffb81c"/><stop offset="1" stop-color="#ffb81c" stop-opacity="0"/></radialGradient>
+    <pattern id="win" width="34" height="36" patternUnits="userSpaceOnUse"><rect x="8" y="9" width="16" height="16" rx="1" fill="#0b1530"/></pattern>
+   </defs>
+   <rect width="1600" height="900" fill="url(#sky)"/>
+   <rect id="dawn" width="1600" height="900" fill="url(#dawn)" opacity=".25"/>
+   <g id="stars" fill="#fff" opacity=".7"><circle cx="120" cy="80" r="1.4"/><circle cx="310" cy="140" r="1"/><circle cx="520" cy="60" r="1.6"/><circle cx="690" cy="170" r="1"/><circle cx="880" cy="90" r="1.3"/><circle cx="1050" cy="40" r="1"/><circle cx="1230" cy="120" r="1.5"/><circle cx="1420" cy="70" r="1"/><circle cx="1540" cy="160" r="1.2"/><circle cx="430" cy="230" r="1"/><circle cx="960" cy="210" r="1.1"/></g>
+   <circle id="sun" cx="930" cy="760" r="170" fill="url(#sunG)"/>
+   <!-- uzak katman: kubbeler, minareler, köprü -->
+   <g id="far" fill="#22386f">
+     <path d="M0 700 L0 620 L60 620 L60 600 L120 600 L120 640 L190 640 L190 610 L230 610 L230 650 L0 650Z"/>
+     <path d="M250 700 V640 h20 v-12 a52 52 0 0 1 104 0 v12 h20 V700Z"/><rect x="246" y="560" width="7" height="80"/><path d="M246 560 l3.5 -22 3.5 22z"/><rect x="397" y="560" width="7" height="80"/><path d="M397 560 l3.5 -22 3.5 22z"/>
+     <circle cx="322" cy="616" r="7"/>
+     <path d="M560 700 V650 h14 v-8 a36 36 0 0 1 72 0 v8 h14 V700Z"/><rect x="540" y="590" width="6" height="64"/><path d="M540 590 l3 -18 3 18z"/>
+     <rect x="1440" y="610" width="30" height="90"/><rect x="1490" y="580" width="40" height="120"/><rect x="1540" y="630" width="60" height="70"/>
+   </g>
+   <g id="bridge" stroke="#2b4486" fill="none" stroke-width="3">
+     <path d="M700 690 H1600"/><path d="M760 690 V560 M1180 690 V560" stroke-width="7"/>
+     <path d="M640 690 Q760 560 760 560 Q970 690 1180 560 Q1290 640 1400 690" stroke-width="2.5"/>
+     <path d="M800 586V690M840 610V690M880 630V690M920 645V690M960 652V690M1000 650V690M1040 640V690M1080 622V690M1120 598V690M1220 590V690M1260 612V690M1300 636V690" stroke-width="1.2" opacity=".7"/>
+   </g>
+   <rect x="0" y="690" width="1600" height="40" fill="#0f1c3f"/>
+   <!-- orta katman şehir -->
+   <g id="mid" fill="#172a58">
+     <rect x="0" y="560" width="110" height="200"/><rect x="120" y="610" width="90" height="150"/><rect x="220" y="520" width="80" height="240"/><rect x="310" y="590" width="120" height="170"/>
+     <rect x="1400" y="540" width="100" height="220"/><rect x="1510" y="600" width="90" height="160"/>
+     <g fill="#ffb81c" opacity=".55"><rect x="20" y="590" width="10" height="10"/><rect x="60" y="630" width="10" height="10"/><rect x="240" y="560" width="10" height="10"/><rect x="270" y="620" width="10" height="10"/><rect x="340" y="630" width="10" height="10"/><rect x="1420" y="580" width="10" height="10"/><rect x="1460" y="650" width="10" height="10"/><rect x="1530" y="640" width="10" height="10"/></g>
+   </g>
+   <!-- ana bina 18 kat -->
+   <g id="bld" transform="translate(60 0)">
+     <rect x="1080" y="172" width="300" height="648" fill="#0f1d44"/>
+     <rect x="1080" y="172" width="300" height="648" fill="url(#win)"/>
+     <rect x="1066" y="158" width="328" height="18" fill="#22386f"/>
+     <g id="floorsLit" fill="#ffb81c"></g>
+     <g stroke="#2b4486" stroke-width="3" id="balc"></g>
+   </g>
+   <rect x="0" y="820" width="1600" height="80" fill="#070e22"/>
+   <path d="M0 860 H1600" stroke="#2b4486" stroke-width="2" stroke-dasharray="40 30"/>
+   <linearGradient id="leftShade" x1="0" x2="1"><stop offset="0" stop-color="#070e22" stop-opacity=".88"/><stop offset=".45" stop-color="#070e22" stop-opacity=".35"/><stop offset=".62" stop-color="#070e22" stop-opacity="0"/></linearGradient>
+   <rect width="1600" height="900" fill="url(#leftShade)"/>
+   <g id="rig"><g transform="translate(80 0)">
+   <!-- kamyon -->
+   <g id="truck">
+     <rect x="560" y="700" width="300" height="104" rx="6" fill="#d6241c"/>
+     <rect x="570" y="712" width="280" height="10" fill="#ffb81c"/>
+     <text x="710" y="770" text-anchor="middle" fill="#fff" style="font:900 34px 'Big Shoulders Display','Arial Narrow',sans-serif;letter-spacing:1px">DOĞUŞ KARGO</text>
+     <text x="710" y="792" text-anchor="middle" fill="#ffe1de" style="font:800 13px Manrope,sans-serif;letter-spacing:3px">ASANSÖRLÜ NAKLİYAT</text>
+     <path d="M860 726 h76 l46 40 v38 H860Z" fill="#e7e2d8"/>
+     <path d="M872 736 h56 l30 28 h-86Z" fill="#13234a"/>
+     <rect x="560" y="804" width="420" height="10" fill="#0b1530"/>
+     <g class="wheel"><circle cx="640" cy="818" r="24" fill="#0b1530"/><circle cx="640" cy="818" r="10" fill="#8a93a8"/><path d="M640 800v36M622 818h36" stroke="#0b1530" stroke-width="4"/></g>
+     <g class="wheel"><circle cx="910" cy="818" r="24" fill="#0b1530"/><circle cx="910" cy="818" r="10" fill="#8a93a8"/><path d="M910 800v36M892 818h36" stroke="#0b1530" stroke-width="4"/></g>
+     <rect x="600" y="690" width="40" height="14" fill="#0b1530"/>
+   </g>
+   </g>
+   <!-- merdiven + platform (JS ile çizilir) -->
+   <g id="ladder"><g id="ladderInner"><rect x="0" y="-9" width="620" height="18" rx="3" fill="#2b4486"/><rect x="0" y="-9" width="620" height="4" fill="#ffb81c"/><g stroke="#0b1530" stroke-width="3">
+     <path d="M20 -9v18M50 -9v18M80 -9v18M110 -9v18M140 -9v18M170 -9v18M200 -9v18M230 -9v18M260 -9v18M290 -9v18M320 -9v18M350 -9v18M380 -9v18M410 -9v18M440 -9v18M470 -9v18M500 -9v18M530 -9v18M560 -9v18M590 -9v18"/></g></g></g>
+   <g id="plat"><rect x="-46" y="-6" width="92" height="10" rx="2" fill="#ffb81c"/>
+     <rect x="-40" y="-40" width="54" height="34" rx="4" fill="#c88a55"/><rect x="-44" y="-48" width="62" height="12" rx="5" fill="#d99c66"/>
+     <rect x="18" y="-34" width="24" height="28" fill="#e7c48d"/><path d="M18 -26h24M30 -34v28" stroke="#b58a54" stroke-width="2"/></g>
+   <text id="tag" x="0" y="0" fill="#ffb81c" style="font:900 20px 'Big Shoulders Display','Arial Narrow',sans-serif" opacity="0">TESLİM ✓</text>
+   </g>
+  </svg>
+  <div class="hero-copy"><div class="wrap"><div class="inner">
+    <span class="eyebrow">Kartal / İstanbul · 2013'ten beri</span>
+    <h1 data-split>Evinizi kat kat <span style="color:var(--red)">değil,</span> tek seferde taşıyoruz.</h1>
+    <p class="hero-lead" data-reveal>İstanbul içinde ve şehirler arasında asansörlü, sigortalı evden eve nakliyat. Paketleme, söküm ve kurulum fiyata dahil.</p>
+    <div class="hero-cta" data-reveal>
+      <a class="btn btn-red" data-magnetic href="#teklif"><svg><use href="#i-form"/></svg>Hızlı teklif al</a>
+      <a class="btn btn-ghost" data-magnetic href="tel:+905387746750" style="color:#fff"><svg><use href="#i-phone"/></svg>0538 774 67 50</a>
     </div>
+  </div></div></div>
+  <div class="hud" aria-hidden="true"><small>Asansör</small><b id="hudKat">00</b><span id="hudTxt">Zemin kat</span></div>
+  <div class="hint" aria-hidden="true">Kaydırın<i></i></div>
+ </div>
+</section>
 
+<section class="qwrap">
+  <div class="wrap">
     <div class="qq" id="teklif">
       <h2>Hızlı teklif al</h2>
       <p class="qq-sub">4 adımda bilgileri gönderin, size hemen dönelim.</p>
@@ -522,6 +680,17 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
         </div>
       </form>
     </div>
+    <div class="side-txt">
+      <span class="eyebrow" style="color:var(--red)">Neden bizi arıyorlar</span>
+      <h2 data-split style="margin-top:14px">Sabah 06.30'da kapıda, akşam yeni evde.</h2>
+      <p data-reveal>Ekspertizden kuruluma kadar her adımı tek ekip yürütür. Eşyalarınız yola çıkmadan sigortalanır, hasarda sorumluluk bizdedir.</p>
+      <div class="proof" data-reveal>
+        <div><b>56 m</b><span>asansör erişimi</span></div>
+        <div><b>18 kat</b><span>dış cepheden taşıma</span></div>
+        <div><b>4+ kişi</b><span>her taşınmada ekip</span></div>
+        <div><b>2013</b><span>yılından beri</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -537,27 +706,27 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
   <div><svg><use href="#i-clock"/></svg><span>Sabah 06.30'da başlarız<small>Akşama yeni evinizdesiniz</small></span></div>
 </div></div>
 
-<section class="sec" id="hizmetler">
-  <div class="wrap">
-    <div class="sec-head rv">
+<section class="hz-sec" id="hizmetler">
+  <div class="wrap hz-head">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">01</span>
-      <h2>On bir hizmet,<br>tek sorumlu</h2>
-      <p>Daireden villaya, okuldan hastaneye. Her taşınma için ekibi, aracı ve asansörü işin türüne göre planlıyoruz.</p>
+      <h2 data-split>On bir hizmet, tek sorumlu</h2>
+      <p data-reveal>Daireden villaya, okuldan hastaneye. Her taşınma için ekibi, aracı ve asansörü işin türüne göre planlıyoruz.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Hizmet türü">
-      <button class="tab" role="tab" aria-selected="true" data-f="all">Tümü</button>
-      <button class="tab" role="tab" aria-selected="false" data-f="ev">Bireysel</button>
-      <button class="tab" role="tab" aria-selected="false" data-f="kur">Kurumsal</button>
+  </div>
+  <div class="hz" data-horizontal>
+    <div class="hz-track" id="svc">
+      <div class="hz-intro"><span class="eyebrow" style="color:var(--red)">Kaydırdıkça ilerleyin</span><h3 style="font-size:2.6rem">Bireyselden kurumsala</h3><p>Her kartın altındaki bağlantıdan o hizmet için doğrudan WhatsApp'tan fiyat isteyin.</p></div>
     </div>
-    <div class="svc" id="svc"></div>
+    <div class="road" aria-hidden="true"><svg class="mini" id="mini" viewBox="0 0 48 30"><use href="#i-truck"/></svg></div>
   </div>
 </section>
 
 <section class="sec dark" id="hesapla">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">02</span>
-      <h2>Eşyanızı sayın,<br>aracı biz seçelim</h2>
+      <h2 data-split>Eşyanızı sayın,<br>aracı biz seçelim</h2>
       <p>Oda oda eşyalarınızı işaretleyin. Toplam hacmi, gereken araç ve ekip büyüklüğünü anında görün, listeyi tek tıkla bize gönderin.</p>
     </div>
     <div class="calc">
@@ -583,13 +752,13 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 
 <section class="sec" id="asansor">
   <div class="wrap cap">
-    <div class="bld rv" aria-hidden="true">
+    <div class="bld" data-reveal aria-hidden="true">
       <div class="tower2"><div class="lvl" id="lvl"></div></div>
       <div class="arm" id="arm"></div>
       <div class="truck"></div>
       <div class="ground"></div>
     </div>
-    <div class="cap-ui rv">
+    <div class="cap-ui" data-reveal>
       <span class="eyebrow" style="color:var(--red)">Asansörlü taşıma</span>
       <h2 style="font-size:clamp(2.4rem,5vw,4.4rem);margin-top:12px">Kaçıncı kattasınız?</h2>
       <p style="color:var(--mute);margin-top:12px">Dış cephe asansörü eşyayı balkondan ya da pencereden indirir. Merdivende çizik, kırık ve zaman kaybı olmaz. Katınızı seçin, hangi aracın geleceğini görün.</p>
@@ -607,13 +776,13 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 
 <section class="sec" id="video" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">03</span>
-      <h2>Ekspertiz:<br>evde ya da telefonda</h2>
+      <h2 data-split>Ekspertiz:<br>evde ya da telefonda</h2>
       <p>Evinize gelmemizi beklemek zorunda değilsiniz. Görüntülü aramada odaları gezdirin, eşyayı birlikte görelim, fiyatı aynı gün verelim.</p>
     </div>
     <div class="vs">
-      <div class="vs-card a rv">
+      <div class="vs-card a" data-reveal>
         <span class="k">En hızlı yol</span>
         <svg style="width:52px;height:52px"><use href="#i-video"/></svg>
         <h3>Görüntülü ekspertiz</h3>
@@ -627,7 +796,7 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
         </div>
         <a class="btn btn-amber" id="vsBtn" href="#"><svg><use href="#i-wa"/></svg>Görüntülü ekspertiz iste</a>
       </div>
-      <div class="vs-card b rv">
+      <div class="vs-card b" data-reveal>
         <span class="k" style="color:var(--red)">Klasik</span>
         <svg style="width:52px;height:52px;color:var(--red)"><use href="#i-home"/></svg>
         <h3>Evde ekspertiz</h3>
@@ -640,9 +809,9 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 
 <section class="sec dark" id="surec">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">04</span>
-      <h2>Taşınma günü,<br>kat kat</h2>
+      <h2 data-split>Taşınma günü,<br>kat kat</h2>
       <p>Telefondan anahtar teslimine yedi adım. Her adımda kimin ne yapacağı baştan belli.</p>
     </div>
     <div class="lift-grid">
@@ -668,12 +837,12 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 
 <section class="sec" id="neden">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">05</span>
-      <h2>Neden<br>Doğuş Kargo?</h2>
+      <h2 data-split>Neden<br>Doğuş Kargo?</h2>
       <p>2013'ten beri ev, ofis ve kurum taşıyoruz. Bankalar, hastaneler ve okullar da referanslarımız arasında.</p>
     </div>
-    <div class="why rv">
+    <div class="why" data-reveal>
       <div><svg><use href="#i-shield"/></svg><h3>Sigortalı taşıma</h3><p>Eşyalarınız taşıma başlamadan sigortalanır. Olası bir hasarda sorumluluğu biz üstleniriz.</p></div>
       <div><svg><use href="#i-box"/></svg><h3>Özenli paketleme</h3><p>Hassas ve kırılacak eşyalar koruyucu naylon ve kolilerle tek tek sarılır.</p></div>
       <div><svg><use href="#i-tool"/></svg><h3>Söküm ve kurulum</h3><p>Mobilya ve beyaz eşyaların sökümü ve yeni evde kurulumu hizmete dahildir.</p></div>
@@ -694,43 +863,48 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 
 <section class="sec" id="liste">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">06</span>
-      <h2>Taşınma<br>kontrol listesi</h2>
+      <h2 data-split>Taşınma<br>kontrol listesi</h2>
       <p>Neyi ne zaman yapacağınızı unutmayın. İşaretledikleriniz bu cihazda saklanır, geri döndüğünüzde kaldığınız yerden devam edersiniz.</p>
     </div>
-    <div class="cl-bar rv"><span id="clPct">%0 tamam</span><div class="gauge"><i id="clGauge"></i></div></div>
+    <div class="cl-bar" data-reveal><span id="clPct">%0 tamam</span><div class="gauge"><i id="clGauge"></i></div></div>
     <div class="cl" id="cl"></div>
   </div>
 </section>
 
 <section class="sec dark" id="bolgeler">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">07</span>
-      <h2>Kartal'dan<br>iki yakaya</h2>
+      <h2 data-split>Kartal'dan<br>iki yakaya</h2>
       <p>Merkezimiz Kartal'da. Anadolu ve Avrupa yakasının her ilçesine, İstanbul'dan da Türkiye'nin her iline taşıyoruz.</p>
     </div>
     <div class="dist">
-      <div class="side rv">
+      <div class="side" data-reveal>
         <h3>Anadolu Yakası <small>MERKEZ</small></h3>
         <div class="chips"><span class="chip home">Kartal</span><span class="chip">Pendik</span><span class="chip">Maltepe</span><span class="chip">Tuzla</span><span class="chip">Kadıköy</span><span class="chip">Ataşehir</span><span class="chip">Üsküdar</span><span class="chip">Ümraniye</span><span class="chip">Sancaktepe</span><span class="chip">Sultanbeyli</span><span class="chip">Çekmeköy</span><span class="chip">Beykoz</span><span class="chip">Şile</span></div>
       </div>
-      <div class="side av rv">
+      <div class="side av" data-reveal>
         <h3>Avrupa Yakası <small>KÖPRÜ ÖTESİ</small></h3>
         <div class="chips"><span class="chip">Beşiktaş</span><span class="chip">Şişli</span><span class="chip">Kağıthane</span><span class="chip">Sarıyer</span><span class="chip">Bakırköy</span><span class="chip">Bahçelievler</span><span class="chip">Fatih</span><span class="chip">Eyüpsultan</span><span class="chip">Başakşehir</span><span class="chip">Esenyurt</span><span class="chip">Beylikdüzü</span><span class="chip">Küçükçekmece</span></div>
       </div>
     </div>
-    <h3 class="rv" style="margin-top:56px;font-size:1.8rem">Şehirler arası sık gidilen hatlar</h3>
-    <div class="routes rv" id="routes"></div>
+    <div class="map-tr" data-reveal><svg viewBox="0 0 900 450" role="img" aria-label="İstanbul'dan Türkiye'nin dört bir yanına taşıma hatları">
+  <g class="dots" id="mapDots"></g>
+  <g id="rts"></g>
+  <g id="cities"></g>
+</svg></div>
+    <h3 style="margin-top:40px;font-size:1.8rem">Şehirler arası sık gidilen hatlar</h3>
+    <div class="routes" id="routes"></div>
   </div>
 </section>
 
 <section class="sec" id="galeri">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">08</span>
-      <h2>Sahadan<br>kareler</h2>
+      <h2 data-split>Sahadan<br>kareler</h2>
       <p>Ev, ofis, okul, fabrika ve fuar taşımalarımızdan.</p>
     </div>
     <div class="gal" id="gal"></div>
@@ -743,25 +917,25 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 
 <section class="sec" id="sss" style="background:var(--paper-2)">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">09</span>
-      <h2>Sık sorulanlar</h2>
+      <h2 data-split>Sık sorulanlar</h2>
     </div>
     <div class="faq-wrap">
-      <aside class="faq-aside rv">
+      <aside class="faq-aside" data-reveal>
         <h3>Sorunuz burada yok mu?</h3>
         <p>Kemal Bey'e doğrudan yazın, aynı gün dönüş yapalım.</p>
         <a class="btn btn-wa" href="https://wa.me/905387746750" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan sor</a>
       </aside>
       <div>
-        <details class="q rv"><summary>Taşınma saat kaçta başlıyor?</summary><p>Ekibimiz sabah 06.30 ile 07.00 arasında işe başlar. Böylece akşam olmadan yeni evinize yerleşirsiniz.</p></details>
-        <details class="q rv"><summary>Kaç kişilik ekip geliyor?</summary><p>Her taşınmada en az 4 kişilik ekip çalışır. Büyük evlerde ve ofislerde ekip büyütülür.</p></details>
-        <details class="q rv"><summary>Mobilyaların söküm ve kurulumu yapılıyor mu?</summary><p>Evet. Dolap, yatak, masa gibi mobilyaların sökümü ve yeni adreste kurulumu hizmete dahildir.</p></details>
-        <details class="q rv"><summary>Beyaz eşyaların söküm ve kurulumu yapılıyor mu?</summary><p>Evet. Buzdolabı, çamaşır ve bulaşık makinesi gibi beyaz eşyalar da sökülüp yeniden bağlanır.</p></details>
-        <details class="q rv"><summary>Ne kadar önceden haber vermeliyim?</summary><p>Taşınma tarihiniz belli olur olmaz arayın. Acil taşınmalar için en az 3 gün önceden randevu almanız gerekir.</p></details>
-        <details class="q rv"><summary>Fiyatı internetten öğrenebilir miyim?</summary><p>Net fiyat ekspertizden sonra verilir. Oda sayısı, eşyanın taşınma şekli, paketleme malzemesi, sigorta, asansör ve depolama ihtiyacı fiyatı değiştirir. Görüntülü ekspertizle fiyatı aynı gün alabilirsiniz.</p></details>
-        <details class="q rv"><summary>Eşyalarım zarar görürse ne olur?</summary><p>Tüm eşyalar taşıma öncesinde sigortalanır. Olası bir hasarda sorumluluğu firmamız üstlenir.</p></details>
-        <details class="q rv"><summary>Sadece asansör kiralayabilir miyim?</summary><p>Evet. Kendi taşınmanızı yapıyorsanız ya da inşaat malzemesini üst katlara çıkarmanız gerekiyorsa asansörlü aracımızı operatörüyle kiralayabilirsiniz.</p></details>
+        <details class="q" data-reveal><summary>Taşınma saat kaçta başlıyor?</summary><p>Ekibimiz sabah 06.30 ile 07.00 arasında işe başlar. Böylece akşam olmadan yeni evinize yerleşirsiniz.</p></details>
+        <details class="q" data-reveal><summary>Kaç kişilik ekip geliyor?</summary><p>Her taşınmada en az 4 kişilik ekip çalışır. Büyük evlerde ve ofislerde ekip büyütülür.</p></details>
+        <details class="q" data-reveal><summary>Mobilyaların söküm ve kurulumu yapılıyor mu?</summary><p>Evet. Dolap, yatak, masa gibi mobilyaların sökümü ve yeni adreste kurulumu hizmete dahildir.</p></details>
+        <details class="q" data-reveal><summary>Beyaz eşyaların söküm ve kurulumu yapılıyor mu?</summary><p>Evet. Buzdolabı, çamaşır ve bulaşık makinesi gibi beyaz eşyalar da sökülüp yeniden bağlanır.</p></details>
+        <details class="q" data-reveal><summary>Ne kadar önceden haber vermeliyim?</summary><p>Taşınma tarihiniz belli olur olmaz arayın. Acil taşınmalar için en az 3 gün önceden randevu almanız gerekir.</p></details>
+        <details class="q" data-reveal><summary>Fiyatı internetten öğrenebilir miyim?</summary><p>Net fiyat ekspertizden sonra verilir. Oda sayısı, eşyanın taşınma şekli, paketleme malzemesi, sigorta, asansör ve depolama ihtiyacı fiyatı değiştirir. Görüntülü ekspertizle fiyatı aynı gün alabilirsiniz.</p></details>
+        <details class="q" data-reveal><summary>Eşyalarım zarar görürse ne olur?</summary><p>Tüm eşyalar taşıma öncesinde sigortalanır. Olası bir hasarda sorumluluğu firmamız üstlenir.</p></details>
+        <details class="q" data-reveal><summary>Sadece asansör kiralayabilir miyim?</summary><p>Evet. Kendi taşınmanızı yapıyorsanız ya da inşaat malzemesini üst katlara çıkarmanız gerekiyorsa asansörlü aracımızı operatörüyle kiralayabilirsiniz.</p></details>
       </div>
     </div>
   </div>
@@ -769,13 +943,13 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
 
 <section class="sec dark" id="iletisim">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="sec-no" aria-hidden="true">10</span>
-      <h2>Arayın,<br>gelelim bakalım</h2>
+      <h2 data-split>Arayın,<br>gelelim bakalım</h2>
       <p>Ekspertiz ücretsizdir. Telefon ya da WhatsApp'tan ulaşın, uygun saatte adresinize gelelim.</p>
     </div>
     <div class="c-grid">
-      <div class="card-biz rv">
+      <div class="card-biz" data-reveal>
         <p class="who">İrtibat</p>
         <p class="name">Kemal Süyüncü</p>
         <a class="tel" href="tel:+905387746750"><svg><use href="#i-phone"/></svg>0538 774 67 50</a>
@@ -791,7 +965,7 @@ details.q p{padding:0 0 20px;color:var(--mute);max-width:70ch}
           <a href="https://twitter.com/kargodogus" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg><use href="#i-tw"/></svg></a>
         </div>
       </div>
-      <div class="map rv"><button type="button" id="mapbtn"><svg><use href="#i-pin"/></svg><span>Haritayı göster · Kartal</span></button></div>
+      <div class="map" data-reveal><button type="button" id="mapbtn"><svg><use href="#i-pin"/></svg><span>Haritayı göster · Kartal</span></button></div>
     </div>
   </div>
 </section>
@@ -848,14 +1022,10 @@ var SVC=[
  {k:'ev',i:'i-villa',img:'adana-villa-tasima.webp',t:'Villa taşıma',d:'Büyük metrekare, değerli mobilya ve sanat eşyası için genişletilmiş ekip ve ekstra koruma.'}
 ];
 (function(){var w=document.getElementById('svc');
-SVC.forEach(function(s,ix){var a=document.createElement('article');a.className='card rv'+(s.f?' feat':'');a.dataset.k=s.k;
-a.innerHTML='<div class="ph"><img src="'+IMG+s.img+'" alt="'+s.t+'" loading="lazy" onerror="this.remove()"><span class="ic"><svg><use href="#'+s.i+'"/></svg></span></div><div class="bd"><h3>'+s.t+'</h3><p>'+s.d+'</p><a class="more" href="#" data-t="'+s.t+'">Bu hizmet için teklif al <svg style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div>';
+SVC.forEach(function(s){var a=document.createElement('article');a.className='card';a.dataset.k=s.k;
+a.innerHTML='<div class="ph"><img src="'+IMG+s.img+'" alt="'+s.t+'" loading="lazy" onerror="this.remove()"><span class="ic"><svg><use href="#'+s.i+'"/></svg></span></div><div class="bd"><span class="eyebrow" style="color:var(--mute);font-size:.68rem">'+(s.k==='ev'?'Bireysel':'Kurumsal')+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p><a class="more" href="#" data-t="'+s.t+'">Bu hizmet için teklif al <svg style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div>';
 w.appendChild(a);});
-w.addEventListener('click',function(e){var m=e.target.closest('.more');if(!m)return;e.preventDefault();openWa('Merhaba, "'+m.dataset.t+'" hizmeti için fiyat almak istiyorum.');});
-document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
- document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
- var f=t.dataset.f,first=true;w.querySelectorAll('.card').forEach(function(c){var vis=f==='all'||c.dataset.k===f;c.classList.toggle('hide',!vis);c.classList.toggle('feat',vis&&first&&f==='all');if(vis)first=false;c.style.opacity=1;c.style.transform='none'});
- if(window.ScrollTrigger)ScrollTrigger.refresh();});});})();
+w.addEventListener('click',function(e){var m=e.target.closest('.more');if(!m)return;e.preventDefault();openWa('Merhaba, "'+m.dataset.t+'" hizmeti için fiyat almak istiyorum.');});})();
 
 (function(){var f=document.getElementById('qq'),steps=f.querySelectorAll('.qq-step'),bars=document.querySelectorAll('.qq-prog i'),nx=document.getElementById('qqnext'),bk=document.getElementById('qqback'),done=document.getElementById('qqdone'),cur=1;
 var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());f.date.min=d.toISOString().slice(0,10);
@@ -912,7 +1082,7 @@ var CL=[['4 hafta önce',['Taşınma tarihini kesinleştirin','Ekspertiz randevu
  ['1 gün önce',['Buzdolabını boşaltıp kapağını açık bırakın','Değerli eşya ve belgeleri ayrı çantaya koyun','İlk gece çantasını hazırlayın','Araç için kapı önünde yer ayırın']],
  ['Taşınma günü',['Sayaçların fotoğrafını çekin','Eski evi son kez kontrol edin','Yeni evde odaları ekibe gösterin','Kurulumu kontrol edip teslim alın']]];
 (function(){var w=document.getElementById('cl'),K='dk-checklist',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-var total=0;CL.forEach(function(c,ci){var d=document.createElement('div');d.className='cl-col rv';var h='<h3>'+c[0]+'<small>'+c[1].length+' İŞ</small></h3><ul>';
+var total=0;CL.forEach(function(c,ci){var d=document.createElement('div');d.className='cl-col';d.setAttribute('data-reveal','');var h='<h3>'+c[0]+'<small>'+c[1].length+' İŞ</small></h3><ul>';
  c[1].forEach(function(t,ti){var id='c'+ci+'_'+ti;total++;h+='<li><label><input type="checkbox" data-id="'+id+'"'+(st[id]?' checked':'')+'><span>'+t+'</span></label></li>'});d.innerHTML=h+'</ul>';w.appendChild(d);});
 function upd(){var n=w.querySelectorAll('input:checked').length,p=Math.round(n/total*100);document.getElementById('clPct').textContent='%'+p+' tamam';document.getElementById('clGauge').style.width=p+'%'}
 w.addEventListener('change',function(e){var c=e.target;st[c.dataset.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(err){}upd();});upd();})();
@@ -923,9 +1093,9 @@ w.addEventListener('change',function(e){var c=e.target;st[c.dataset.id]=c.checke
 var w=document.getElementById('gal'),sec=document.getElementById('galeri'),lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap'),idx=0,ok=0,pending=G.length;
 function list(){return [].slice.call(w.querySelectorAll('button'))}
 function done(){pending--;if(pending===0&&ok===0){sec.style.display='none';document.querySelectorAll('a[href="#galeri"]').forEach(function(a){a.style.display='none'})}}
-G.forEach(function(g){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',g[1]+' fotoğrafını büyüt');
+G.forEach(function(g){var b=document.createElement('button');b.type='button';b.setAttribute('data-clip','');b.setAttribute('aria-label',g[1]+' fotoğrafını büyüt');
  var im=new Image();im.alt=g[1];im.loading='lazy';im.onload=function(){ok++;done()};im.onerror=function(){b.remove();done()};im.src=IMG+g[0];
- b.appendChild(im);var fc=document.createElement('figcaption');fc.textContent=g[1];b.appendChild(fc);w.appendChild(b);});
+ b.appendChild(im);var fc=document.createElement('figcaption');fc.textContent=g[1];b.appendChild(fc);w.appendChild(b);if(window._clipIn)window._clipIn(b);});
 function open(i){var L=list();if(!L.length)return;idx=(i+L.length)%L.length;var im=L[idx].querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=im.alt;lb.classList.add('open');document.getElementById('lbX').focus();}
 w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)open(list().indexOf(b))});
 document.getElementById('lbX').onclick=function(){lb.classList.remove('open')};
@@ -935,33 +1105,135 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'
 
 document.getElementById('mapbtn').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.google.com/maps?q=Yeni+Mahallesi+Ye%C5%9Filba%C4%9F+Sokak+No:40+Kartal+%C4%B0stanbul&output=embed';f.title='Doğuş Kargo İstanbul konumu';f.loading='lazy';this.replaceWith(f);});
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script>
-window.addEventListener('DOMContentLoaded',function(){
-  var steps=[].slice.call(document.querySelectorAll('.step')),floors=[].slice.call(document.querySelectorAll('.floor')),cab=document.querySelector('.cab'),cabT=document.querySelector('.cab-t'),tower=document.querySelector('.tower');
-  var names=['Ekspertiz','Toplama','Söküm','Paketleme','Taşıma','Boşaltma','Kurulum'];
-  function setStep(i){steps.forEach(function(s,k){s.classList.toggle('on',k===i)});floors.forEach(function(f,k){f.classList.toggle('on',k===i)});if(cabT)cabT.textContent=names[i];}
-  if(!window.gsap||!window.ScrollTrigger)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  gsap.registerPlugin(ScrollTrigger);
-  document.documentElement.classList.add('js');
-  if(window.Lenis){var lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:-72})}})});}
-  gsap.from('.hero h1 .line>span',{yPercent:110,duration:1,ease:'power4.out',stagger:.09,delay:.1});
-  gsap.from('.hero-lead,.proof,.hero .eyebrow',{y:20,opacity:0,duration:.8,ease:'power3.out',stagger:.08,delay:.5});
-  gsap.from('.qq',{y:40,opacity:0,duration:1,ease:'power3.out',delay:.35});
-  gsap.from('.hero-photo',{scale:1.12,duration:2.2,ease:'power2.out'});
-  ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.07})}});
+/* ===== SAHNE: merdiven, platform, katlar (GSAP olmadan da çizilir) ===== */
+var Scene=(function(){
+  var svg=document.getElementById('scene');if(!svg)return null;
+  var PX=680,PY=694,ANG0=4,ANG1=47.6,L0=250,L1=700,FLOORS=18,TOP=172,GROUND=820,FH=(GROUND-TOP)/FLOORS;
+  var lad=document.getElementById('ladder'),ladIn=document.getElementById('ladderInner'),plat=document.getElementById('plat'),tag=document.getElementById('tag'),
+      lit=document.getElementById('floorsLit'),balc=document.getElementById('balc'),dawn=document.getElementById('dawn'),sun=document.getElementById('sun'),stars=document.getElementById('stars'),
+      hk=document.getElementById('hudKat'),ht=document.getElementById('hudTxt'),NS='http://www.w3.org/2000/svg',wins=[];
+  for(var f=0;f<FLOORS;f++){var y=GROUND-(f+1)*FH;
+    var b=document.createElementNS(NS,'path');b.setAttribute('d','M1068 '+(y+FH-4)+'h22');balc.appendChild(b);
+    var row=[];for(var c=0;c<8;c++){var r=document.createElementNS(NS,'rect');r.setAttribute('x',1088+c*34+8);r.setAttribute('y',y+9);r.setAttribute('width',16);r.setAttribute('height',16);r.setAttribute('opacity',0);lit.appendChild(r);row.push(r)}wins.push(row);}
+  var seed=[3,6,1,7,2,5,0,4],last=-1;
+  function lerp(a,b,t){return a+(b-a)*t}
+  function render(raise,lift,day){
+    var ang=lerp(ANG0,ANG1,raise),len=lerp(L0,L1,raise),rad=ang*Math.PI/180;
+    lad.setAttribute('transform','translate('+PX+' '+PY+') rotate('+(-ang)+')');ladIn.setAttribute('transform','scale('+(len/620)+' 1)');
+    var d=lerp(36,len-28,lift),x=PX+d*Math.cos(rad),y=PY-d*Math.sin(rad);
+    plat.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
+    var fl=raise<.98?0:Math.round(lift*FLOORS);
+    if(fl!==last){last=fl;
+      wins.forEach(function(row,i){row.forEach(function(r,c){r.setAttribute('opacity',i<fl&&seed[(i+c)%8]>3?.85:(i===fl-1?1:0))})});
+      hk.textContent=(fl<10?'0':'')+fl;ht.textContent=fl===0?'Zemin kat':fl===FLOORS?'Eşya teslim':'Yükseliyor';}
+    tag.setAttribute('x',x+56);tag.setAttribute('y',y-8);tag.setAttribute('opacity',lift>.97?1:0);
+    dawn.setAttribute('opacity',(.25+.75*day).toFixed(3));sun.setAttribute('cy',(780-300*day).toFixed(1));stars.setAttribute('opacity',(.7*(1-day)).toFixed(3));
+  }
+  var mq=matchMedia('(max-width:860px)');function vb(){svg.setAttribute('viewBox',mq.matches?'560 130 1040 770':'0 0 1600 900')}vb();mq.addEventListener&&mq.addEventListener('change',vb);
+  render(.75,.45,.45);
+  return {render:render};
+})();
+
+/* ===== HAREKET KATMANI ===== */
+(function(){
+var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var steps=[].slice.call(document.querySelectorAll('.step')),floors=[].slice.call(document.querySelectorAll('.floor')),cab=document.querySelector('.cab'),cabT=document.querySelector('.cab-t'),tower=document.querySelector('.tower');
+var names=['Ekspertiz','Toplama','Söküm','Paketleme','Taşıma','Boşaltma','Kurulum'];
+function setStep(i){steps.forEach(function(s,k){s.classList.toggle('on',k===i)});floors.forEach(function(f,k){f.classList.toggle('on',k===i)});if(cabT)cabT.textContent=names[i];if(cab&&tower)cab.style.transform='translateY('+(-i*tower.clientHeight/7)+'px)';}
+/* rota haritası verisi */
+(function(){var C=[['Ankara',441,178],['İzmir',98,291],['Bursa',214,159],['Antalya',312,405],['Kocaeli',264,115],['Adana',589,397],['Eskişehir',301,189],['Trabzon',853,97]],I=[210,97],NS='http://www.w3.org/2000/svg';
+ var dots=document.getElementById('mapDots'),rts=document.getElementById('rts'),cs=document.getElementById('cities');if(!dots)return;
+ /* kaba Türkiye kütlesi: nokta ızgarası */
+ var poly=[[60,150],[150,70],[230,60],[330,95],[470,90],[620,70],[760,60],[880,80],[890,200],[840,250],[760,300],[690,330],[640,400],[560,420],[470,400],[380,430],[300,420],[220,400],[150,360],[80,320],[40,250]];
+ function inside(x,y){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))c=!c}return c}
+ var h='';for(var x=20;x<900;x+=16)for(var y=40;y<440;y+=16)if(inside(x,y))h+='<circle cx="'+x+'" cy="'+y+'" r="2.2"/>';dots.innerHTML=h;
+ C.forEach(function(c){var mx=(I[0]+c[1])/2,my=Math.min(I[1],c[2])-Math.abs(c[1]-I[0])*.28-30;
+  var p=document.createElementNS(NS,'path');p.setAttribute('class','rt');p.setAttribute('d','M'+I[0]+' '+I[1]+' Q'+mx+' '+my+' '+c[1]+' '+c[2]);rts.appendChild(p);
+  var g=document.createElementNS(NS,'g');g.setAttribute('class','city');g.innerHTML='<circle cx="'+c[1]+'" cy="'+c[2]+'" r="5"/><text x="'+(c[1]+10)+'" y="'+(c[2]+5)+'">'+c[0]+'</text>';cs.appendChild(g);});
+ var g=document.createElementNS(NS,'g');g.setAttribute('class','ist');g.innerHTML='<circle class="pulse" cx="'+I[0]+'" cy="'+I[1]+'" r="8"/><circle cx="'+I[0]+'" cy="'+I[1]+'" r="8"/><text x="'+(I[0]-14)+'" y="'+(I[1]-16)+'" text-anchor="end">İstanbul</text>';cs.appendChild(g);})();
+
+function staticMode(){root.classList.remove('js-motion');if(Scene)Scene.render(1,.62,.6);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setStep(steps.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});steps.forEach(function(s){io.observe(s)})}}
+try{
+ if(reduce||!window.gsap||!window.ScrollTrigger||!window.SplitText)throw 'no-motion';
+ gsap.registerPlugin(ScrollTrigger,SplitText);if(window.DrawSVGPlugin)gsap.registerPlugin(DrawSVGPlugin);
+ gsap.defaults({ease:'expo.out',duration:.9});
+ var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,lenis=null;
+ if(fine&&window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);}
+ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-80,duration:1.4}):t.scrollIntoView({behavior:'smooth'})})});
+
+ /* başlıklar: satır maskesi */
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+  document.querySelectorAll('[data-split]').forEach(function(el){SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:function(self){gsap.set(el,{visibility:'visible'});var inHero=!!el.closest('.hero');
+   return gsap.from(self.lines,{yPercent:110,duration:1.15,stagger:.09,delay:inHero?.55:0,scrollTrigger:inHero?undefined:{trigger:el,start:'top 86%',once:true}})}})});
+  ScrollTrigger.refresh();});
+ gsap.set('[data-reveal]',{y:28});
+ ScrollTrigger.batch('[data-reveal]',{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{autoAlpha:1,y:0,stagger:.08,delay:.2})}});
+
+ /* VAY 1: açılış sahnesi */
+ if(Scene){
+  var st={r:0,l:0,d:0,ri:0},draw=function(){Scene.render(Math.max(st.r,st.ri),st.l,st.d)};
+  gsap.set('#rig',{x:-1000});draw();
+  var intro=gsap.timeline({delay:.2});
+  intro.to('#rig',{x:0,duration:1.8,ease:'power3.out'}).to('#truck .wheel',{rotation:-720,svgOrigin:'0 0',transformOrigin:'50% 50%',duration:1.8,ease:'power3.out'},0)
+       .to(st,{ri:.2,duration:1,onUpdate:draw,ease:'power2.inOut'},'-=.3');
+  gsap.from('#far',{y:40,opacity:0,duration:1.6},0);gsap.from('#mid',{y:60,opacity:0,duration:1.6,delay:.1});
   var mm=gsap.matchMedia();
   mm.add('(min-width:861px)',function(){
-    gsap.timeline({scrollTrigger:{trigger:'.lift-grid',start:'top 16%',end:'+=1400',pin:true,scrub:.6,invalidateOnRefresh:true,onUpdate:function(s){setStep(Math.min(6,Math.floor(s.progress*7)))}}})
-      .to(cab,{y:function(){return -(tower.clientHeight-cab.offsetHeight-6)},ease:'none'});
-    return function(){gsap.set(cab,{clearProps:'transform'})};
+    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#stage',start:'top top',end:'+=1800',pin:true,scrub:.8,anticipatePin:1}});
+    tl.to(st,{r:1,d:.35,duration:.3,ease:'power2.inOut',onUpdate:draw})
+      .to(st,{l:1,d:1,duration:.6,ease:'power1.inOut',onUpdate:draw})
+      .to('.hero-copy .inner',{y:-60,autoAlpha:.15,duration:.4},.55)
+      .to('#far',{x:-80,duration:.9},0).to('#mid',{x:-160,duration:.9},0)
+      .to('.hint',{autoAlpha:0,duration:.1},0)
+      .to({},{duration:.1});
   });
-  mm.add('(max-width:860px)',function(){steps.forEach(function(s,i){ScrollTrigger.create({trigger:s,start:'top 60%',end:'bottom 60%',onToggle:function(st){if(st.isActive)setStep(i)}})})});
-});
+  mm.add('(max-width:860px)',function(){
+    gsap.timeline({delay:2.2}).to(st,{r:1,d:.35,duration:1.2,ease:'power2.inOut',onUpdate:draw}).to(st,{l:1,d:1,duration:2.6,ease:'power1.inOut',onUpdate:draw});
+  });
+ }
+
+ /* fotoğraf perdesi */
+ function clipIn(el){var tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 85%',once:true}});
+  tl.fromTo(el,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.3,ease:'expo.inOut'});if(el.firstElementChild)tl.from(el.firstElementChild,{scale:1.25,duration:1.8},0);}
+ document.querySelectorAll('[data-clip]').forEach(clipIn);
+ window._clipIn=clipIn;
+
+ var mq=gsap.matchMedia();
+ /* VAY 2: yatay hizmet şeridi + yol boyunca kamyon */
+ mq.add('(min-width:900px)',function(){
+  document.querySelectorAll('[data-horizontal]').forEach(function(sec){var track=sec.firstElementChild,mini=document.getElementById('mini');
+   var dist=function(){return track.scrollWidth-innerWidth};
+   var tl=gsap.timeline({scrollTrigger:{trigger:sec,pin:true,scrub:1,start:'top top',end:function(){return '+='+dist()},invalidateOnRefresh:true}});
+   tl.to(track,{x:function(){return -dist()},ease:'none'},0);
+   if(mini)tl.to(mini,{x:function(){return innerWidth*.86},ease:'none'},0);
+   track.querySelectorAll('.card').forEach(function(c){gsap.from(c.querySelector('.ph img'),{scale:1.3,ease:'none',scrollTrigger:{trigger:c,containerAnimation:tl,start:'left right',end:'right left',scrub:true}})});
+  });
+ });
+ mq.add('(max-width:899px)',function(){gsap.utils.toArray('#svc .card').forEach(function(c){gsap.from(c,{y:40,autoAlpha:0,duration:.9,scrollTrigger:{trigger:c,start:'top 90%',once:true}})})});
+
+ /* rota hatları çiziliyor */
+ if(window.DrawSVGPlugin){gsap.timeline({scrollTrigger:{trigger:'.map-tr',start:'top 75%',end:'bottom 45%',scrub:1}})
+   .from('#rts .rt',{drawSVG:0,stagger:.12,ease:'none'}).from('#cities .city',{autoAlpha:0,scale:.4,transformOrigin:'center',stagger:.08,ease:'back.out(0)'},.2);}
+
+ /* süreç adımları */
+ steps.forEach(function(s,i){ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:function(t){if(t.isActive)setStep(i)}})});
+
+ /* mıknatıs */
+ if(fine)document.querySelectorAll('[data-magnetic]').forEach(function(el){var xTo=gsap.quickTo(el,'x',{duration:.5,ease:'power3'}),yTo=gsap.quickTo(el,'y',{duration:.5,ease:'power3'});
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();xTo((e.clientX-r.left-r.width/2)*.25);yTo((e.clientY-r.top-r.height/2)*.35)});el.addEventListener('pointerleave',function(){xTo(0);yTo(0)})});
+
+ /* başlık çubuğu */
+ var header=document.querySelector('.hdr');if(header)ScrollTrigger.create({start:300,end:'max',onUpdate:function(s){header.classList.toggle('is-hidden',s.direction===1)}});
+ addEventListener('load',function(){ScrollTrigger.refresh()});
+}catch(e){staticMode();if(e!=='no-motion')console.error(e);}
+})();
 </script>
 </body>
 </html>

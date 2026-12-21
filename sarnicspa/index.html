@@ -1009,7 +1009,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) cv.remove(); else {
   const src = i => { const d = innerWidth > 700 ? [8, 6, 110, 174] : [4, 4, 70, 111], t = TIPS[i % TIPS.length]; return { x: d[0] + t[0] / 120 * d[2], y: H - d[1] - d[3] + t[1] / 190 * d[3] }; };
   /* duman telleri: her tel bir nokta zinciri; noktalar yükselir, rüzgârla kıvrılır ve sayfaya yayılır */
   let strands = [];
-  const newStrand = (x, y, far) => strands.push({ pts: [], x, y, tip: Math.floor(Math.random() * 9), age: 0, life: far ? 16 + Math.random() * 6 : 10 + Math.random() * 6, emitFor: far ? 2.5 : 3 + Math.random() * 2,
+  const newStrand = (x, y, far) => strands.push({ pts: [], x, y, tip: Math.floor(Math.random() * 9), age: 0, life: far ? 16 + Math.random() * 6 : 10 + Math.random() * 6, emitFor: far ? 3 : 4 + Math.random() * 2,
     ph: Math.random() * 6.28, w: far ? 1.2 + Math.random() * .8 : 1.6 + Math.random() * 1.2, a: far ? .5 : .7, vy: -(32 + Math.random() * 10), acc: 0, far });
   addEventListener('scroll', () => { drift += scrollY - lastY; lastY = scrollY; }, { passive: true });
   document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(tick); } });
@@ -1034,37 +1034,58 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) cv.remove(); else {
       return true; });
   };
   let accS = 0, accF = 0;
-  const curl = (x, y, t) => ({ x: 28 * Math.sin(y * .008 + t * .35) + 18 * Math.cos(x * .005 - t * .2) + 12 * Math.sin(t * .07),
-                               y: 8 * Math.sin(x * .005 + t * .3) });
+  /* yumuşak duman lekesi (sprite): mavimsi gri, kenarı tamamen sönen */
+  const puff = document.createElement('canvas'); puff.width = puff.height = 64;
+  { const g = puff.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(206,212,224,1)'); gr.addColorStop(.35, 'rgba(196,203,216,.55)'); gr.addColorStop(.7, 'rgba(188,195,208,.15)'); gr.addColorStop(1, 'rgba(188,195,208,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+  /* çok katmanlı akış: büyük yavaş girdaplar + küçük hızlı türbülans */
+  const flow = (x, y, t, ph) => ({
+    x: 22 * Math.sin(y * .007 + t * .3 + ph) + 14 * Math.sin(y * .021 - t * .9 + ph * 2) + 7 * Math.sin(y * .05 + t * 1.7) + 10 * Math.cos(x * .004 - t * .15),
+    y: 6 * Math.sin(x * .02 + t * 1.1 + ph) + 4 * Math.cos(x * .006 - t * .4) });
   function tick(now) {
     if (!run) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
-    const sp = src(0); accS += dt; accF += dt;
-    if (accS > .75 && strands.length < 18) { accS = 0; newStrand(sp.x, sp.y, false); }
-    if (accF > 2.4 && strands.length < 18) { accF = 0; newStrand(Math.random() * W, H + 10, true); }
+    accS += dt; accF += dt;
+    if (accS > .75 && strands.length < 18) { accS = 0; newStrand(0, 0, false); }
+    if (accF > 2.6 && strands.length < 18) { accF = 0; newStrand(Math.random() * W, H + 10, true); }
     const push = drift * .4; drift = 0;
     cx.clearRect(0, 0, W, H);
-    cx.lineCap = 'round'; cx.lineJoin = 'round';
     strands = strands.filter(sd => (sd.age += dt) < sd.life);
     for (const sd of strands) {
-      sd.acc += dt; while (sd.age < sd.emitFor && sd.acc > 1 / 24) { sd.acc -= 1 / 24; const o = sd.far ? { x: sd.x, y: sd.y } : src(sd.tip); sd.pts.push({ x: o.x, y: o.y, vx: 0, vy: sd.vy, age: 0 }); }
+      sd.acc += dt;
+      while (sd.age < sd.emitFor && sd.acc > 1 / 30) { sd.acc -= 1 / 30; const o = sd.far ? { x: sd.x, y: sd.y } : src(sd.tip); sd.pts.push({ x: o.x, y: o.y, vx: 0, vy: sd.far ? -18 : -40, age: 0 }); }
       for (const q of sd.pts) {
-        q.age += dt; const w = curl(q.x, q.y, T + sd.ph), m = Math.min(1, q.age / 1.6);
-        q.vx += (w.x * m + Math.sin(q.age * .9 + sd.ph) * 12 * m - q.vx * .4) * dt;
-        q.vy += (w.y * m - (q.vy + 30) * .15) * dt;
+        q.age += dt;
+        /* ilk ~1 sn düz (laminer) iplik, sonra türbülans giderek artar */
+        const turb = sd.far ? 1 : Math.min(1, Math.max(0, (q.age - .7) / 1.8));
+        const f = flow(q.x, q.y, T, sd.ph);
+        q.vx += (f.x * turb * 1.6 - q.vx * (.6 - turb * .35)) * dt;
+        q.vy += (f.y * turb - (q.vy + (sd.far ? 16 : 26) * (1 - turb * .45)) * .5) * dt;
         q.x += q.vx * dt; q.y += q.vy * dt - push;
       }
-      while (sd.pts.length && sd.pts[0].age > 9) sd.pts.shift();
-      const P = sd.pts; if (P.length < 3) continue;
-      const fade = Math.min(1, (sd.life - sd.age) / 3) * Math.min(1, sd.age / .6);
-      for (const pass of [[5, 'rgba(165,170,182,', .16], [1.6, 'rgba(140,146,160,', .55], [.6, 'rgba(255,255,255,', .75]]) {
-        for (let k = 1; k < P.length - 1; k++) {
-          const q0 = P[k - 1], q1 = P[k], q2 = P[k + 1], life = 1 - q1.age / 9;
-          const al = sd.a * pass[2] * fade * Math.max(0, life) * Math.min(1, q1.age * 2);
-          if (al < .01) continue;
-          cx.lineWidth = sd.w * pass[0] * (1 + q1.age * .9);
-          cx.strokeStyle = pass[1] + (al / (1 + q1.age * .35)).toFixed(3) + ')';
-          cx.beginPath(); cx.moveTo((q0.x + q1.x) / 2, (q0.y + q1.y) / 2); cx.quadraticCurveTo(q1.x, q1.y, (q1.x + q2.x) / 2, (q1.y + q2.y) / 2); cx.stroke();
+      while (sd.pts.length && sd.pts[0].age > 8) sd.pts.shift();
+      const P = sd.pts; if (P.length < 2) continue;
+      const fade = Math.min(1, (sd.life - sd.age) / 3) * Math.min(1, sd.age / .5);
+      /* 1) yumuşak gövde: noktalar boyunca büyüyen, sönen duman lekeleri */
+      for (let k = 0; k < P.length; k++) {
+        const q = P[k], A = q.age;
+        const r = (sd.far ? 6 : 1.6) + A * (sd.far ? 11 : 7.5) + A * A * .6;
+        const al = (sd.far ? .05 : .085) * fade * Math.min(1, A * 3) * Math.max(0, 1 - A / 8) ** 1.4;
+        if (al < .004) continue;
+        cx.globalAlpha = al; cx.drawImage(puff, q.x - r, q.y - r, r * 2, r * 2);
+      }
+      cx.globalAlpha = 1;
+      /* 2) uçta ince, parlak iplik (sadece genç kısım) */
+      if (!sd.far) {
+        cx.lineCap = 'round';
+        for (let k = 1; k < P.length; k++) {
+          const q0 = P[k - 1], q1 = P[k]; if (q1.age > 2.6) continue;
+          const al = .55 * fade * Math.max(0, 1 - q1.age / 2.6) ** 1.5;
+          cx.strokeStyle = `rgba(228,233,242,${al.toFixed(3)})`; cx.lineWidth = .7 + q1.age * .9;
+          cx.beginPath(); cx.moveTo(q0.x, q0.y); cx.lineTo(q1.x, q1.y); cx.stroke();
+          cx.strokeStyle = `rgba(120,128,142,${(al * .35).toFixed(3)})`; cx.lineWidth = 1.6 + q1.age * 2;
+          cx.beginPath(); cx.moveTo(q0.x, q0.y); cx.lineTo(q1.x, q1.y); cx.stroke();
         }
       }
     }

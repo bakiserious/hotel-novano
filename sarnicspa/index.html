@@ -633,7 +633,9 @@ form.bk .btn{grid-column:1/-1;min-height:58px;font-size:1.05rem}
 .info span{display:flex;align-items:center;gap:9px}
 .info span svg{width:19px;height:19px;flex:none}
 .info span i{font-style:normal}
-.socials{display:flex;gap:10px}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.foot{padding-right:84px}
+@media (max-width:700px){.foot{padding-right:0;padding-bottom:70px}}
 .socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--on-dark);transition:background var(--t-fast),color var(--t-fast)}
 .socials a:hover{background:var(--saffron);color:var(--teal-d)}
 .socials svg{width:20px;height:20px}

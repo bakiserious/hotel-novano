@@ -109,6 +109,7 @@ header.solid .lang{background:var(--sand)}
     <a class="logo" href="#home" aria-label="Sarnıç Spa & Turkish Bath — home"><svg><use href="#lotus"/></svg><span><b>SARNIÇ</b><small data-i18n="logo_sub">Spa &amp; Turkish Bath</small></span></a>
     <ul class="nav-links" id="navlinks">
       <li><a href="#story" data-i18n="nav_story">The ritual</a></li>
+      <li><a href="#inside" data-i18n="nav_inside">Inside</a></li>
       <li><a href="#treatments" data-i18n="nav_treat">Treatments</a></li>
       <li><a href="#guide" data-i18n="nav_guide">First time?</a></li>
       <li><a href="#visit" data-i18n="nav_visit">Visit</a></li>
@@ -146,7 +147,7 @@ header.solid .lang{background:var(--sand)}
   <canvas id="steam" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
     <div>
-      <p class="kicker"><svg><use href="#star8"/></svg><span data-i18n="hero_k">Turkish bath · Sultanahmet, Istanbul</span></p>
+      <p class="kicker"><svg><use href="#star8"/></svg><span data-i18n="hero_k">Authentic hammam experience · Sultanahmet, Istanbul</span></p>
       <h1 data-split data-i18n="hero_h1">Leave the crowds at the door. <em>Step into the steam.</em></h1>
       <p class="hero-lead" data-reveal data-i18n="hero_lead">A centuries-old ritual of heat, scrub and foam, a short walk from Hagia Sophia and the Blue Mosque. One hour later, Istanbul feels new again.</p>
       <div class="hero-cta" data-reveal>
@@ -342,6 +343,55 @@ header.solid .lang{background:var(--sand)}
   </div>
 </section>
 
+<!-- ============ GERÇEK MEKÂN GALERİSİ ============ -->
+<style>
+.inside{background:var(--teal-d);color:var(--on-dark);padding:clamp(80px,11vw,150px) 0}
+.inside .kicker{color:var(--saffron)}
+.inside-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,54px)}
+.inside-top p{max-width:46ch;color:var(--muted-d)}
+.inside h2 em{color:var(--turq-l)}
+.gal{columns:3 300px;column-gap:16px}
+.gal figure{break-inside:avoid;margin:0 0 16px;border-radius:22px;overflow:hidden;position:relative;cursor:zoom-in;background:#0a3a40}
+.gal img{width:100%;transition:transform 1.2s var(--ease-out)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(251,243,230,.94);color:var(--ink);font-size:.8rem;font-weight:600;padding:7px 13px;border-radius:99px}
+.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+.lb::backdrop{background:rgba(4,28,31,.92)}
+.lb img{max-width:94vw;max-height:86vh;border-radius:18px}
+.lb p{color:var(--on-dark);text-align:center;margin-top:10px;font-weight:500}
+.lb button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ivory);color:var(--teal);font-size:1.5rem;cursor:pointer}
+</style>
+<section class="inside" id="inside">
+  <div class="wrap">
+    <div class="inside-top">
+      <div><p class="kicker"><svg><use href="#star8"/></svg><span data-i18n="in_k">Inside Sarnıç</span></p><h2 data-split data-i18n="in_h2">Our rooms, <em>just as you will find them.</em></h2></div>
+      <p data-reveal data-i18n="in_p">Massage rooms, saunas, the marble hammam and the quiet lounge. Real photos from our spa in Sultanahmet.</p>
+    </div>
+    <div class="gal" id="gal">
+      <figure data-reveal><img src="img/r-cift.webp" alt="Two massage beds side by side in the couples room" loading="lazy"><figcaption data-i18n="c1">Couples massage room</figcaption></figure>
+      <figure data-reveal><img src="img/r-sauna2.webp" alt="Warm-lit wooden Finnish sauna" loading="lazy"><figcaption data-i18n="c2">Finnish sauna</figcaption></figure>
+      <figure data-reveal><img src="img/r-hamam.webp" alt="Marble hammam platform with a peştemal and marble basin" loading="lazy"><figcaption data-i18n="c3">The marble hammam</figcaption></figure>
+      <figure data-reveal><img src="img/r-oda.webp" alt="Massage room with towels and a potpourri bowl on the bed" loading="lazy"><figcaption data-i18n="c4">Massage room</figcaption></figure>
+      <figure data-reveal><img src="img/r-kurna.webp" alt="Brass tap pouring water into a marble kurna beside green tiles" loading="lazy"><figcaption data-i18n="c5">Marble kurna</figcaption></figure>
+      <figure data-reveal><img src="img/r-dinlenme.webp" alt="Heated loungers in the relaxation room" loading="lazy"><figcaption data-i18n="c6">Relaxation lounge</figcaption></figure>
+      <figure data-reveal><img src="img/r-sauna3.webp" alt="Sauna with a fan-shaped wooden ceiling" loading="lazy"><figcaption data-i18n="c7">Second sauna</figcaption></figure>
+      <figure data-reveal><img src="img/r-led.webp" alt="Massage room with soft indirect light" loading="lazy"><figcaption data-i18n="c8">Private treatment room</figcaption></figure>
+      <figure data-reveal><img src="img/r-musluk.webp" alt="Close-up of brass hammam taps over a marble basin" loading="lazy"><figcaption data-i18n="c9">Brass taps, warm water</figcaption></figure>
+      <figure data-reveal><img src="img/r-dus-oda.webp" alt="Massage room with its own mosaic shower" loading="lazy"><figcaption data-i18n="c10">Room with private shower</figcaption></figure>
+      <figure data-reveal><img src="img/r-tabak.webp" alt="Bowl of potpourri on a massage bed" loading="lazy"><figcaption data-i18n="c11">Ready for you</figcaption></figure>
+      <figure data-reveal><img src="img/r-dus.webp" alt="Glass shower cabin with green mosaic tiles" loading="lazy"><figcaption data-i18n="c12">Showers</figcaption></figure>
+      <figure data-reveal><img src="img/r-sauna.webp" alt="Wooden sauna benches with towel and bucket" loading="lazy"><figcaption data-i18n="c13">Sauna benches</figcaption></figure>
+      <figure data-reveal><img src="img/r-sauna4.webp" alt="Dim sauna with a glowing lantern" loading="lazy"><figcaption data-i18n="c14">Sauna by lantern light</figcaption></figure>
+    </div>
+  </div>
+</section>
+<dialog class="lb" id="lb"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');
+document.getElementById('gal').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const i=f.querySelector('img');im.src=i.src;im.alt=i.alt;cap.textContent=f.querySelector('figcaption').textContent;lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target!==im)lb.close()});}
+</script>
+
 <!-- ============ TREATMENTS ============ -->
 <style>
 .treat{padding:clamp(80px,11vw,150px) 0;background:var(--ivory);position:relative}
@@ -369,6 +419,17 @@ header.solid .lang{background:var(--sand)}
 .item.star p{color:var(--muted-d)}
 .item.star .book{color:var(--saffron)}
 .price-note{margin-top:22px;font-size:.92rem;color:var(--muted)}
+.item.wide{grid-column:1/-1;grid-template-columns:220px minmax(0,1fr)}
+.item.wide .ph{width:220px;height:100%;min-height:200px}
+.prices{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.prices span{font-size:.84rem;background:var(--sand);border-radius:10px;padding:5px 10px;color:var(--teal);font-weight:500}
+.prices b{font-weight:700;color:var(--pome-d);margin-left:4px}
+.item.star .prices span{background:rgba(255,255,255,.12);color:var(--ivory)}
+.item.star .prices b{color:var(--saffron)}
+.inc{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;margin:0 0 12px}
+.inc li::before{content:"✓ ";color:var(--turq);font-weight:700}
+.item.star .inc li::before{color:var(--saffron)}
+@media (max-width:620px){.item.wide{grid-template-columns:1fr}.item.wide .ph{width:100%;height:180px;min-height:0}}
 @media (max-width:860px){.menu{grid-template-columns:1fr}}
 @media (max-width:460px){.item{grid-template-columns:84px minmax(0,1fr)}.item .ph{width:84px;height:84px}}
 </style>
@@ -376,16 +437,15 @@ header.solid .lang{background:var(--sand)}
   <div class="wrap">
     <div class="treat-top">
       <div><p class="kicker"><svg><use href="#star8"/></svg><span data-i18n="tr_k">Treatments</span></p><h2 data-split data-i18n="tr_h2">Pick your <em>perfect hour.</em></h2></div>
-      <p data-reveal data-i18n="tr_p">Every hammam includes sauna, steam, kese scrub and foam wash. Tap “Book” and your WhatsApp message is written for you.</p>
+      <p data-reveal data-i18n="tr_p">Two hammam packages and ten massages, each in 30, 60 or 90 minutes. Tap “Book” and your WhatsApp message is written for you.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Treatment groups">
       <button class="tab" role="tab" aria-selected="true" data-filter="all" data-i18n="tab_all">All</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="hammam" data-i18n="tab_h">Hammam</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="massage" data-i18n="tab_m">Massage</button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="together" data-i18n="tab_t">Together</button>
     </div>
     <ul class="menu" id="menu"></ul>
-    <p class="price-note" data-i18n="price_note">Prices and durations are confirmed on WhatsApp in your language, usually within minutes.</p>
+    <p class="price-note" data-i18n="price_note">Prices in euro. Package durations are approximate; we confirm your time on WhatsApp in your language.</p>
   </div>
 </section>
 
@@ -584,9 +644,10 @@ form.bk .btn{grid-column:1/-1;min-height:58px;font-size:1.05rem}
         <li><span data-i18n="i_hours">Hours</span><div data-i18n="i_hours_v">Every day, 08:00 – 01:00</div></li>
         <li><span data-i18n="i_call">Phone</span><a href="tel:+905315209300">+90 531 520 93 00</a></li>
         <li><span>WhatsApp</span><a href="https://wa.me/905315209300" target="_blank" rel="noopener">+90 531 520 93 00</a></li>
-        <li><span>E-mail</span><a href="mailto:sarnicspawellness@gmail.com">sarnicspawellness@gmail.com</a></li>
+        <li><span>E-mail</span><a href="mailto:info@sarnicspa.com">info@sarnicspa.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/sarnicspa/" target="_blank" rel="noopener">@sarnicspa</a></li>
       </ul>
-      <div class="kurna-strip" data-clip><img src="img/kurna.webp" alt="Warm water pouring from a brass tap into a marble basin with a copper bowl" loading="lazy"></div>
+      <div class="kurna-strip" data-clip><img src="img/r-kurna.webp" alt="Warm water pouring from a brass tap into our marble kurna" loading="lazy" style="object-position:50% 70%"></div>
     </div>
     <div class="map" data-reveal>
       <svg viewBox="0 0 560 460" role="img" aria-label="Map: Sarnıç Spa beside the Little Hagia Sophia, south of the Blue Mosque and Hagia Sophia">
@@ -651,7 +712,7 @@ footer.site{background:var(--teal-d);color:var(--muted-d);padding:54px 0 30px;fo
   <div class="wrap">
     <div class="foot">
       <a class="logo" href="#home"><svg><use href="#lotus"/></svg><span><b>SARNIÇ</b><small data-i18n="logo_sub">Spa &amp; Turkish Bath</small></span></a>
-      <nav aria-label="Footer"><a href="#story" data-i18n="nav_story">The ritual</a><a href="#treatments" data-i18n="nav_treat">Treatments</a><a href="#book" data-i18n="nav_book">Book</a><a href="https://www.facebook.com/sarnicspaturkishbath/" target="_blank" rel="noopener">Facebook</a></nav>
+      <nav aria-label="Footer"><a href="#story" data-i18n="nav_story">The ritual</a><a href="#treatments" data-i18n="nav_treat">Treatments</a><a href="#book" data-i18n="nav_book">Book</a><a href="https://www.instagram.com/sarnicspa/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/sarnicspaturkishbath/" target="_blank" rel="noopener">Facebook</a></nav>
     </div>
     <div class="foot-bottom"><span>© 2026 Sarnıç Spa &amp; Turkish Bath · Sultanahmet, Istanbul</span><span>Design: Atölye K Dizayn</span></div>
   </div>
@@ -686,19 +747,40 @@ const mq = document.getElementById('mq');
 const words = WORDS.map(w => `<span>${w[0]}<small>${L(w[1], w[2])}</small></span><i><svg><use href="#star8"/></svg></i>`).join('');
 mq.innerHTML = words + words;
 
-const MENU = [
+const MENU_OLD = [
   {cat:'hammam', img:'hero', star:true, en:['Hammam & Massage Ritual','The full Turkish bath, then an oil massage. A lovely choice for a first visit.'], tr:['Hamam ve Masaj Ritüeli','Tam Türk hamamı, ardından yağ masajı. İlk ziyaret için güzel bir seçim.'], chips:[['Signature','İmza ritüel'],['First visit','İlk ziyaret']]},
   {cat:'hammam', img:'kese', en:['Traditional Turkish Bath','Heat on the marble, a full-body kese scrub and a foam wash, rinsed with warm water.'], tr:['Geleneksel Türk Hamamı','Mermerde ısınma, tüm vücut kese ve köpük, ılık suyla durulama.'], chips:[['Classic','Klasik']]},
   {cat:'hammam', img:'kopuk', en:['Foam Massage','A soft, slow massage under a cloud of warm soap foam, right on the göbek taşı.'], tr:['Köpük Masajı','Göbek taşında, ılık köpük bulutunun altında yumuşak ve ağır bir masaj.'], chips:[['Gentle','Yumuşak']]},
   {cat:'massage', img:'bmasaj', en:['Balinese Massage','Long strokes, acupressure and stretching. Ideal after long walking days.'], tr:['Bali Masajı','Uzun hareketler, akupresür ve esneme. Bol yürüyüşlü günlerin ardından ideal.'], chips:[['Tired legs','Yorgun bacaklar']]},
-  {cat:'massage', img:'masaj', en:['Deep Tissue Massage','Firm, focused work on shoulders, back and legs. You set the pressure.'], tr:['Derin Doku Masajı','Omuz, sırt ve bacaklara yoğun çalışma. Baskıyı siz belirlersiniz.'], chips:[['Firm','Sert']]},
-  {cat:'massage', img:'bcicek', en:['Relaxing Aroma Massage','Light pressure and warm scented oil, for a calm evening before dinner.'], tr:['Rahatlatıcı Aroma Masajı','Hafif baskı ve ılık kokulu yağ; akşam yemeği öncesi sakin bir mola.'], chips:[['Calm','Sakin']]},
-  {cat:'together', img:'lounge', en:['Couples Hammam','The bath and massage side by side, with two attendants at the same time.'], tr:['Çiftler Hamamı','Hamam ve masaj yan yana, iki görevli aynı anda.'], chips:[['Honeymoon','Balayı'],['Two people','İki kişi']]},
-  {cat:'together', img:'street', en:['Friends & Family','Some want the bath, some a massage? Tell us the group, we plan it so you finish together.'], tr:['Arkadaş ve Aile','Kimi hamam, kimi masaj mı istiyor? Grubu yazın, birlikte bitirecek şekilde planlayalım.'], chips:[['3+ people','3+ kişi']]}
+  {cat:'massage', img:'r-oda', en:['Deep Tissue Massage','Firm, focused work on shoulders, back and legs. You set the pressure.'], tr:['Derin Doku Masajı','Omuz, sırt ve bacaklara yoğun çalışma. Baskıyı siz belirlersiniz.'], chips:[['Firm','Sert']]},
+  {cat:'massage', img:'r-led', en:['Relaxing Aroma Massage','Light pressure and warm scented oil, for a calm evening before dinner.'], tr:['Rahatlatıcı Aroma Masajı','Hafif baskı ve ılık kokulu yağ; akşam yemeği öncesi sakin bir mola.'], chips:[['Calm','Sakin']]},
+  {cat:'together', img:'r-cift', en:['Couples Hammam','The bath and massage side by side, with two attendants at the same time.'], tr:['Çiftler Hamamı','Hamam ve masaj yan yana, iki görevli aynı anda.'], chips:[['Honeymoon','Balayı'],['Two people','İki kişi']]},
+  {cat:'together', img:'r-dinlenme', en:['Friends & Family','Some want the bath, some a massage? Tell us the group, we plan it so you finish together.'], tr:['Arkadaş ve Aile','Kimi hamam, kimi masaj mı istiyor? Grubu yazın, birlikte bitirecek şekilde planlayalım.'], chips:[['3+ people','3+ kişi']]}
 ];
-document.getElementById('menu').innerHTML = MENU.map((m, i) => `<li class="item${m.star ? ' star' : ''}" data-cat="${m.cat}" data-reveal>
+const P3 = [[30,45],[60,70],[90,100]];
+const INC1 = [['Turkish bath','Türk hamamı'],['Sauna','Sauna'],['Kese scrub 15 min','Kese 15 dk'],['Foam massage 15 min','Köpük masajı 15 dk'],['Relaxation massage 50 min','Rahatlatıcı masaj 50 dk'],['Face mask (classic or chocolate)','Yüz maskesi (klasik veya çikolata)'],['Hot & cold drinks','Sıcak ve soğuk içecek ikramı']];
+const INC2 = INC1.slice(0,4).concat([['Full-body clay 30 min','Tüm vücut kil bakımı 30 dk']], INC1.slice(4));
+const MENU = [
+  {cat:'hammam', img:'hero', star:true, wide:true, pkg:[90,90], inc:INC1, en:['Special Hammam Package','Our most popular ritual: the classic Turkish bath with a 50-minute relaxation massage and a face mask.'], tr:['Özel Hamam Paketi','Klasik hamam ritüelini 50 dakikalık rahatlatıcı masaj ve yüz maskesiyle birleştiren en çok tercih edilen paketimiz.'], chips:[['Most popular','En çok tercih edilen']]},
+  {cat:'hammam', img:'r-hamam', wide:true, pkg:[110,110], inc:INC2, en:['Deluxe Hammam Package','Our complete head-to-toe wellness journey, adding a 30-minute full-body clay treatment to the full hammam and massage ritual.'], tr:['Deluxe Hamam Paketi','Hamam ve masaj ritüeline eklenen 30 dakikalık tüm vücut kil bakımıyla baştan ayağa eksiksiz bir yenilenme deneyimi.'], chips:[['Head to toe','Baştan ayağa']]},
+  {cat:'massage', img:'bmasaj', p:P3, en:['Balinese Massage','A balanced blend of acupressure, gentle stretching and flowing strokes that eases deep tension while keeping you grounded.'], tr:['Bali Masajı','Akupresür, hafif esnetmeler ve akıcı hareketleri birleştirerek gerginliği çözer, bedeni dengeler.'], chips:[]},
+  {cat:'massage', img:'r-oda', p:P3, en:['Deep Tissue Massage','Targeted, firm pressure aimed at stubborn knots and chronic shoulder or back tightness.'], tr:['Derin Doku Masajı','İnatçı düğümlere ve omuz-sırt bölgesindeki kronik sertliklere odaklanan yoğun baskılı terapi.'], chips:[]},
+  {cat:'massage', img:'r-led', p:P3, en:['Aromatherapy Massage','Slow, soothing bodywork paired with essential oils to quiet the mind and support deeper rest.'], tr:['Aromaterapi Masajı','Zihni sakinleştiren ve dinlenmeyi derinleştiren, uçucu yağlarla desteklenen yavaş ve rahatlatıcı uygulama.'], chips:[]},
+  {cat:'massage', img:'masaj', p:P3, en:['Swedish Massage','Classic full-body techniques focused on circulation and relieving everyday stiffness.'], tr:['İsveç Masajı','Dolaşımı destekleyen ve günlük tutulmaları açan klasik tüm vücut masajı.'], chips:[]},
+  {cat:'massage', img:'r-cift', p:[[30,70],[60,120],[90,170]], en:['Four Hands Synchronized','Two therapists moving in rhythm, so your attention lets go faster and recovery feels effortless.'], tr:['Dört El Senkronize Masaj','İki terapistin uyumlu ritmiyle zihnin daha hızlı boşaldığı, çabasız bir yenilenme deneyimi.'], chips:[['Two therapists','İki terapist']]},
+  {cat:'massage', img:'r-dus-oda', p:P3, en:['Back Therapy Massage','Concentrated care for the neck, shoulders and upper back, ideal after flights and city walks.'], tr:['Sırt Terapi Masajı','Uçuşlar ve şehir yürüyüşleri sonrası boyun, omuz ve sırt hattını rahatlatan bölgesel bakım.'], chips:[]},
+  {cat:'massage', img:'bcicek', p:P3, en:['Reflexology','Focused footwork that takes the weight off tired legs and leaves the whole body lighter.'], tr:['Refleksoloji','Yorgun bacakların yükünü alan ve tüm bedende hafiflik hissi bırakan ayak odaklı uygulama.'], chips:[['Tired legs','Yorgun bacaklar']]},
+  {cat:'massage', img:'lounge', p:P3, en:['Lomi Lomi Massage','Long, continuous forearm movements that create a wave-like sense of release from head to toe.'], tr:['Lomi Lomi Masajı','Baştan ayağa dalga hissi veren uzun, kesintisiz önkol hareketleriyle bütüncül gevşeme.'], chips:[]},
+  {cat:'massage', img:'r-tabak', p:P3, en:['Therapeutic Massage','Focused bodywork adapted to where your body holds strain, helping restore ease of movement.'], tr:['Terapötik Masaj','Bedenin yük taşıdığı bölgelere göre uyarlanan, hareket rahatlığını artırmaya yönelik odaklı uygulama.'], chips:[]}
+];
+const MIN = L('min', 'dk');
+const PRICES = m => m.pkg ? `<div class="prices"><span>~${m.pkg[0]} ${MIN} <b>${m.pkg[1]} €</b></span></div>` : `<div class="prices">${m.p.map(([d, e]) => `<span>${d} ${MIN} <b>${e} €</b></span>`).join('')}</div>`;
+const INCS = m => m.inc ? `<ul class="inc">${m.inc.map(x => `<li>${L(x[0], x[1])}</li>`).join('')}</ul>` : '';
+window.SARNIC_OPTS = [];
+MENU.forEach((m, i) => (m.pkg ? [[m.pkg[0], m.pkg[1]]] : m.p).forEach(([d, e]) => window.SARNIC_OPTS.push({ i, t: `${L(m.en[0], m.tr[0])} · ${m.pkg ? '~' : ''}${d} ${MIN} · ${e} €` })));
+document.getElementById('menu').innerHTML = MENU.map((m, i) => `<li class="item${m.star ? ' star' : ''}${m.wide ? ' wide' : ''}" data-cat="${m.cat}" data-reveal>
   <div class="ph"><img src="img/${m.img}.webp" alt="" loading="lazy"></div>
-  <div><h3>${L(m.en[0], m.tr[0])}</h3><p>${L(m.en[1], m.tr[1])}</p>
+  <div><h3>${L(m.en[0], m.tr[0])}</h3><p>${L(m.en[1], m.tr[1])}</p>${INCS(m)}${PRICES(m)}
   <div class="chips">${m.chips.map((c, k) => `<span class="chip${k ? ' t' : ''}">${L(c[0], c[1])}</span>`).join('')}
   <button class="book" data-i="${i}">${L('Book', 'Rezervasyon')} →</button></div></div></li>`).join('');
 
@@ -718,15 +800,15 @@ document.querySelectorAll('[data-h]').forEach(el => { el.addEventListener('mouse
 const FAQ = [
   [['What do I wear?','Ne giyiyorum?'],['You get a peştemal (cotton wrap), slippers and a towel. Many guests keep their swimsuit or underwear on underneath; do what feels comfortable.','Size peştemal, terlik ve havlu verilir. Pek çok misafir altında mayo ya da iç çamaşırıyla girer; nasıl rahat ediyorsanız öyle.']],
   [['Do I need to bring anything?','Yanımda bir şey getirmem gerekir mi?'],['No. Kese, soap, towels and slippers are ready for you, and there are lockers for your bag and shopping.','Hayır. Kese, sabun, havlu ve terlik hazır; çantanız ve alışverişleriniz için dolap var.']],
-  [['How long does it take?','Ne kadar sürer?'],['Plan about an hour for the hammam ritual, more if you add a massage. We confirm exact times on WhatsApp.','Hamam ritüeli için yaklaşık bir saat ayırın, masajla biraz daha uzun. Kesin süreyi WhatsApp\'tan bildiriyoruz.']],
-  [['Can we come as a couple?','Çift olarak gelebilir miyiz?'],['Yes. Couples can enjoy the hammam and massage side by side; choose “Couples Hammam” when you book.','Evet. Çiftler hamam ve masajın keyfini yan yana çıkarabilir; rezervasyonda “Çiftler Hamamı”nı seçin.']],
+  [['How long does it take?','Ne kadar sürer?'],['The Special Hammam Package takes about 90 minutes, the Deluxe about 110. Massages are 30, 60 or 90 minutes.','Özel Hamam Paketi yaklaşık 90 dakika, Deluxe yaklaşık 110 dakika sürer. Masajlar 30, 60 veya 90 dakikadır.']],
+  [['Can we come as a couple?','Çift olarak gelebilir miyiz?'],['Yes. Choose 2 guests when you book and tell us you are coming together.','Evet. Rezervasyonda 2 kişi seçin ve birlikte geleceğinizi yazın.']],
   [['Is the scrub painful?','Kese acıtır mı?'],['It feels firm, not painful. Tell your attendant if you want it softer, they adjust right away.','Sıkı hissettirir ama acıtmaz. Daha hafif isterseniz görevlinize söyleyin, hemen ayarlar.']],
   [['Is it suitable for everyone?','Herkes için uygun mu?'],['If you are pregnant or have heart or blood pressure problems, please ask your doctor first and let us know; we can suggest a gentler option.','Hamileyseniz ya da kalp veya tansiyon sorununuz varsa önce doktorunuza danışın ve bize bildirin; daha hafif bir seçenek önerebiliriz.']]
 ];
 document.getElementById('faq').innerHTML = FAQ.map((f, i) => `<details${i ? '' : ' open'} data-reveal><summary>${L(f[0][0], f[0][1])}</summary><p>${L(f[1][0], f[1][1])}</p></details>`).join('');
 
 const fSvc = document.getElementById('f-svc');
-fSvc.innerHTML = `<option value="">${L('Select a treatment', 'Bir hizmet seçin')}</option>` + MENU.map(m => `<option>${L(m.en[0], m.tr[0])}</option>`).join('') + `<option>${L('Not sure yet, please advise', 'Henüz emin değilim, önerin')}</option>`;
+fSvc.innerHTML = `<option value="">${L('Select a treatment', 'Bir hizmet seçin')}</option>` + window.SARNIC_OPTS.map(o => `<option data-i="${o.i}">${o.t}</option>`).join('') + `<option>${L('Not sure yet, please advise', 'Henüz emin değilim, önerin')}</option>`;
 }
 </script>
 
@@ -734,7 +816,7 @@ fSvc.innerHTML = `<option value="">${L('Select a treatment', 'Bir hizmet seçin'
 /* ===== Dil ===== */
 const TR = {
 logo_sub:"Spa &amp; Türk Hamamı",nav_story:"Ritüel",nav_treat:"Hizmetler",nav_guide:"İlk kez mi?",nav_visit:"Ulaşım",nav_book:"Rezervasyon",
-hero_k:"Türk hamamı · Sultanahmet, İstanbul",hero_h1:"Kalabalığı kapıda bırakın. <em>Buhara adım atın.</em>",
+hero_k:"Otantik hamam deneyimi · Sultanahmet, İstanbul",hero_h1:"Kalabalığı kapıda bırakın. <em>Buhara adım atın.</em>",
 hero_lead:"Isı, kese ve köpükten oluşan asırlık bir ritüel; Ayasofya'ya ve Sultanahmet Camii'ne kısa bir yürüyüş mesafesinde. Bir saat sonra İstanbul size yeniden taze gelir.",
 hero_cta:"Boş saatleri gör, rezervasyon yap",hero_cta2:"Ritüeli adım adım gezin",hero_rev:"Tripadvisor'da 183 misafir yorumu,",hero_hours:"Her gün 08:00 – 01:00",
 ch1_tag:"Sultanahmet, akşamüstü",ch1_k:"Eski şehirde bir öğleden sonra",ch1_h2:"Bütün gün yürüdünüz. <em>Şimdi İstanbul sizi ağırlasın.</em>",
@@ -748,8 +830,8 @@ s3h:"Köpükten bir bulut",s3p:"Pamuklu torba zeytinyağlı sabunlu suda savrulu
 s4h:"Size göre masaj",s4p:"Sakin, mum ışıklı bir odada yağ masajı ekleyin: Bali, derin doku ya da sadece rahatlatıcı. Ne kadar sert sevdiğinizi ve yürüyüşten en çok hangi bölgenin yorulduğunu söyleyin.",s4f:"<b>Hissettiğiniz:</b> her düğümün çözülmesi",
 s5h:"Çay ve ağır ağır dönüş",s5p:"Kuru peştemal, bir bardak Türk çayı, belki bir parça lokum. Akşamın sokaklarına dönmeden önce dinlenme salonunda yavaşça serinleyin.",s5f:"<b>Hissettiğiniz:</b> hafiflik, uyku, mutluluk",
 film_k:"Sarnıç'ın içinden 23 saniye",film_h2:"Mermer, buhar, köpük ve çay.",
-tr_k:"Hizmetler",tr_h2:"Size en uygun <em>saati seçin.</em>",tr_p:"Her hamam paketinde sauna, buhar, kese ve köpük vardır. “Rezervasyon”a dokunun, WhatsApp mesajınız sizin için yazılsın.",
-tab_all:"Tümü",tab_h:"Hamam",tab_m:"Masaj",tab_t:"Birlikte",price_note:"Fiyat ve süreler WhatsApp'tan, kendi dilinizde, genellikle birkaç dakika içinde bildirilir.",
+tr_k:"Hizmetler",tr_h2:"Size en uygun <em>saati seçin.</em>",tr_p:"İki hamam paketi ve 30, 60 veya 90 dakikalık on masaj. “Rezervasyon”a dokunun, WhatsApp mesajınız sizin için yazılsın.",
+tab_all:"Tümü",tab_h:"Hamam",tab_m:"Masaj",tab_t:"Birlikte",price_note:"Fiyatlar euro cinsindendir. Paket süreleri yaklaşıktır; saatinizi WhatsApp'tan kendi dilinizde onaylarız.",
 es_k:"Elinizi kolunuzu sallayarak gelin",es_h2:"Her şey <em>sizi bekliyor.</em>",es_p:"Hamam için hiçbir şey hazırlamanıza gerek yok. İçeride karşılaşacağınız şeyler ve her birinin ne işe yaradığı:",
 g_k:"İlk kez mi hamama geliyorsunuz?",g_h2:"Güzel sorular, <em>dürüst cevaplar.</em>",g_p:"Misafirlerimizin çoğu hamamı ilk kez deniyor. İşte en çok sorulanlar.",g_btn:"Bize her şeyi sorun",
 rv_avg:"183 yorumdan 4,9 ortalama",rv_link:"Tüm yorumları Tripadvisor'da okuyun →",
@@ -757,7 +839,7 @@ bk_k:"Rezervasyon",bk_h2:"Huzurlu bir saat, <em>tek mesaj uzağınızda.</em>",b
 how1:"Boş saatleri görün, size uyanı seçin",how2:"“WhatsApp'tan gönder”e dokunun, mesajınız hazır",how3:"Onaylarız, gelirsiniz, gerisi bizde",
 l_svc:"Hizmet",e_svc:"Lütfen bir hizmet seçin.",l_date:"Bir gün seçin",lg_free:"boş",lg_full:"dolu",demo_note:"Demo: Spa takvimi bağlanana kadar doluluk örnek veridir.",b_k:"Bali ile Boğaz'ın buluştuğu yer",b_h2:"Osmanlı mermeri, <em>Bali dokunuşu.</em>",b_p1:"Burada iki eski yıkanma kültürü buluşuyor: Türk hamamının sıcaklığı, kesesi ve köpüğü ile misafirlerimizin en çok konuştuğu bakımlardan biri olan Bali masajının yavaş, akıcı dokunuşu.",b_p2:"Bakır tasta yüzen frangipani çiçekleri, turkuaz çiniler, ılık yağ ve bir bardak çay. Sultanahmet'ten ayrılmadan bir yolculuk gibi gelen bir saat.",pr1:"önce kese, ardından akıcı yağ masajı",pr2:"köpükle yıkanma, ardından kokulu yağlar",pr3:"İstanbul usulü kapanış",e_date:"Lütfen bir gün seçin.",l_time:"Boş saatler",e_time:"Lütfen boş bir saat seçin.",l_guests:"Kişi",l_name:"Adınız",e_name:"Lütfen adınızı yazın.",l_note:"Otel veya istekler (isteğe bağlı)",ph_note:"ör. Sultanahmet'te kalıyoruz, ilk kez hamama geleceğiz",
 send:"WhatsApp'tan gönder",sent:"Mesajınız hazır.",open_wa:"WhatsApp'ı aç →",sent2:"Ya da +90 531 520 93 00'ı arayın.",
-snd:"Hamam müziğini aç",snd_on:"Müziği kapat",v_k:"Bize ulaşın",v_h2:"Eski şehrin kalbinde, <em>gürültüden uzakta.</em>",i_addr:"Adres",i_hours:"Saatler",i_hours_v:"Her gün 08:00 – 01:00",i_call:"Telefon",map_btn:"Google Haritalar'da aç"
+snd:"Hamam müziğini aç",snd_on:"Müziği kapat",v_k:"Bize ulaşın",nav_inside:"Mekân",in_k:"Sarnıç'ın içi",in_h2:"Odalarımız, <em>tam da göreceğiniz gibi.</em>",in_p:"Masaj odaları, saunalar, mermer hamam ve sakin dinlenme salonu. Sultanahmet'teki spamızdan gerçek fotoğraflar.",c1:"Çift masaj odası",c2:"Fin saunası",c3:"Mermer hamam",c4:"Masaj odası",c5:"Mermer kurna",c6:"Dinlenme salonu",c7:"İkinci sauna",c8:"Özel bakım odası",c9:"Pirinç musluklar, ılık su",c10:"Duşlu oda",c11:"Sizi bekliyor",c12:"Duşlar",c13:"Sauna sekileri",c14:"Fener ışığında sauna",v_h2:"Eski şehrin kalbinde, <em>gürültüden uzakta.</em>",i_addr:"Adres",i_hours:"Saatler",i_hours_v:"Her gün 08:00 – 01:00",i_call:"Telefon",map_btn:"Google Haritalar'da aç"
 };
 const LANG = new URLSearchParams(location.search).get('lang') === 'tr' ? 'tr' : 'en';
 document.querySelectorAll('[data-lang]').forEach(a => a.setAttribute('aria-current', a.dataset.lang === LANG));
@@ -815,7 +897,7 @@ document.getElementById('f-guests').addEventListener('change', updateSum);
 pickDay(daysEl.querySelector('.day:not([disabled])'));
 
 document.querySelectorAll('.item .book').forEach(b => b.addEventListener('click', () => {
-  fSvc.selectedIndex = +b.dataset.i + 1;
+  const opt = fSvc.querySelector(`option[data-i="${b.dataset.i}"]`); if (opt) fSvc.value = opt.value;
   const target = document.getElementById('book');
   window.__lenis ? window.__lenis.scrollTo(target, { offset: -60, duration: 1.4 }) : target.scrollIntoView({ behavior: 'smooth' });
   setTimeout(() => { const s = slotsEl.querySelector('.slot:not([disabled])'); s && s.focus({ preventScroll: true }); }, 900);

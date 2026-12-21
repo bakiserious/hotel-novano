@@ -1015,9 +1015,29 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) cv.remove(); else {
   const emit = (x, y, kind) => { if (parts.length > MAX) return;
     parts.push({ x, y, vx: kind ? (Math.random() - .5) * 20 : (Math.random() - .5) * 8, vy: kind ? -(6 + Math.random() * 10) : -(26 + Math.random() * 18),
       age: 0, life: kind ? 14 + Math.random() * 8 : 12 + Math.random() * 8, ph: Math.random() * 6.28, f: .5 + Math.random() * .8,
-      r0: kind ? 30 : 3, grow: kind ? 160 : 80, a: kind ? .16 : .42, s: SPR[Math.floor(Math.random() * 3)] }); };
+      r0: kind ? 30 : 3, grow: kind ? 160 : 80, a: kind ? .13 : .42, s: SPR[Math.floor(Math.random() * 3)] }); };
   addEventListener('scroll', () => { drift += scrollY - lastY; lastY = scrollY; }, { passive: true });
   document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(tick); } });
+  /* su damlaları: yukarıdan düşen parlak damlalar, dipte küçük sıçrama halkası */
+  let drops = [], splashes = [], accD = 0, nextD = .5;
+  const drawDrop = (x, y, v) => { const st = Math.min(2.2, 1 + v / 800), r = 5.6;
+    cx.save(); cx.translate(x, y); cx.scale(1, st);
+    const g = cx.createRadialGradient(-1.4, 1, .5, 0, 1.5, r * 1.6);
+    g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.35, 'rgba(160,226,222,.75)'); g.addColorStop(1, 'rgba(12,110,116,.55)');
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, -r * 1.7); cx.bezierCurveTo(r * .9, -r * .4, r, r * .5, r, r * .9); cx.arc(0, r * .9, r, 0, Math.PI); cx.bezierCurveTo(-r, r * .5, -r * .9, -r * .4, 0, -r * 1.7); cx.fill();
+    cx.fillStyle = 'rgba(255,255,255,.9)'; cx.beginPath(); cx.ellipse(-1.5, r * .5, 1, 1.8, -.3, 0, 6.283); cx.fill();
+    cx.restore(); };
+  const stepDrops = dt => {
+    accD += dt; if (accD > nextD) { accD = 0; nextD = .25 + Math.random() * .6; drops.push({ x: 20 + Math.random() * (W - 40), y: -20, vy: 60 + Math.random() * 60, sway: (Math.random() - .5) * 18, land: H - 4 - Math.random() * 40 }); }
+    drops = drops.filter(d => { d.vy += 820 * dt; d.y += d.vy * dt; d.x += d.sway * dt;
+      if (d.y >= d.land) { splashes.push({ x: d.x, y: d.land, t: 0, b: [-1, 1, .3].map(k => ({ x: d.x, y: d.land, vx: k * (30 + Math.random() * 30), vy: -(90 + Math.random() * 60) })) }); return false; }
+      drawDrop(d.x, d.y, d.vy); return true; });
+    splashes = splashes.filter(sp => { sp.t += dt; if (sp.t > .7) return false; const k = sp.t / .7;
+      cx.strokeStyle = `rgba(18,140,146,${.55 * (1 - k)})`; cx.lineWidth = 1.4; cx.beginPath(); cx.ellipse(sp.x, sp.y, 4 + k * 26, 1.5 + k * 6, 0, 0, 6.283); cx.stroke();
+      cx.fillStyle = `rgba(120,210,206,${.8 * (1 - k)})`;
+      sp.b.forEach(q => { q.vy += 820 * dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.y < sp.y + 2) { cx.beginPath(); cx.arc(q.x, q.y, 1.6, 0, 6.283); cx.fill(); } });
+      return true; });
+  };
   let acc = 0, accW = 0;
   /* rüzgâr alanı: yükseklik ve zamana göre yön değiştiren yumuşak akış, dumanı ekran boyunca dağıtır */
   const wind = (x, y) => ({ x: 42 * Math.sin(y * .0045 + T * .16) + 26 * Math.cos(x * .003 - T * .11) + 18 * Math.sin(T * .05),
@@ -1042,6 +1062,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) cv.remove(); else {
       cx.globalAlpha = al; cx.drawImage(p.s, p.x - r, p.y - r, r * 2, r * 2);
     }
     cx.globalAlpha = 1;
+    stepDrops(dt);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
